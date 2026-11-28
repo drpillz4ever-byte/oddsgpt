@@ -108,7 +108,7 @@ async function generateSlip(){if(!session)return showModal("login");const btn=do
 function insertPrompt(text){const el=document.getElementById("question");el.value=text+el.value;el.focus()}
 async function askAI(){if(!session)return showModal("login");const question=document.getElementById("question").value.trim();if(!question)return setAIMessage("Please enter a question or edit request.");const btn=document.getElementById("askBtn"),out=document.getElementById("aiResult");btn.disabled=true;btn.textContent="Thinking…";out.classList.remove("hidden");out.innerHTML="<p class='muted'>Checking your AI allowance and preparing an answer…</p>";try{const response=await api("ask-ai",{question});out.innerHTML=`<div class="result"><pre>${escapeHtml(response.answer||response.analysis||"No answer returned.")}</pre></div><p class="tiny">${escapeHtml(response.model||"OddsGPT AI")}</p>`;await refreshUser()}catch(e){out.innerHTML=`<p>${escapeHtml(e.message)}</p>`}finally{btn.disabled=false;btn.textContent="Send to AI"}}
 function setAIMessage(text){const out=document.getElementById("aiResult");out.classList.remove("hidden");out.textContent=text}
-async function buyPlan(plan){if(!session)return showModal("login");if(plan==="FREE"){document.getElementById("research").scrollIntoView({behavior:"smooth"});return}try{const init=await api("paystack-init",{plan});if(!init||!init.reference)throw new Error("Paystack init failed. Try again.");var __payHandled=false; function handlePaystackSuccess(payment){ if(__payHandled) return; __payHandled=true; setTimeout(function(){__payHandled=false;},5000);try{var ref=(payment&&payment.reference)||init.reference;api("paystack-verify",{reference:ref}).then(function(verified){alert("Payment verified. "+(verified.plan||plan)+" access is now active. Your Payment ID: "+(verified.paymentId||verified.reference)+" — keep am for support."); try{ var _p=JSON.parse(localStorage.getItem("oddsgpt_paid")||"{}"); _p.paymentId=verified.paymentId||verified.reference; _p.plan=verified.plan||plan; _p.expiresAt=new Date(verified.expiresAt).getTime(); _p.slipsLeft=verified.slips_left; localStorage.setItem("oddsgpt_paid",JSON.stringify(_p)); }catch(e){} setTimeout(refreshPaidFromServer,500);refreshUser();document.getElementById("account").scrollIntoView({behavior:"smooth"});}).catch(function(e){alert("Payment received; verification is pending. Please contact support with reference "+ref+". "+e.message);});}catch(e){alert("Payment received; verification is pending. Reference: "+init.reference);}}if(window.PaystackPop&&init.publicKey){try{var handler=PaystackPop.setup({key:init.publicKey,email:session.user.email,amount:init.amount*100,ref:init.reference,callback:handlePaystackSuccess,onSuccess:handlePaystackSuccess,onClose:function(){}});handler.openIframe();return;}catch(e){console.warn("Paystack popup failed, using redirect:",e.message);}}if(init.authorization_url){window.location.href=init.authorization_url;return;}throw new Error("Paystack checkout is unavailable. Please try again later.");}catch(e){if((e.message||'').includes('Failed to fetch')||(e.message||'').includes('fetch')){alert('Payment service is unavailable at the moment. Please try again in a minute. Your account and FREE access still work.');}else{alert(e.message);}}}
+async function buyPlan(plan){if(!session)return showModal("login");if(plan==="FREE"){document.getElementById("research").scrollIntoView({behavior:"smooth"});return}try{const init=await api("paystack-init",{plan, txnId: window._currentTxnId || window._pdData?.txnId});if(!init||!init.reference)throw new Error("Paystack init failed. Try again.");var __payHandled=false; function handlePaystackSuccess(payment){ if(__payHandled) return; __payHandled=true; setTimeout(function(){__payHandled=false;},5000);try{var ref=(payment&&payment.reference)||init.reference;api("paystack-verify",{reference:ref}).then(function(verified){alert("Payment verified. "+(verified.plan||plan)+" access is now active. Your Payment ID: "+(verified.paymentId||verified.reference)+" — keep am for support."); try{ var _p=JSON.parse(localStorage.getItem("oddsgpt_paid")||"{}"); _p.paymentId=verified.paymentId||verified.reference; _p.plan=verified.plan||plan; _p.expiresAt=new Date(verified.expiresAt).getTime(); _p.slipsLeft=verified.slips_left; localStorage.setItem("oddsgpt_paid",JSON.stringify(_p)); }catch(e){} setTimeout(refreshPaidFromServer,500);refreshUser();document.getElementById("account").scrollIntoView({behavior:"smooth"});}).catch(function(e){alert("Payment received; verification is pending. Please contact support with reference "+ref+". "+e.message);});}catch(e){alert("Payment received; verification is pending. Reference: "+init.reference);}}if(window.PaystackPop&&init.publicKey){try{var handler=PaystackPop.setup({key:init.publicKey,email:session.user.email,amount:init.amount*100,ref:init.reference,callback:handlePaystackSuccess,onSuccess:handlePaystackSuccess,onClose:function(){}});handler.openIframe();return;}catch(e){console.warn("Paystack popup failed, using redirect:",e.message);}}if(init.authorization_url){window.location.href=init.authorization_url;return;}throw new Error("Paystack checkout is unavailable. Please try again later.");}catch(e){if((e.message||'').includes('Failed to fetch')||(e.message||'').includes('fetch')){alert('Payment service is unavailable at the moment. Please try again in a minute. Your account and FREE access still work.');}else{alert(e.message);}}}
 async function checkStatus(){const status=document.getElementById("status");try{const response=await fetch(`${API_BASE}?endpoint=status`);const data=await response.json();if(!response.ok)throw new Error(data.error||"API unavailable");window.__backendOk=true;status.classList.add("ok");status.innerHTML=`<span class="status-light"></span><span>OddsGPT service reachable · Football ${data.footballKey?"ready":"not configured"} · Basketball ${data.basketballKey?"ready":"not configured"} · AI ${(data.geminiKey||data.groqKey)?"configured":"not configured"} · Payments ${data.paystackKey?"configured":"not configured"}</span>`}catch(e){window.__backendOk=false;status.classList.remove("ok");status.innerHTML=`<span class="status-light"></span><span>Connecting to OddsGPT services...</span>`}}
 async function boot(){renderPlans();updateFreeUI();if(typeof loadFreeGames==='function')loadFreeGames();try{fetch((window.ODDSGPT_API_BASE||'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=warmup',{cache:'no-store'}).catch(function(){});}catch(e){}await checkStatus();await refreshUser();sb.auth.onAuthStateChange((_event,newSession)=>{session=newSession;setTimeout(refreshUser,0)})}
 
@@ -386,12 +386,17 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 
 
-
-<!-- V182 SIMPLE PAYMENT DETAILS MODAL - Amount, Transaction ID, Plan only. Merchant pays fee -->
-
+<!-- V181.3 Payment Details Modal - like example: Amount, Gateway Charges, Total, Transaction ID, Continue, Payment Method -->
 
 <script>
+// V181.10 Payment Details: Amount + Transaction ID + Plan only
 let _pdData = null;
+function calcGateway(amount){
+  // Paystack NG: 1.5% + 100, capped at 2000
+  var fee = Math.round(amount * 0.015 + 100);
+  if(fee > 2000) fee = 2000;
+  return fee;
+}
 function fmtNGN(n){ return 'NGN ' + Number(n).toLocaleString('en-NG',{minimumFractionDigits:2, maximumFractionDigits:2}); }
 function genTxnId(){
   var d = new Date();
@@ -401,14 +406,13 @@ function genTxnId(){
 async function showPayDetails(plan, amount){
   // Called before Paystack init - show breakdown first like example
   var txnId = genTxnId();
+  var gateway = calcGateway(amount);
   var total = calcTotalV1814(amount);
-  window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
+  window.window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
+  window._currentTxnId = txnId;
   document.getElementById('pdAmount').textContent = fmtNGN(amount);
-  
-  
   document.getElementById('pdTxnId').textContent = txnId;
   document.getElementById('pdPlan').textContent = plan;
-  
   document.getElementById('pdMethodBox').style.display='none';
   document.getElementById('pdContinueBtn').style.display='block';
   document.getElementById('pdMsg').textContent='';
@@ -421,7 +425,7 @@ async function continueToPaystack(){
   if(!data){ var msgEl=document.getElementById('pdMsg'); if(msgEl) msgEl.textContent='Please select a plan again.'; return; }
   var cBtn=document.getElementById('pdContinueBtn'); if(cBtn) cBtn.style.display='none';
   var mBox=document.getElementById('pdMethodBox'); if(mBox) mBox.style.display='block';
-  var msg=document.getElementById('pdMsg'); if(msg) msg.textContent='Click Paystack to continue.';
+  var msg=document.getElementById('pdMsg'); if(msg) msg.textContent='';
 }
 window.continueToPaystack = continueToPaystack;
 async function payWithPaystack(){
@@ -437,7 +441,6 @@ async function payWithPaystack(){
     var d = await r.json();
     if(!d.ok){ document.getElementById('pdMsg').textContent = d.error||'Paystack init failed'; return; }
     // Show reference + transaction ID
-    
     // Close modal and open Paystack inline if available, else redirect to authorization_url
     closePayDetails();
     if(d.authorization_url){ window.location.href = d.authorization_url; }
@@ -511,21 +514,33 @@ async function verifyPaystackPayment(reference){
 })();
 
 // V181.4 Payment Details helpers - overwrite V181.3 versions with correct _pdData handling
-;
+function paystackCalcV1817(planPrice){
+  // V181.9 FIX - Paystack REAL charge as you saw: 3.08 for 100, 61.39 for 2000 = 2.98% of Total.
+  // Old code used 1.5% only -> Total 101.52, wrong. Paystack popup showed 103.08.
+  // Formula: Total = Plan / (1 - 0.0298). Fee = Total - Plan.
+  // Check: 100 / 0.9702 = 103.08, fee 3.08. 2000 / 0.9702 = 2061.44, fee 61.44 (Paystack shows 61.39, 5 kobo rounding diff).
+  var total = Math.ceil((planPrice / 0.9702) * 100) / 100;
+  var fee = Math.round((total - planPrice) * 100) / 100;
+  return {total:total, fee:fee};
 }
+function calcGatewayV1814(amount){ return paystackCalcV1817(amount).fee; }
 function calcTotalV1814(amount){ return paystackCalcV1817(amount).total; }
-); }
+function fmtNGNV1814(n){ return 'NGN ' + Number(n).toLocaleString('en-NG',{minimumFractionDigits:2, maximumFractionDigits:2}); }
 function genTxnIdV1814(){ var d=new Date(); var p=function(x){return String(x).padStart(2,'0');}; return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds()); }
 function showPayDetailsV1814(plan, amount){
   var txnId = genTxnIdV1814();
+  var gateway = calcGatewayV1814(amount);
   var total = calcTotalV1814(amount); // V181.6: Customer pays fee. Total = Amount / 0.9702
-  window.window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
+  window.window.window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
+  window._currentTxnId = txnId;
   var el = function(id){ return document.getElementById(id); };
   if(el('pdAmount')) el('pdAmount').textContent = fmtNGNV1814(amount);
-  if(el('pdAmount')){ el('pdAmount').textContent = fmtNGNV1814(gateway); el('pdAmount').style.fontSize='13px'; }
-    if(el('pdTxnId')) el('pdTxnId').textContent = txnId;
+  if(el('pdGateway')){ el('pdGateway').textContent = fmtNGNV1814(gateway); el('pdGateway').style.fontSize='13px'; }
+  if(el('pdTotal')) el('pdTotal').textContent = fmtNGNV1814(total);
+  if(el('pdTxnId')) el('pdTxnId').textContent = txnId;
   if(el('pdPlan')) el('pdPlan').textContent = plan;
-    if(el('pdMethodBox')) el('pdMethodBox').style.display='none';
+  if(el('pdRef')) el('pdRef').textContent = '-';
+  if(el('pdMethodBox')) el('pdMethodBox').style.display='none';
   if(el('pdContinueBtn')) el('pdContinueBtn').style.display='block';
   if(el('pdMsg')) el('pdMsg').textContent='';
   // Update note to explain pro logic
@@ -551,32 +566,23 @@ document.addEventListener('click', function(e){
 </script>
 
 
-
-
-
-<!-- V182.1 - EXACT PAYMENT DETAILS AS REQUESTED - Amount, Transaction ID, Plan -->
-<div id="payDetailsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:center;justify-content:center;padding:16px">
-  <div style="background:#fff;color:#111;border-radius:16px;max-width:420px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-family:DM Sans,sans-serif">
+<!-- V181.10 FIXED - Payment Details MUST show before Paystack - Amount, Transaction ID, Plan -->
+<div id="payDetailsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;color:#111;border-radius:16px;max-width:420px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.35)">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px">
       <h3 style="margin:0;font-size:18px;color:#111;font-weight:800">Payment Details</h3>
       <button onclick="closePayDetails()" style="background:#f5f5f5;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;color:#111">✕</button>
     </div>
     <div style="margin:18px 0">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #ddd">
-        <span style="color:#555;font-size:15px">Amount</span><b id="pdAmount" style="color:#111;font-size:15px">NGN 100.00</b>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #ddd">
-        <span style="color:#555;font-size:15px">Transaction ID</span><b id="pdTxnId" style="font-size:14px;color:#111;letter-spacing:.3px">20261128232804</b>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;">
-        <span style="color:#555;font-size:15px">Plan</span><b id="pdPlan" style="color:#111;font-size:15px">BANGER</b>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #ddd"><span style="color:#555;font-size:15px">Amount</span><b id="pdAmount" style="color:#111;font-size:15px">NGN 100.00</b></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #ddd"><span style="color:#555;font-size:15px">Transaction ID</span><b id="pdTxnId" style="font-size:14px;color:#111">20261128232804</b></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0"><span style="color:#555;font-size:15px">Plan</span><b id="pdPlan" style="color:#111;font-size:15px">BANGER</b></div>
     </div>
-    <button id="pdContinueBtn" onclick="continueToPaystack()" style="width:100%;background:#1db954;color:#000;border:none;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;letter-spacing:.2px">Continue</button>
+    <button id="pdContinueBtn" onclick="continueToPaystack()" style="width:100%;background:#1db954;color:#000;border:none;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer">Continue</button>
     <div id="pdMethodBox" style="display:none;margin-top:16px">
-      <div style="background:#e8f5e9;padding:12px;border-radius:10px;text-align:center;color:#2e7d32;font-size:13px">🔒 Secure payment via Paystack</div>
-      <button onclick="payWithPaystack()" style="width:100%;margin-top:12px;background:#011c33;color:#fff;border:none;padding:14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px">Pay with Paystack — Card / Bank / USSD</button>
-      <p style="font-size:11px;color:#666;text-align:center;margin-top:10px">You pay exact plan price. We pay Paystack fee. Payment verifies before access.</p>
+      <div style="background:#e8f5e9;padding:12px;border-radius:10px;text-align:center;color:#2e7d32;font-size:13px">🔒 Secure payment via Paystack — Card / Bank / USSD</div>
+      <button onclick="payWithPaystack()" style="width:100%;margin-top:12px;background:#011c33;color:#fff;border:none;padding:14px;border-radius:12px;cursor:pointer;font-weight:700">Pay with Paystack</button>
+      <p style="font-size:11px;color:#666;text-align:center;margin-top:8px">You pay exact plan price. We pay Paystack fee.</p>
     </div>
     <div id="pdMsg" style="font-size:12px;color:#d32f2f;margin-top:10px;text-align:center"></div>
   </div>
@@ -584,57 +590,83 @@ document.addEventListener('click', function(e){
 
 
 <script>
-// V182.1 - REAL ANON KEY + EXACT PAYMENT DETAILS - Amount, Transaction ID, Plan - Merchant pays fee
+// V181.10 FIXED - buyPlan MUST show Payment Details first
+// Real anon key
 window.SUPABASE_ANON_KEY = "sb_publishable_f7FMboSQ_y-7JxvmuIqwVQ_Y9sBBLLp";
 window.SB_ANON = "sb_publishable_f7FMboSQ_y-7JxvmuIqwVQ_Y9sBBLLp";
-window._pdData = null;
+
 function genTxnId14(){
   var d=new Date();
   var pad=function(n){return String(n).padStart(2,'0');};
   return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
 }
+var PD_PRICES = {BANGER:100, QUICK:200, 'QUICK WIN':200, DAILY:300, 'DAILY HUSTLE':300, TRY_AM:500, 'TRY AM':500, SHARP:2000, 'SHARP GUY':2000, BABA:5000, 'BABA NLA':5000};
+
 window.openPayDetails = function(plan, price){
-  var txn = genTxnId14();
-  var amount = Number(price||100);
-  window._pdData = {plan: plan||'BANGER', amount: amount, txnId: txn, transactionId: txn};
-  var elAmount = document.getElementById('pdAmount');
-  var elTxn = document.getElementById('pdTxnId');
-  var elPlan = document.getElementById('pdPlan');
-  if(elAmount) elAmount.textContent = 'NGN ' + amount.toFixed(2);
-  if(elTxn) elTxn.textContent = txn;
-  if(elPlan) elPlan.textContent = plan||'BANGER';
+  var p = (plan||'BANGER').toString().toUpperCase();
+  // Normalize plan names
+  if(p==='QUICK WIN') p='QUICK';
+  if(p==='DAILY HUSTLE') p='DAILY';
+  if(p==='TRY AM') p='TRY_AM';
+  if(p==='SHARP GUY') p='SHARP';
+  if(p==='BABA NLA') p='BABA';
+  var amount = price!=null ? Number(price) : (PD_PRICES[p]||PD_PRICES[plan]||100);
+  var txn = genTxnId14(); // e.g. 20261128232804
+  window._pdData = {plan: p, displayPlan: (plan||'BANGER').toString().toUpperCase(), amount: amount, txnId: txn, transactionId: txn};
+  var elA = document.getElementById('pdAmount'); if(elA) elA.textContent = 'NGN ' + amount.toFixed(2);
+  var elT = document.getElementById('pdTxnId'); if(elT) elT.textContent = txn;
+  var elP = document.getElementById('pdPlan'); if(elP) elP.textContent = (plan||'BANGER').toString().toUpperCase();
   var msg = document.getElementById('pdMsg'); if(msg) msg.textContent='';
   var box = document.getElementById('pdMethodBox'); if(box) box.style.display='none';
   var btn = document.getElementById('pdContinueBtn'); if(btn) btn.style.display='block';
-  var modal = document.getElementById('payDetailsModal'); if(modal) modal.style.display='flex';
+  var modal = document.getElementById('payDetailsModal'); if(modal){ modal.style.display='flex'; modal.style.alignItems='center'; modal.style.justifyContent='center'; }
 };
 window.closePayDetails = function(){
   var modal = document.getElementById('payDetailsModal'); if(modal) modal.style.display='none';
 };
 window.continueToPaystack = function(){
-  var data = window._pdData; if(!data) return;
+  var data = window._pdData; if(!data){ var m=document.getElementById('pdMsg'); if(m) m.textContent='Please select a plan again.'; return; }
   var box = document.getElementById('pdMethodBox'); if(box) box.style.display='block';
   var btn = document.getElementById('pdContinueBtn'); if(btn) btn.style.display='none';
 };
+// OVERRIDE buyPlan - show Payment Details FIRST, not Paystack directly
+window.buyPlan = function(plan){
+  try{
+    // session check from original code - if not logged in, show login
+    if(typeof session !== 'undefined' && !session){ if(typeof showModal==='function'){ showModal("login"); return; } }
+    if(!plan) return;
+    if(String(plan).toUpperCase()==='FREE'){ var el=document.getElementById("research"); if(el) el.scrollIntoView({behavior:"smooth"}); return; }
+    // Show Payment Details modal - THIS IS THE FIX
+    openPayDetails(plan);
+  }catch(e){
+    // Fallback - still show modal
+    try{ openPayDetails(plan); }catch(e2){}
+  }
+};
+// Pay with Paystack - called after Continue
 window.payWithPaystack = async function(){
   var data = window._pdData; if(!data){ alert('No payment details'); return; }
   var msg = document.getElementById('pdMsg'); if(msg) msg.textContent='Connecting to Paystack...';
   try{
-    var base = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
     var token = '';
     try{ if(typeof sb!=='undefined' && sb.auth){ var s = await sb.auth.getSession(); token = s && s.data && s.data.session && s.data.session.access_token || ''; } }catch(e){}
+    if(!token && typeof session!=='undefined' && session && session.access_token) token = session.access_token;
     var r = await fetch(base+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({plan: data.plan, txnId: data.txnId, transactionId: data.transactionId})});
     var d = await r.json();
     if(!d.ok){ if(msg) msg.textContent = d.error || 'Paystack init failed'; return; }
     if(window.PaystackPop && d.publicKey){
+      var email = '';
+      try{ if(typeof session!=='undefined' && session && session.user) email = session.user.email; }catch(e){}
+      try{ if(!email && typeof sb!=='undefined' && sb.auth){ var u = await sb.auth.getUser(); email = u.data.user?.email||''; } }catch(e){}
       var handler = PaystackPop.setup({
         key: d.publicKey,
-        email: d.email || (typeof sb!=='undefined' && sb.auth ? (await sb.auth.getUser()).data.user?.email : '') || '',
+        email: email || d.email || '',
         amount: d.amount*100,
         ref: d.reference,
         callback: function(resp){
           fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({reference: resp.reference})}).then(function(rv){return rv.json();}).then(function(vd){
-            if(vd.ok){ alert('Payment verified! Plan: '+vd.plan+'. Payment ID: '+vd.paymentId); closePayDetails(); location.reload(); }
+            if(vd.ok){ alert('Payment verified! Plan: '+vd.plan+'. Payment ID: '+vd.paymentId); closePayDetails(); try{ if(typeof refreshPaidFromServer==='function') refreshPaidFromServer(); }catch(e){} try{ if(typeof refreshUser==='function') refreshUser(); }catch(e){} location.reload(); }
             else{ if(msg) msg.textContent = vd.error || 'Verification failed'; }
           });
         },
