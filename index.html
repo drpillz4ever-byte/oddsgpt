@@ -388,23 +388,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 <!-- V182 SIMPLE PAYMENT DETAILS MODAL - Amount, Transaction ID, Plan only. Merchant pays fee -->
-<div id="payDetailsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:center;justify-content:center;padding:16px">
-  <div style="background:#fff;color:#111;border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:18px;color:#111">Payment Details</h3><button onclick="closePayDetails()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#111;width:auto">✕</button></div>
-    <div style="margin:16px 0">
-      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #ddd"><span style="color:#333">Amount</span><b id="pdAmount" style="color:#111">NGN 0.00</b></div>
-      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #ddd"><span style="color:#333">Transaction ID</span><b id="pdTxnId" style="font-size:13px;color:#111">-</b></div>
-      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #ddd"><span style="color:#333">Plan</span><b id="pdPlan" style="color:#111">-</b></div>
-    </div>
-    <button id="pdContinueBtn" onclick="continueToPaystack()" style="width:100%;background:#1db954;color:#000;border:none;padding:14px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer">Continue</button>
-    <div id="pdMethodBox" style="display:none;margin-top:16px">
-      <div style="background:#e8f5e9;padding:12px;border-radius:10px;text-align:center;color:#2e7d32;font-size:13px">Secure payment via Paystack — Card / Bank / USSD</div>
-      <button onclick="payWithPaystack()" style="width:100%;margin-top:12px;background:#011c33;color:#fff;border:none;padding:14px;border-radius:10px;cursor:pointer;font-weight:700">Pay with Paystack</button>
-      <p style="font-size:11px;color:#666;text-align:center;margin-top:8px">Payment verifies before access is granted. You pay exact plan price, we pay Paystack fee.</p>
-    </div>
-    <div id="pdMsg" style="font-size:12px;color:#d32f2f;margin-top:8px;text-align:center"></div>
-  </div>
-</div>
+
 
 <script>
 let _pdData = null;
@@ -567,8 +551,42 @@ document.addEventListener('click', function(e){
 </script>
 
 
+
+
+
+<!-- V182.1 - EXACT PAYMENT DETAILS AS REQUESTED - Amount, Transaction ID, Plan -->
+<div id="payDetailsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;color:#111;border-radius:16px;max-width:420px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-family:DM Sans,sans-serif">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px">
+      <h3 style="margin:0;font-size:18px;color:#111;font-weight:800">Payment Details</h3>
+      <button onclick="closePayDetails()" style="background:#f5f5f5;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;color:#111">✕</button>
+    </div>
+    <div style="margin:18px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #ddd">
+        <span style="color:#555;font-size:15px">Amount</span><b id="pdAmount" style="color:#111;font-size:15px">NGN 100.00</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #ddd">
+        <span style="color:#555;font-size:15px">Transaction ID</span><b id="pdTxnId" style="font-size:14px;color:#111;letter-spacing:.3px">20261128232804</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;">
+        <span style="color:#555;font-size:15px">Plan</span><b id="pdPlan" style="color:#111;font-size:15px">BANGER</b>
+      </div>
+    </div>
+    <button id="pdContinueBtn" onclick="continueToPaystack()" style="width:100%;background:#1db954;color:#000;border:none;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;letter-spacing:.2px">Continue</button>
+    <div id="pdMethodBox" style="display:none;margin-top:16px">
+      <div style="background:#e8f5e9;padding:12px;border-radius:10px;text-align:center;color:#2e7d32;font-size:13px">🔒 Secure payment via Paystack</div>
+      <button onclick="payWithPaystack()" style="width:100%;margin-top:12px;background:#011c33;color:#fff;border:none;padding:14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px">Pay with Paystack — Card / Bank / USSD</button>
+      <p style="font-size:11px;color:#666;text-align:center;margin-top:10px">You pay exact plan price. We pay Paystack fee. Payment verifies before access.</p>
+    </div>
+    <div id="pdMsg" style="font-size:12px;color:#d32f2f;margin-top:10px;text-align:center"></div>
+  </div>
+</div>
+
+
 <script>
-// V182 - SIMPLE PAYMENT DETAILS: Amount, Transaction ID, Plan only. Merchant pays Paystack fee.
+// V182.1 - REAL ANON KEY + EXACT PAYMENT DETAILS - Amount, Transaction ID, Plan - Merchant pays fee
+window.SUPABASE_ANON_KEY = "sb_publishable_f7FMboSQ_y-7JxvmuIqwVQ_Y9sBBLLp";
+window.SB_ANON = "sb_publishable_f7FMboSQ_y-7JxvmuIqwVQ_Y9sBBLLp";
 window._pdData = null;
 function genTxnId14(){
   var d=new Date();
@@ -577,14 +595,14 @@ function genTxnId14(){
 }
 window.openPayDetails = function(plan, price){
   var txn = genTxnId14();
-  var amount = Number(price||0);
-  window._pdData = {plan: plan, amount: amount, txnId: txn, transactionId: txn};
+  var amount = Number(price||100);
+  window._pdData = {plan: plan||'BANGER', amount: amount, txnId: txn, transactionId: txn};
   var elAmount = document.getElementById('pdAmount');
   var elTxn = document.getElementById('pdTxnId');
   var elPlan = document.getElementById('pdPlan');
   if(elAmount) elAmount.textContent = 'NGN ' + amount.toFixed(2);
   if(elTxn) elTxn.textContent = txn;
-  if(elPlan) elPlan.textContent = plan;
+  if(elPlan) elPlan.textContent = plan||'BANGER';
   var msg = document.getElementById('pdMsg'); if(msg) msg.textContent='';
   var box = document.getElementById('pdMethodBox'); if(box) box.style.display='none';
   var btn = document.getElementById('pdContinueBtn'); if(btn) btn.style.display='block';
@@ -594,14 +612,12 @@ window.closePayDetails = function(){
   var modal = document.getElementById('payDetailsModal'); if(modal) modal.style.display='none';
 };
 window.continueToPaystack = function(){
-  var data = window._pdData;
-  if(!data) return;
+  var data = window._pdData; if(!data) return;
   var box = document.getElementById('pdMethodBox'); if(box) box.style.display='block';
   var btn = document.getElementById('pdContinueBtn'); if(btn) btn.style.display='none';
 };
 window.payWithPaystack = async function(){
-  var data = window._pdData;
-  if(!data){ alert('No payment details'); return; }
+  var data = window._pdData; if(!data){ alert('No payment details'); return; }
   var msg = document.getElementById('pdMsg'); if(msg) msg.textContent='Connecting to Paystack...';
   try{
     var base = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
@@ -610,15 +626,13 @@ window.payWithPaystack = async function(){
     var r = await fetch(base+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({plan: data.plan, txnId: data.txnId, transactionId: data.transactionId})});
     var d = await r.json();
     if(!d.ok){ if(msg) msg.textContent = d.error || 'Paystack init failed'; return; }
-    // Use Paystack inline if available, else redirect
     if(window.PaystackPop && d.publicKey){
       var handler = PaystackPop.setup({
         key: d.publicKey,
-        email: (typeof sb!=='undefined' && sb.auth ? (await sb.auth.getUser()).data.user?.email : '') || '',
+        email: d.email || (typeof sb!=='undefined' && sb.auth ? (await sb.auth.getUser()).data.user?.email : '') || '',
         amount: d.amount*100,
         ref: d.reference,
         callback: function(resp){
-          // verify
           fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({reference: resp.reference})}).then(function(rv){return rv.json();}).then(function(vd){
             if(vd.ok){ alert('Payment verified! Plan: '+vd.plan+'. Payment ID: '+vd.paymentId); closePayDetails(); location.reload(); }
             else{ if(msg) msg.textContent = vd.error || 'Verification failed'; }
