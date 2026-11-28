@@ -386,4 +386,120 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 
+
+<!-- V181.3 Payment Details Modal - like example: Amount, Gateway Charges, Total, Transaction ID, Continue, Payment Method -->
+<div id="payDetailsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;color:#111;border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:18px">Payment Details</h3><button onclick="closePayDetails()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#111;width:auto">✕</button></div>
+    <div style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd"><span>Amount</span><b id="pdAmount">NGN 0.00</b></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd"><span>Gateway Charges</span><b id="pdGateway">NGN 0.00</b></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd"><span>Convenience Fee</span><b>NGN 0.00</b></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;font-weight:700;font-size:16px"><span>Total</span><b id="pdTotal">NGN 0.00</b></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #eee"><span>Transaction ID</span><b id="pdTxnId" style="font-size:13px">-</b></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:12px;color:#666"><span>Reference</span><span id="pdRef" style="font-size:12px">-</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:12px;color:#666"><span>Plan</span><span id="pdPlan">-</span></div>
+    </div>
+    <button id="pdContinueBtn" onclick="continueToPaystack()" style="width:100%;background:#2563eb;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer">Continue</button>
+    <div id="pdMethodBox" style="display:none;margin-top:16px">
+      <div style="background:#e8f5e9;padding:12px;border-radius:10px;text-align:center;color:#2e7d32;font-size:13px">Click a payment method below</div>
+      <button onclick="payWithPaystack()" style="width:100%;margin-top:12px;background:#fff;border:1px solid #ddd;padding:12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px"><span style="font-weight:800;color:#011c33;font-size:18px">≡ paystack</span><span style="font-size:12px;color:#666">Pay with Paystack</span></button>
+      <p style="font-size:11px;color:#888;text-align:center;margin-top:8px">You go see Paystack popup - Card / Bank Transfer / USSD. Your payment go verify before we grant access.</p>
+    </div>
+    <div id="pdMsg" style="font-size:12px;color:#d32f2f;margin-top:8px;text-align:center"></div>
+  </div>
+</div>
+<script>
+// V181.3 Paystack Details: Amount + Gateway Charges (1.5% + 100, capped 2000) + Total + Transaction ID
+let _pdData = null;
+function calcGateway(amount){
+  // Paystack NG: 1.5% + 100, capped at 2000
+  var fee = Math.round(amount * 0.015 + 100);
+  if(fee > 2000) fee = 2000;
+  return fee;
+}
+function fmtNGN(n){ return 'NGN ' + Number(n).toLocaleString('en-NG',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function genTxnId(){
+  var d = new Date();
+  var pad = function(x){ return String(x).padStart(2,'0'); };
+  return '' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + Math.floor(Math.random()*100);
+}
+async function showPayDetails(plan, amount){
+  // Called before Paystack init - show breakdown first like example
+  var txnId = genTxnId();
+  var gateway = calcGateway(amount);
+  var total = amount + gateway;
+  _pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
+  document.getElementById('pdAmount').textContent = fmtNGN(amount);
+  document.getElementById('pdGateway').textContent = fmtNGN(gateway);
+  document.getElementById('pdTotal').textContent = fmtNGN(total);
+  document.getElementById('pdTxnId').textContent = txnId;
+  document.getElementById('pdPlan').textContent = plan;
+  document.getElementById('pdRef').textContent = 'Will generate on Continue';
+  document.getElementById('pdMethodBox').style.display='none';
+  document.getElementById('pdContinueBtn').style.display='block';
+  document.getElementById('pdMsg').textContent='';
+  var m = document.getElementById('payDetailsModal');
+  m.style.display='flex';
+}
+function closePayDetails(){ document.getElementById('payDetailsModal').style.display='none'; _pdData=null; }
+async function continueToPaystack(){
+  if(!_pdData) return;
+  // Hide Continue, show payment method box like example (Click a payment method below)
+  document.getElementById('pdContinueBtn').style.display='none';
+  document.getElementById('pdMethodBox').style.display='block';
+  document.getElementById('pdMsg').textContent='Click Paystack to continue - popup go open.';
+}
+async function payWithPaystack(){
+  if(!_pdData) return;
+  document.getElementById('pdMsg').textContent='Creating Paystack transaction...';
+  try{
+    // Use existing paystack-init flow if available, else direct fetch
+    var sess = null;
+    if(typeof sb!=='undefined' && sb.auth){ var s = await sb.auth.getSession(); sess = s && s.data && s.data.session; }
+    if(!sess){ document.getElementById('pdMsg').textContent='Login first to pay.'; return; }
+    var base = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var r = await fetch(base+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sess.access_token},body:JSON.stringify({plan:_pdData.plan, txnId:_pdData.txnId})});
+    var d = await r.json();
+    if(!d.ok){ document.getElementById('pdMsg').textContent = d.error||'Paystack init failed'; return; }
+    // Show reference + transaction ID
+    document.getElementById('pdRef').textContent = d.reference||'';
+    // Close modal and open Paystack inline if available, else redirect to authorization_url
+    closePayDetails();
+    if(d.authorization_url){ window.location.href = d.authorization_url; }
+    else if(window.PaystackPop && d.publicKey){ var handler = window.PaystackPop.setup({key:d.publicKey, email:sess.user.email, amount:_pdData.amount*100, ref:d.reference, callback:function(resp){ verifyPaystackPayment(resp.reference); }, onClose:function(){}}); handler.openIframe(); }
+  }catch(e){ document.getElementById('pdMsg').textContent='Error: '+e.message; }
+}
+async function verifyPaystackPayment(reference){
+  try{
+    var sess=null; if(typeof sb!=='undefined' && sb.auth){ var s=await sb.auth.getSession(); sess=s && s.data && s.data.session; }
+    var base = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var r = await fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(sess? sess.access_token:'')},body:JSON.stringify({reference:reference})});
+    var d = await r.json();
+    if(d.ok){ alert('Payment verified! Plan: '+d.plan+'\nPayment ID: '+d.paymentId+'\nReference: '+d.reference+'\nPaystack Transaction ID: '+(d.paystack_transaction_id||'')); location.reload(); }
+    else { alert('Payment not verified: '+(d.error||'')); }
+  }catch(e){ alert('Verify failed: '+e.message); }
+}
+</script>
+
+
+<script>
+// V181.3: Intercept plan purchase buttons to show Payment Details first (like example)
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-plan], [data-buy]');
+  if(btn){
+    var plan = btn.getAttribute('data-plan') || btn.getAttribute('data-buy');
+    var amount = parseInt(btn.getAttribute('data-amount')||btn.getAttribute('data-price')||'0',10);
+    // If amount is 0, try to find plan price from PLANS list if available
+    if(!amount && typeof plans!=='undefined'){
+      var p = plans.find(function(x){ return x.id===plan || x.name===plan; });
+      if(p) amount = p.price||0;
+    }
+    if(plan && amount && plan.toUpperCase()!=='FREE'){
+      e.preventDefault(); e.stopPropagation();
+      showPayDetails(plan.toUpperCase(), amount);
+    }
+  }
+}, true);
+</script>
 </body></html>
