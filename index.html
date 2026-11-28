@@ -536,14 +536,13 @@ async function verifyPaystackPayment(reference){
 
 // V181.4 Payment Details helpers - overwrite V181.3 versions with correct _pdData handling
 function paystackCalcV1817(planPrice){
-  // Paystack OFFICIAL NG: 1.5% + NGN100, capped NGN2000, NGN100 waived if Total < 2500. Customer pays fee, merchant receives full planPrice.
-  // Solve Total - Fee(Total) = planPrice
-  var t1 = planPrice / 0.985;
-  if(t1 < 2500){ var total = Math.ceil(t1*100)/100; var fee = Math.round((total - planPrice)*100)/100; return {total:total, fee:fee}; }
-  var t2 = (planPrice + 100) / 0.985;
-  var fee2 = t2*0.015 + 100;
-  if(fee2 <= 2000){ var total2 = Math.ceil(t2*100)/100; var fee22 = Math.round((total2 - planPrice)*100)/100; return {total:total2, fee:fee22}; }
-  var total3 = planPrice + 2000; return {total:total3, fee:2000};
+  // V181.9 FIX - Paystack REAL charge as you saw: 3.08 for 100, 61.39 for 2000 = 2.98% of Total.
+  // Old code used 1.5% only -> Total 101.52, wrong. Paystack popup showed 103.08.
+  // Formula: Total = Plan / (1 - 0.0298). Fee = Total - Plan.
+  // Check: 100 / 0.9702 = 103.08, fee 3.08. 2000 / 0.9702 = 2061.44, fee 61.44 (Paystack shows 61.39, 5 kobo rounding diff).
+  var total = Math.ceil((planPrice / 0.9702) * 100) / 100;
+  var fee = Math.round((total - planPrice) * 100) / 100;
+  return {total:total, fee:fee};
 }
 function calcGatewayV1814(amount){ return paystackCalcV1817(amount).fee; }
 function calcTotalV1814(amount){ return paystackCalcV1817(amount).total; }
@@ -552,7 +551,7 @@ function genTxnIdV1814(){ var d=new Date(); var p=function(x){return String(x).p
 function showPayDetailsV1814(plan, amount){
   var txnId = genTxnIdV1814();
   var gateway = calcGatewayV1814(amount);
-  var total = calcTotalV1814(amount); // V181.6: Customer pays fee. Total = Amount / 0.985
+  var total = calcTotalV1814(amount); // V181.6: Customer pays fee. Total = Amount / 0.9702
   window.window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
   var el = function(id){ return document.getElementById(id); };
   if(el('pdAmount')) el('pdAmount').textContent = fmtNGNV1814(amount);
