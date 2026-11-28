@@ -483,23 +483,86 @@ async function verifyPaystackPayment(reference){
 </script>
 
 
+
+
 <script>
-// V181.3: Intercept plan purchase buttons to show Payment Details first (like example)
-document.addEventListener('click', function(e){
-  var btn = e.target.closest('[data-plan], [data-buy]');
-  if(btn){
-    var plan = btn.getAttribute('data-plan') || btn.getAttribute('data-buy');
-    var amount = parseInt(btn.getAttribute('data-amount')||btn.getAttribute('data-price')||'0',10);
-    // If amount is 0, try to find plan price from PLANS list if available
-    if(!amount && typeof plans!=='undefined'){
-      var p = plans.find(function(x){ return x.id===plan || x.name===plan; });
-      if(p) amount = p.price||0;
+// V181.4 FIX: Real buttons use onclick="buyPlan('BANGER')" - NOT data-plan. So override buyPlan itself.
+(function(){
+  // Wait until original buyPlan exists, then wrap it
+  var tries = 0;
+  var timer = setInterval(function(){
+    if(typeof window.buyPlan === 'function' && !window.__buyPlanWrapped){
+      window.__buyPlanWrapped = true;
+      clearInterval(timer);
+      var originalBuyPlan = window.buyPlan;
+      window.__buyPlanOriginal = originalBuyPlan;
+
+      // Plan prices - must match plans on site
+      var PRICES = {FREE:0, BANGER:100, QUICK:200, 'QUICK WIN':200, DAILY:300, 'DAILY HUSTLE':300, TRY_AM:500, 'TRY AM':500, SHARP:2000, 'SHARP GUY':2000, BABA:5000, 'BABA NLA':5000};
+
+      window.buyPlan = async function(plan){
+        // FREE stays as before
+        if(!plan || plan.toUpperCase()==='FREE'){ return originalBuyPlan(plan); }
+        var key = plan.toUpperCase().trim();
+        var amount = PRICES[key] || PRICES[plan] || 0;
+        // Try to find amount from rendered plan card if map missed
+        if(!amount){
+          var cards = document.querySelectorAll('.plan');
+          for(var i=0;i<cards.length;i++){
+            var name = cards[i].querySelector('.plan-name');
+            if(name && name.textContent.trim().toUpperCase()===key){
+              var priceEl = cards[i].querySelector('.price');
+              if(priceEl){ amount = parseInt(priceEl.textContent.replace(/[^0-9]/g,''),10) || 0; }
+            }
+          }
+        }
+        // Show Payment Details modal FIRST - like example
+        showPayDetailsV1814(plan, amount);
+      };
+
+      // Override payWithPaystack to call ORIGINAL buyPlan (which does paystack-init + popup)
+      window.payWithPaystack = async function(){
+        if(!window._pdData) return;
+        var plan = window._pdData.plan;
+        document.getElementById('pdMsg').textContent = 'Opening Paystack...';
+        closePayDetails();
+        // Call original - it will do paystack-init + PaystackPop + verify
+        return originalBuyPlan(plan);
+      };
+      console.log('V181.4 buyPlan wrapped OK');
     }
-    if(plan && amount && plan.toUpperCase()!=='FREE'){
-      e.preventDefault(); e.stopPropagation();
-      showPayDetails(plan.toUpperCase(), amount);
-    }
-  }
-}, true);
+    tries++;
+    if(tries>100) clearInterval(timer);
+  }, 100);
+})();
+
+// V181.4 Payment Details helpers - overwrite V181.3 versions with correct _pdData handling
+function calcGatewayV1814(amount){ var fee = Math.round(amount*0.015 + 100); if(fee>2000) fee=2000; return fee; }
+function fmtNGNV1814(n){ return 'NGN ' + Number(n).toLocaleString('en-NG',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function genTxnIdV1814(){ var d=new Date(); var p=function(x){return String(x).padStart(2,'0');}; return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+Math.floor(Math.random()*100); }
+function showPayDetailsV1814(plan, amount){
+  var txnId = genTxnIdV1814();
+  var gateway = calcGatewayV1814(amount);
+  var total = amount + gateway;
+  window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
+  // Fill modal (V181.3 modal IDs)
+  var el = function(id){ return document.getElementById(id); };
+  if(el('pdAmount')) el('pdAmount').textContent = fmtNGNV1814(amount);
+  if(el('pdGateway')) el('pdGateway').textContent = fmtNGNV1814(gateway);
+  if(el('pdTotal')) el('pdTotal').textContent = fmtNGNV1814(total);
+  if(el('pdTxnId')) el('pdTxnId').textContent = txnId;
+  if(el('pdPlan')) el('pdPlan').textContent = plan;
+  if(el('pdRef')) el('pdRef').textContent = 'Will generate on Continue';
+  if(el('pdMethodBox')) el('pdMethodBox').style.display='none';
+  if(el('pdContinueBtn')) el('pdContinueBtn').style.display='block';
+  if(el('pdMsg')) el('pdMsg').textContent='';
+  var m = el('payDetailsModal');
+  if(m) m.style.display='flex';
+  // Also alias for old code
+  window._pdData = window._pdData;
+}
+// Keep old name working
+window.showPayDetails = showPayDetailsV1814;
 </script>
+
 </body></html>
