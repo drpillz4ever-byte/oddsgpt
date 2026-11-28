@@ -342,7 +342,6 @@ window.autoGenerateCodeForSlip = async function(games, slipType){
     var d = await r.json();
     if(d.ok && d.code){
       var el = document.getElementById('sportyCodeText'); if(el) el.textContent = d.code;
-      var note = document.getElementById('sportyCodeNote'); if(note) note.textContent = d.note || '';
       return d.code;
     }
   }catch(e){}
@@ -393,9 +392,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:18px">Payment Details</h3><button onclick="closePayDetails()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#111;width:auto">✕</button></div>
     <div style="margin:16px 0">
       <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd"><span>Amount</span><b id="pdAmount">NGN 0.00</b></div>
-      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd"><span>Gateway Charges (Paystack Official)</span><b id="pdGateway">NGN 0.00</b></div>
-      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd"><span>Convenience Fee</span><b>NGN 0.00</b></div>
-      <div style="display:flex;justify-content:space-between;padding:12px 0;font-weight:700;font-size:16px"><span>Total to Pay</span><b id="pdTotal">NGN 0.00</b></div><div id="pdFeeNote" style="font-size:11px;color:#2e7d32;background:#e8f5e9;padding:8px;border-radius:8px;margin-top:6px;text-align:center"></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd"><span>Gateway Charges</span><b id="pdGateway">NGN 0.00</b></div>
       <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #eee"><span>Transaction ID</span><b id="pdTxnId" style="font-size:13px">-</b></div>
       <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:12px;color:#666"><span>Reference</span><span id="pdRef" style="font-size:12px">-</span></div>
       <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:12px;color:#666"><span>Plan</span><span id="pdPlan">-</span></div>
@@ -429,13 +426,13 @@ async function showPayDetails(plan, amount){
   var txnId = genTxnId();
   var gateway = calcGateway(amount);
   var total = calcTotalV1814(amount);
-  _pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
+  window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
   document.getElementById('pdAmount').textContent = fmtNGN(amount);
   document.getElementById('pdGateway').textContent = fmtNGN(gateway);
   document.getElementById('pdTotal').textContent = fmtNGN(total);
   document.getElementById('pdTxnId').textContent = txnId;
   document.getElementById('pdPlan').textContent = plan;
-  document.getElementById('pdRef').textContent = 'Will generate on Continue';
+  document.getElementById('pdRef').textContent = '-';
   document.getElementById('pdMethodBox').style.display='none';
   document.getElementById('pdContinueBtn').style.display='block';
   document.getElementById('pdMsg').textContent='';
@@ -444,12 +441,13 @@ async function showPayDetails(plan, amount){
 }
 function closePayDetails(){ document.getElementById('payDetailsModal').style.display='none'; _pdData=null; }
 async function continueToPaystack(){
-  if(!_pdData) return;
-  // Hide Continue, show payment method box like example (Click a payment method below)
-  document.getElementById('pdContinueBtn').style.display='none';
-  document.getElementById('pdMethodBox').style.display='block';
-  document.getElementById('pdMsg').textContent='Click Paystack to continue - popup go open.';
+  var data = window._pdData || (typeof _pdData !== 'undefined' ? _pdData : null);
+  if(!data){ var msgEl=document.getElementById('pdMsg'); if(msgEl) msgEl.textContent='Please select a plan again.'; return; }
+  var cBtn=document.getElementById('pdContinueBtn'); if(cBtn) cBtn.style.display='none';
+  var mBox=document.getElementById('pdMethodBox'); if(mBox) mBox.style.display='block';
+  var msg=document.getElementById('pdMsg'); if(msg) msg.textContent='Click Paystack to continue.';
 }
+window.continueToPaystack = continueToPaystack;
 async function payWithPaystack(){
   if(!_pdData) return;
   document.getElementById('pdMsg').textContent='Creating Paystack transaction...';
@@ -555,25 +553,37 @@ function showPayDetailsV1814(plan, amount){
   var txnId = genTxnIdV1814();
   var gateway = calcGatewayV1814(amount);
   var total = calcTotalV1814(amount); // V181.6: Customer pays fee. Total = Amount / 0.985
-  window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
+  window.window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
   var el = function(id){ return document.getElementById(id); };
   if(el('pdAmount')) el('pdAmount').textContent = fmtNGNV1814(amount);
-  if(el('pdGateway')){ el('pdGateway').textContent = fmtNGNV1814(gateway) + ' (paid by customer)'; el('pdGateway').style.fontSize='13px'; }
+  if(el('pdGateway')){ el('pdGateway').textContent = fmtNGNV1814(gateway); el('pdGateway').style.fontSize='13px'; }
   if(el('pdTotal')) el('pdTotal').textContent = fmtNGNV1814(total);
   if(el('pdTxnId')) el('pdTxnId').textContent = txnId;
   if(el('pdPlan')) el('pdPlan').textContent = plan;
-  if(el('pdRef')) el('pdRef').textContent = 'Will generate on Continue';
+  if(el('pdRef')) el('pdRef').textContent = '-';
   if(el('pdMethodBox')) el('pdMethodBox').style.display='none';
   if(el('pdContinueBtn')) el('pdContinueBtn').style.display='block';
   if(el('pdMsg')) el('pdMsg').textContent='';
   // Update note to explain pro logic
-  var note = document.getElementById('pdFeeNote');
-  if(note){ note.textContent = 'You pay ' + fmtNGNV1814(total) + ' total. Paystack fee ' + fmtNGNV1814(gateway) + ' (Paystack 1.5% + N100, capped N2000, N100 waived under N2500) is included. OddsGPT receives ' + fmtNGNV1814(amount) + ' in full.'; }
   var m = el('payDetailsModal');
   if(m) m.style.display='flex';
   window._pdData = window._pdData;
 }
 window.showPayDetails = showPayDetailsV1814;
+</script>
+
+
+<script>
+// V181.8 Backup: Continue must work even if onclick fails
+document.addEventListener('click', function(e){
+  if(e.target && e.target.id==='pdContinueBtn'){
+    e.preventDefault();
+    try{ window.continueToPaystack(); }catch(err){
+      var m=document.getElementById('pdMethodBox'); if(m) m.style.display='block';
+      var c=document.getElementById('pdContinueBtn'); if(c) c.style.display='none';
+    }
+  }
+});
 </script>
 
 </body></html>
