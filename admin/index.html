@@ -1,68 +1,36 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — OddsGPT</title><style>body{background:#000;color:#fff;font-family:Arial;margin:0;padding:16px} .top{display:flex;align-items:center;gap:10px} .eye{width:40px;height:40px;background:#22e06a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#000;font-size:22px} .card{background:#0a0a0a;border:1px solid #222;border-radius:18px;padding:16px;margin-top:14px} .btn{background:#22e06a;color:#000;border:0;border-radius:10px;padding:12px 14px;font-weight:800;width:100%} .input{background:#000;border:1px solid #333;border-radius:10px;padding:12px;color:#fff;width:100%;box-sizing:border-box} table{width:100%;border-collapse:collapse;margin-top:10px} th,td{border-bottom:1px solid #222;padding:8px;text-align:left;font-size:13px} .hide{display:none}</style></head><body>
-<div class="top"><div class="eye">👁️</div><b>DR — Admin Log</b><span id="adminTime" style="margin-left:auto;color:#22e06a;font-weight:700"></span></div>
-
-<div id="loginBox" class="card"><h3 style="margin:0">Enter Admin Log</h3><p style="color:#aaa" id="adminDateLine">Secure access</p>
-<input class="input" id="email" placeholder="Email"><input class="input" id="pw" type="password" placeholder="Password" style="margin-top:10px"><button class="btn" style="margin-top:14px" onclick="login()">Enter Log</button><p style="text-align:center;margin-top:10px"><a href="#" style="color:#22e06a" onclick="let e=prompt('Type admin email'); if(e) alert('Check Gmail for reset link'); return false">Forgot Password?</a></p><p id="msg" style="color:#f55"></p></div>
-
-<div id="dash" class="hide">
-<div class="card"><b>Dashboard</b><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><div class="card" style="flex:1">Users: <b id="uCount">0</b></div><div class="card" style="flex:1">Subs: <b id="sCount">0</b></div><div class="card" style="flex:1">Today: <b id="tCount">0</b></div><div class="card" style="flex:1">Revenue: ₦<b id="rCount">0</b></div></div></div>
-<div class="card"><b>Manual Grant — Own ID</b><input class="input" id="gEmail" placeholder="User email"><input class="input" id="gPlan" placeholder="Plan" style="margin-top:8px"><input class="input" id="gId" placeholder="Payment ID e.g. MAN-001" style="margin-top:8px"><button class="btn" style="margin-top:10px" onclick="grant()">Grant Plan</button><p id="gMsg" style="color:#22e06a"></p></div>
-<div class="card"><b>Users</b><div style="overflow:auto"><table id="usersTab"><tr><th>Email</th><th>Plan</th><th>Expires</th><th>Action</th></tr></table></div><button class="btn" style="margin-top:10px" onclick="loadUsers()">Reload</button></div>
-<div class="card"><b>Results Board</b><textarea class="input" id="resultBoard" rows="4" placeholder="Type result"></textarea><button class="btn" style="margin-top:8px" onclick="postResult()">Post</button></div>
-<div class="card"><b>Wipe / Block</b><input class="input" id="wipeEmail" placeholder="Email"><button class="btn" style="margin-top:8px;background:#f33;color:#fff" onclick="wipe()">Wipe</button></div>
-</div>
-
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OddsGPT Admin — Hidden</title><style>body{background:#050d18;color:#fff;font-family:system-ui;padding:16px}input,select,button{padding:10px;border-radius:10px;border:1px solid #293c58;background:#0a1526;color:#fff;width:100%;margin:6px 0}button{background:#1db954;color:#000;font-weight:700;border:0}.card{background:#0b1729;border:1px solid #1e344d;border-radius:14px;padding:14px;margin:12px 0}.small{color:#9aa9bd;font-size:12px}</style></head><body>
+<h2>🔒 OddsGPT Admin</h2><p class="small">Hidden page. Only ADMIN_EMAILS (drpillz4ever@gmail.com) fit enter. No link for public footer. Login first for main site, then open this page.</p>
+<div class="card"><b>Login check</b><br><button onclick="loadStats()">Load Stats</button><div id="stats"></div></div>
+<div class="card"><b>Manual Grant — for network failure / complaint</b><br><small class="small">If person pay but verify fail, grant am manually. E go generate PAY- ID.</small><input id="grantEmail" placeholder="customer email"><select id="grantPlan"><option>DAILY</option><option>BANGER</option><option>QUICK</option><option>TRY_AM</option><option>SHARP</option><option>BABA</option></select><button onclick="doGrant()">Grant Access + Generate PAY- ID</button><div id="grantRes"></div></div>
+<div class="card"><b>Find Payment by PAY- ID / Email</b><br><input id="q" placeholder="PAY-20261128-XXXXXX or email"><button onclick="findPay()">Search</button><div id="payRes"></div></div>
+<div class="card"><b>Regenerate FREE Slip (10 AM cycle)</b><br><button onclick="doGenerate()">Generate Now</button><div id="genRes"></div></div>
+<div class="card"><b>Clear Pool Cache</b><br><button onclick="doClearPool()">Clear Pool</button><div id="clearRes"></div></div>
 <script>
-const API='https://oddsgpt-backend.vercel.app';
-function tick(){let d=new Date(); let opts={weekday:'short',day:'2-digit',month:'short',year:'numeric'}; let date=d.toLocaleDateString('en-GB',opts); let time=d.toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit',hour12:true}); let el=document.getElementById('adminTime'); if(el) el.textContent=date+' — '+time+' WAT'; let el2=document.getElementById('adminDateLine'); if(el2) el2.textContent='Secure access — '+date+' — '+time+' WAT — DR';}
-setInterval(tick,1000); tick();
-async function login(){
- let email=document.getElementById('email').value.trim();
- let pw=document.getElementById('pw').value;
- if(email.toLowerCase()!=='drpillz4ever@gmail.com'){document.getElementById('msg').textContent='Access denied'; return;}
- try{
-  let r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
-  let j=await r.json();
-  if(!r.ok){document.getElementById('msg').textContent=j.error||'Login failed'; return;}
-  localStorage.setItem('admin_token',j.token);
-  document.getElementById('loginBox').classList.add('hide');
-  document.getElementById('dash').classList.remove('hide');
-  loadUsers();
- }catch(e){document.getElementById('msg').textContent='Network error';}
-}
-async function loadUsers(){
- let token=localStorage.getItem('admin_token');
- let r=await fetch(API+'/api/admin/users',{headers:{'Authorization':'Bearer '+token}});
- let j=await r.json();
- let tab=document.getElementById('usersTab');
- tab.innerHTML='<tr><th>Email</th><th>Plan</th><th>Expires</th><th>Action</th></tr>';
- (j.users||[]).forEach(u=>{
-  let tr=document.createElement('tr');
-  tr.innerHTML=`<td>${u.email}</td><td>${u.plan||'FREE'}</td><td>${u.expires_at||'-'}</td><td><button onclick="wipeOne('${u.email}')">Block</button></td>`;
-  tab.appendChild(tr);
- });
- document.getElementById('uCount').textContent=(j.users||[]).length;
-}
-async function grant(){
- let token=localStorage.getItem('admin_token');
- let email=document.getElementById('gEmail').value;
- let plan=document.getElementById('gPlan').value;
- let pid=document.getElementById('gId').value;
- let r=await fetch(API+'/api/admin/grant',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({email,plan,payment_id:pid})});
- let j=await r.json();
- document.getElementById('gMsg').textContent=j.message||j.error;
-}
-async function wipeOne(email){ document.getElementById('wipeEmail').value=email; wipe(); }
-async function wipe(){
- let token=localStorage.getItem('admin_token');
- let email=document.getElementById('wipeEmail').value;
- let r=await fetch(API+'/api/admin/wipe',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({email})});
- let j=await r.json(); alert(j.message||j.error); loadUsers();
-}
-async function postResult(){
- let token=localStorage.getItem('admin_token');
- let text=document.getElementById('resultBoard').value;
- let r=await fetch(API+'/api/admin/result',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text})});
- let j=await r.json(); alert(j.message||j.error);
-}
-</script></body></html>
+const API=(window.ODDSGPT_API_BASE||"https://oddsgpt-backend.vercel.app/api/index");
+function tok(){ return localStorage.getItem('oddsgpt_token')||''; }
+async function call(ep, body){ const r=await fetch(API+"?endpoint="+ep,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:body?JSON.stringify(body):undefined}); return r.json(); }
+async function loadStats(){ const d=await call('admin-stats'); document.getElementById('stats').innerHTML = d.ok ? `<p>Total Payments: ${d.totalPayments} • Revenue: ₦${d.totalRevenue} • Active Subs: ${d.activeSubs}</p><p class="small">${(d.recentPayments||[]).map(p=>p.payment_id+' • '+p.email+' • '+p.plan+' • ₦'+p.amount).join('<br>')||'No payments yet'}</p>` : `<p>${d.error||'Admin only — login with admin email first'}</p>`; }
+async function doGrant(){ const email=document.getElementById('grantEmail').value.trim(); const plan=document.getElementById('grantPlan').value; const d=await call('admin-grant',{email,plan}); document.getElementById('grantRes').innerHTML = d.ok ? `Granted ${plan} to ${email}. Payment ID: <b>${d.paymentId}</b> — give am to customer for support.` : (d.error||'Failed'); }
+async function findPay(){ const q=document.getElementById('q').value.trim(); const d=await call('admin-payments'); const rows=(d.payments||[]).filter(p=> (p.payment_id||'').includes(q)||(p.email||'').toLowerCase().includes(q.toLowerCase())); document.getElementById('payRes').innerHTML = rows.length? rows.map(p=>`${p.payment_id} • ${p.email} • ${p.plan} • ₦${p.amount} • ${p.created_at}`).join('<br>') : 'Not found'; }
+async function doGenerate(){ const d=await call('admin-generate'); document.getElementById('genRes').innerHTML = d.ok ? `Generated ${d.games.length} games, combined ${d.combined}` : (d.error||'Failed'); }
+async function doClearPool(){ const d=await call('admin-clear-pool'); document.getElementById('clearRes').innerHTML = d.ok ? 'Pool cleared' : (d.error||'Failed'); }
+</script><div class="card"><b>Complaints</b><br><button onclick="loadComplaints()">Load Complaints</button><div id="compRes"></div></div>
+<script>async function loadComplaints(){ const d=await call('admin-complaints'); document.getElementById('compRes').innerHTML = d.ok ? (d.complaints||[]).map(c=>c.email+' • '+(c.payment_id||'')+' • '+c.message+' • '+c.status).join('<br>')||'No complaints' : (d.error||'Failed'); }</script>
+
+<div class="card"><b>🎮 Admin — Fix Access / Games (CLEAN — No Admin-as-Customer)</b><br>
+<input id="fixEmail" placeholder="customer@email.com" style="width:100%;padding:10px;margin:6px 0;"><br>
+<select id="fixPlan"><option>DAILY HUSTLE</option><option>BANGER</option><option>QUICK WIN</option><option>TRY AM</option><option>SHARP GUY</option><option>BABA NLA</option></select>
+<input id="fixDays" type="number" value="1" style="width:80px;padding:10px;">
+<button onclick="fixAccess('grant')">Grant Access</button> <button onclick="fixAccess('extend')">Extend</button> <button onclick="fixAccess('revoke')">Revoke</button><div id="fixRes"></div><br>
+<button onclick="loadGames()">Load Pool + FREE + Codes</button><div id="gamesRes"></div></div>
+<div class="card"><b>🎫 Admin — Paste REAL SportyBet Code (No Fake Code)</b><br><small>Step 1: Build slip INSIDE SportyBet app with the games from OddsGPT. Step 2: Copy code SportyBet give you. Step 3: Paste am here. Customers go copy that EXACT code.</small><br>
+<input id="sbCode" placeholder="Paste real SportyBet code e.g. ABC123" style="width:100%;padding:10px;margin:6px 0;"><br>
+<input id="sbSlipId" placeholder="Slip ID e.g. today" value="today" style="width:100%;padding:10px;margin:6px 0;"><br>
+<textarea id="sbGames" rows="2" style="width:100%;" placeholder="Games list (optional)"></textarea><br>
+<button onclick="pasteSB()">Save Real Code for Customers</button><div id="sbRes"></div></div>
+<script>
+async function fixAccess(action){ const email=document.getElementById('fixEmail').value; const plan=document.getElementById('fixPlan').value; const days=document.getElementById('fixDays').value; const d=await call('admin-fix-access',{email,plan,days,action}); document.getElementById('fixRes').innerHTML = d.ok ? JSON.stringify(d) : (d.error||'Failed'); }
+async function loadGames(){ const d=await call('admin-games'); document.getElementById('gamesRes').innerHTML = d.ok ? ('Pool: '+(d.pool||[]).length+' | FREE: '+(d.freeSlips||[]).length+' | Codes: '+JSON.stringify(d.bookingCodes||[]).slice(0,1000)) : (d.error||'Failed'); }
+async function pasteSB(){ const code=document.getElementById('sbCode').value; const slipId=document.getElementById('sbSlipId').value; const games=document.getElementById('sbGames').value; const d=await call('admin-paste-sportybet-code',{code,slipId,games}); document.getElementById('sbRes').innerHTML = d.ok ? ('<b>Saved: '+d.code+'</b><br>'+d.note) : (d.error||'Failed'); }
+</script>
+</body></html>
