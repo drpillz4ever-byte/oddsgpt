@@ -1,36 +1,79 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OddsGPT Admin — Hidden</title><style>body{background:#050d18;color:#fff;font-family:system-ui;padding:16px}input,select,button{padding:10px;border-radius:10px;border:1px solid #293c58;background:#0a1526;color:#fff;width:100%;margin:6px 0}button{background:#1db954;color:#000;font-weight:700;border:0}.card{background:#0b1729;border:1px solid #1e344d;border-radius:14px;padding:14px;margin:12px 0}.small{color:#9aa9bd;font-size:12px}</style></head><body>
-<h2>🔒 OddsGPT Admin</h2><p class="small">Hidden page. Only ADMIN_EMAILS (drpillz4ever@gmail.com) fit enter. No link for public footer. Login first for main site, then open this page.</p>
-<div class="card"><b>Login check</b><br><button onclick="loadStats()">Load Stats</button><div id="stats"></div></div>
-<div class="card"><b>Manual Grant — for network failure / complaint</b><br><small class="small">If person pay but verify fail, grant am manually. E go generate PAY- ID.</small><input id="grantEmail" placeholder="customer email"><select id="grantPlan"><option>DAILY</option><option>BANGER</option><option>QUICK</option><option>TRY_AM</option><option>SHARP</option><option>BABA</option></select><button onclick="doGrant()">Grant Access + Generate PAY- ID</button><div id="grantRes"></div></div>
-<div class="card"><b>Find Payment by PAY- ID / Email</b><br><input id="q" placeholder="PAY-20261128-XXXXXX or email"><button onclick="findPay()">Search</button><div id="payRes"></div></div>
-<div class="card"><b>Regenerate FREE Slip (10 AM cycle)</b><br><button onclick="doGenerate()">Generate Now</button><div id="genRes"></div></div>
-<div class="card"><b>Clear Pool Cache</b><br><button onclick="doClearPool()">Clear Pool</button><div id="clearRes"></div></div>
-<script>
-const API=(window.ODDSGPT_API_BASE||"https://oddsgpt-backend.vercel.app/api/index");
-function tok(){ return localStorage.getItem('oddsgpt_token')||''; }
-async function call(ep, body){ const r=await fetch(API+"?endpoint="+ep,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:body?JSON.stringify(body):undefined}); return r.json(); }
-async function loadStats(){ const d=await call('admin-stats'); document.getElementById('stats').innerHTML = d.ok ? `<p>Total Payments: ${d.totalPayments} • Revenue: ₦${d.totalRevenue} • Active Subs: ${d.activeSubs}</p><p class="small">${(d.recentPayments||[]).map(p=>p.payment_id+' • '+p.email+' • '+p.plan+' • ₦'+p.amount).join('<br>')||'No payments yet'}</p>` : `<p>${d.error||'Admin only — login with admin email first'}</p>`; }
-async function doGrant(){ const email=document.getElementById('grantEmail').value.trim(); const plan=document.getElementById('grantPlan').value; const d=await call('admin-grant',{email,plan}); document.getElementById('grantRes').innerHTML = d.ok ? `Granted ${plan} to ${email}. Payment ID: <b>${d.paymentId}</b> — give am to customer for support.` : (d.error||'Failed'); }
-async function findPay(){ const q=document.getElementById('q').value.trim(); const d=await call('admin-payments'); const rows=(d.payments||[]).filter(p=> (p.payment_id||'').includes(q)||(p.email||'').toLowerCase().includes(q.toLowerCase())); document.getElementById('payRes').innerHTML = rows.length? rows.map(p=>`${p.payment_id} • ${p.email} • ${p.plan} • ₦${p.amount} • ${p.created_at}`).join('<br>') : 'Not found'; }
-async function doGenerate(){ const d=await call('admin-generate'); document.getElementById('genRes').innerHTML = d.ok ? `Generated ${d.games.length} games, combined ${d.combined}` : (d.error||'Failed'); }
-async function doClearPool(){ const d=await call('admin-clear-pool'); document.getElementById('clearRes').innerHTML = d.ok ? 'Pool cleared' : (d.error||'Failed'); }
-</script><div class="card"><b>Complaints</b><br><button onclick="loadComplaints()">Load Complaints</button><div id="compRes"></div></div>
-<script>async function loadComplaints(){ const d=await call('admin-complaints'); document.getElementById('compRes').innerHTML = d.ok ? (d.complaints||[]).map(c=>c.email+' • '+(c.payment_id||'')+' • '+c.message+' • '+c.status).join('<br>')||'No complaints' : (d.error||'Failed'); }</script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OddsGPT Admin - Hidden</title><style>body{background:#050d18;color:#fff;font-family:system-ui;padding:16px}input,select,button{padding:12px;border-radius:10px;border:1px solid #293c58;background:#0a1526;color:#fff;width:100%;margin:6px 0;box-sizing:border-box}button{background:#1db954;color:#000;font-weight:700;border:0;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.card{background:#0b1729;border:1px solid #1e344d;border-radius:14px;padding:14px;margin:12px 0}.small{color:#9aa9bd;font-size:12px}.ok{color:#6bdaa2}.err{color:#ff9a9a}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
+<h2>🔒 OddsGPT Admin</h2><p class="small">Hidden page. Only ADMIN (drpillz4ever@gmail.com) fit enter. No link for public footer.</p>
 
-<div class="card"><b>🎮 Admin — Fix Access / Games (CLEAN — No Admin-as-Customer)</b><br>
-<input id="fixEmail" placeholder="customer@email.com" style="width:100%;padding:10px;margin:6px 0;"><br>
-<select id="fixPlan"><option>DAILY HUSTLE</option><option>BANGER</option><option>QUICK WIN</option><option>TRY AM</option><option>SHARP GUY</option><option>BABA NLA</option></select>
-<input id="fixDays" type="number" value="1" style="width:80px;padding:10px;">
-<button onclick="fixAccess('grant')">Grant Access</button> <button onclick="fixAccess('extend')">Extend</button> <button onclick="fixAccess('revoke')">Revoke</button><div id="fixRes"></div><br>
-<button onclick="loadGames()">Load Pool + FREE + Codes</button><div id="gamesRes"></div></div>
-<div class="card"><b>🎫 Admin — Paste REAL SportyBet Code (No Fake Code)</b><br><small>Step 1: Build slip INSIDE SportyBet app with the games from OddsGPT. Step 2: Copy code SportyBet give you. Step 3: Paste am here. Customers go copy that EXACT code.</small><br>
-<input id="sbCode" placeholder="Paste real SportyBet code e.g. ABC123" style="width:100%;padding:10px;margin:6px 0;"><br>
-<input id="sbSlipId" placeholder="Slip ID e.g. today" value="today" style="width:100%;padding:10px;margin:6px 0;"><br>
-<textarea id="sbGames" rows="2" style="width:100%;" placeholder="Games list (optional)"></textarea><br>
-<button onclick="pasteSB()">Save Real Code for Customers</button><div id="sbRes"></div></div>
+<div class="card" id="loginCard"><b>Admin Login - Use main site account</b><p class="small" id="loginStatus">Checking login...</p>
+<div id="loginForm" style="display:none">
+<input id="adminEmail" placeholder="Admin email - drpillz4ever@gmail.com" type="email">
+<input id="adminPass" placeholder="Password" type="password">
+<button onclick="doAdminLogin()">Log in as Admin</button>
+<div id="loginRes"></div>
+</div>
+<div id="loggedInBox" style="display:none"><p>Logged in as <b id="adminEmailShow"></b> <span class="ok">✓ Admin</span></p><button onclick="doAdminLogout()" style="background:#ff5a5a;color:#fff">Log out</button></div>
+</div>
+
+<div class="card"><b>Login check + Current FREE Game</b><br><button onclick="loadStats()">Load Stats + FREE Game</button><div id="stats"></div></div>
+
+<div class="card"><b>Manual Grant - for network failure / complaint</b><br><small class="small">If person pay but verify fail, grant am manually. E go generate PAY- ID.</small><input id="grantEmail" placeholder="customer email"><select id="grantPlan"><option>DAILY</option><option>BANGER</option><option>QUICK</option><option>TRY_AM</option><option>SHARP</option><option>BABA</option></select><button onclick="doGrant()">Grant Access + Generate PAY- ID</button><div id="grantRes"></div></div>
+
+<div class="card"><b>Find Payment by PAY- ID / Reference / Email / Transaction ID</b><br><input id="q" placeholder="PAY-... or ODD-... or 20261128... or email"><button onclick="findPay()">Search</button><div id="payRes"></div><p class="small">Every payment show: PAY- ID, Reference (ODD-...), Paystack Transaction ID, Status (pending/success/failed), Plan, Amount</p></div>
+
+<div class="card"><b>Regenerate FREE Slip (10 AM cycle) - ONE game 1.50-2.00</b><br><button onclick="doGenerate()">Generate Now (Admin only)</button><div id="genRes"></div></div>
+
+<div class="card"><b>Clear Pool Cache</b><br><button onclick="doClearPool()">Clear Pool</button><div id="clearRes"></div></div>
+
+<div class="card"><b>Complaints</b><br><button onclick="loadComplaints()">Load Complaints</button><div id="compRes"></div></div>
+
 <script>
-async function fixAccess(action){ const email=document.getElementById('fixEmail').value; const plan=document.getElementById('fixPlan').value; const days=document.getElementById('fixDays').value; const d=await call('admin-fix-access',{email,plan,days,action}); document.getElementById('fixRes').innerHTML = d.ok ? JSON.stringify(d) : (d.error||'Failed'); }
-async function loadGames(){ const d=await call('admin-games'); document.getElementById('gamesRes').innerHTML = d.ok ? ('Pool: '+(d.pool||[]).length+' | FREE: '+(d.freeSlips||[]).length+' | Codes: '+JSON.stringify(d.bookingCodes||[]).slice(0,1000)) : (d.error||'Failed'); }
-async function pasteSB(){ const code=document.getElementById('sbCode').value; const slipId=document.getElementById('sbSlipId').value; const games=document.getElementById('sbGames').value; const d=await call('admin-paste-sportybet-code',{code,slipId,games}); document.getElementById('sbRes').innerHTML = d.ok ? ('<b>Saved: '+d.code+'</b><br>'+d.note) : (d.error||'Failed'); }
-</script>
-</body></html>
+const SUPABASE_URL="https://hssbqkvrvdjpexgsqgsh.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_f7FMboSQ_y-7Jxvm0Q8qH2oGp2hIyK";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const API=(window.ODDSGPT_API_BASE||"https://oddsgpt-backend.vercel.app/api/index");
+async function getToken(){ try{ var s=await sb.auth.getSession(); return (s && s.data && s.data.session && s.data.session.access_token)||''; }catch(e){ return ''; } }
+async function call(ep, body){ var tok=await getToken(); var r=await fetch(API+"?endpoint="+ep,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:body?JSON.stringify(body):undefined}); return r.json(); }
+async function checkLogin(){
+  try{
+    var s=await sb.auth.getSession(); var user=s && s.data && s.data.session && s.data.session.user;
+    if(user){
+      document.getElementById('loginStatus').innerHTML='<span class="ok">Logged in as '+user.email+'</span>';
+      document.getElementById('loggedInBox').style.display='block';
+      document.getElementById('adminEmailShow').textContent=user.email;
+      document.getElementById('loginForm').style.display='none';
+      if(user.email.toLowerCase()!=='drpillz4ever@gmail.com'){ document.getElementById('loginStatus').innerHTML='<span class="err">You are logged in but NOT admin. Admin na drpillz4ever@gmail.com only.</span>'; }
+    } else {
+      document.getElementById('loginStatus').textContent='Not logged in - Login below to use Admin.';
+      document.getElementById('loginForm').style.display='block';
+      document.getElementById('loggedInBox').style.display='none';
+    }
+  }catch(e){ document.getElementById('loginStatus').textContent='Could not check login - '+e.message; document.getElementById('loginForm').style.display='block'; }
+}
+async function doAdminLogin(){
+  var email=document.getElementById('adminEmail').value.trim();
+  var pass=document.getElementById('adminPass').value;
+  var res=document.getElementById('loginRes');
+  if(!email||!pass){ res.innerHTML='<span class="err">Enter email + password</span>'; return; }
+  var r=await sb.auth.signInWithPassword({email:email,password:pass});
+  if(r.error){ res.innerHTML='<span class="err">'+r.error.message+'</span>'; return; }
+  res.innerHTML='<span class="ok">Logged in! Refreshing...</span>';
+  setTimeout(function(){ checkLogin(); loadStats(); }, 500);
+}
+async function doAdminLogout(){ await sb.auth.signOut(); location.reload(); }
+async function loadStats(){
+  var d=await call('admin-stats');
+  var el=document.getElementById('stats');
+  if(!d.ok){ el.innerHTML='<p class="err">'+(d.error||'Admin only - login with admin email first')+'</p>'; return; }
+  var freeHtml='';
+  if(d.recentSlips && d.recentSlips.length){
+    var s=d.recentSlips[0]; var games=s.games; try{ if(typeof games==='string') games=JSON.parse(games); }catch(e){}
+    if(games && games.length){ var g=games[0]; freeHtml='<p><b>Current FREE:</b> '+(g.home||'')+' vs '+(g.away||'')+' - '+(g.market||'')+' - Odd '+ (s.combined||g.odd||'') +' - Bookmaker '+(s.bookmaker||g.bookmaker||'Marathon Bet')+' - Date '+(s.date||'')+' - Selected '+(s.selected_at||'')+'</p>'; }
+    else freeHtml='<p>No FREE game saved yet.</p>';
+  }
+  el.innerHTML='<p>Total Payments: '+(d.totalPayments||0)+' - Revenue: N'+(d.totalRevenue||0)+' - Active Subs: '+(d.activeSubs||0)+'</p>'+freeHtml+'<p class="small">'+((d.recentPayments||[]).map(function(p){ return (p.payment_id||'')+' | Ref: '+(p.reference||'')+' | Paystack ID: '+(p.paystack_transaction_id||'')+' | '+(p.status||'')+' | '+p.email+' | '+p.plan+' | N'+p.amount; }).join('<br>')||'No payments yet')+'</p>';
+}
+async function doGrant(){ var email=document.getElementById('grantEmail').value.trim(); var plan=document.getElementById('grantPlan').value; var d=await call('admin-grant',{email:email,plan:plan}); document.getElementById('grantRes').innerHTML = d.ok ? 'Granted '+plan+' to '+email+'. Payment ID: <b>'+d.paymentId+'</b>' : (d.error||'Failed'); }
+async function findPay(){ var q=document.getElementById('q').value.trim().toLowerCase(); var d=await call('admin-payments'); var rows=(d.payments||[]).filter(function(p){ return (p.payment_id||'').toLowerCase().includes(q)||(p.reference||'').toLowerCase().includes(q)||(p.paystack_transaction_id||'').toLowerCase().includes(q)||(p.email||'').toLowerCase().includes(q.toLowerCase()); }); document.getElementById('payRes').innerHTML = rows.length? rows.map(function(p){ return '<div style="border:1px solid #293c58;padding:8px;border-radius:8px;margin:6px 0">PAY: '+(p.payment_id||'')+'<br>Ref: '+(p.reference||'')+'<br>Paystack Transaction ID: '+(p.paystack_transaction_id||'')+'<br>Status: '+(p.status||'')+'<br>'+p.email+' | '+p.plan+' | N'+p.amount+' | '+(p.created_at||'')+'</div>'; }).join('') : 'Not found'; }
+async function doGenerate(){ var d=await call('admin-generate'); document.getElementById('genRes').innerHTML = d.ok ? 'Generated '+(d.games?d.games.length:0)+' games, combined '+d.combined : (d.error||'Failed'); if(d.ok) loadStats(); }
+async function doClearPool(){ var d=await call('admin-clear-pool'); document.getElementById('clearRes').innerHTML = d.ok ? 'Pool cleared' : (d.error||'Failed'); }
+async function loadComplaints(){ var d=await call('admin-complaints'); document.getElementById('compRes').innerHTML = (d.complaints||[]).map(function(c){ return c.email+' - '+(c.message||c.complaint||''); }).join('<br>')||'No complaints'; }
+checkLogin();
+sb.auth.onAuthStateChange(function(){ checkLogin(); });
+</script></body></html>
