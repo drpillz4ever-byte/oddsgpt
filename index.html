@@ -101,12 +101,12 @@ async function askAI(){if(!session)return showModal("login");const question=docu
 function setAIMessage(text){const out=document.getElementById("aiResult");out.classList.remove("hidden");out.textContent=text}
 async function buyPlan(plan){if(!session)return showModal("login");if(plan==="FREE"){document.getElementById("research").scrollIntoView({behavior:"smooth"});return}try{const init=await api("paystack-init",{plan});if(!init||!init.reference)throw new Error("Paystack init failed. Try again.");var __payHandled=false; function handlePaystackSuccess(payment){ if(__payHandled) return; __payHandled=true; setTimeout(function(){__payHandled=false;},5000);try{var ref=(payment&&payment.reference)||init.reference;api("paystack-verify",{reference:ref}).then(function(verified){alert("Payment verified. "+(verified.plan||plan)+" access is now active. Your Payment ID: "+(verified.paymentId||verified.reference)+" — keep am for support."); try{ var _p=JSON.parse(localStorage.getItem("oddsgpt_paid")||"{}"); _p.paymentId=verified.paymentId||verified.reference; _p.plan=verified.plan||plan; _p.expiresAt=new Date(verified.expiresAt).getTime(); _p.slipsLeft=verified.slips_left; localStorage.setItem("oddsgpt_paid",JSON.stringify(_p)); }catch(e){} setTimeout(refreshPaidFromServer,500);refreshUser();document.getElementById("account").scrollIntoView({behavior:"smooth"});}).catch(function(e){alert("Payment received; verification is pending. Please contact support with reference "+ref+". "+e.message);});}catch(e){alert("Payment received; verification is pending. Reference: "+init.reference);}}if(window.PaystackPop&&init.publicKey){try{var handler=PaystackPop.setup({key:init.publicKey,email:session.user.email,amount:init.amount*100,ref:init.reference,callback:handlePaystackSuccess,onSuccess:handlePaystackSuccess,onClose:function(){}});handler.openIframe();return;}catch(e){console.warn("Paystack popup failed, using redirect:",e.message);}}if(init.authorization_url){window.location.href=init.authorization_url;return;}throw new Error("Paystack checkout is unavailable. Please try again later.");}catch(e){if((e.message||'').includes('Failed to fetch')||(e.message||'').includes('fetch')){alert('Payment service is unavailable at the moment. Please try again in a minute. Your account and FREE access still work.');}else{alert(e.message);}}}
 async function checkStatus(){const status=document.getElementById("status");try{const response=await fetch(`${API_BASE}?endpoint=status`);const data=await response.json();if(!response.ok)throw new Error(data.error||"API unavailable");window.__backendOk=true;status.classList.add("ok");status.innerHTML=`<span class="status-light"></span><span>OddsGPT service reachable · Football ${data.footballKey?"ready":"not configured"} · Basketball ${data.basketballKey?"ready":"not configured"} · AI ${(data.geminiKey||data.groqKey)?"configured":"not configured"} · Payments ${data.paystackKey?"configured":"not configured"}</span>`}catch(e){window.__backendOk=false;status.classList.remove("ok");status.innerHTML=`<span class="status-light"></span><span>Connecting to OddsGPT services...</span>`}}
-async function boot(){renderPlans();updateFreeUI();if(typeof loadFreeGames==='function')loadFreeGames();try{fetch((window.ODDSGPT_API_BASE||'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=warmup',{cache:'no-store'}).catch(function(){});}catch(e){}await checkStatus();await refreshUser();sb.auth.onAuthStateChange((_event,newSession)=>{session=newSession;setTimeout(refreshUser,0)})}
+async function boot(){renderPlans();updateFreeUI();if(typeof loadFreeGamesV179==='function')loadFreeGamesV179();try{fetch((window.ODDSGPT_API_BASE||'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=warmup',{cache:'no-store'}).catch(function(){});}catch(e){}await checkStatus();await refreshUser();sb.auth.onAuthStateChange((_event,newSession)=>{session=newSession;setTimeout(refreshUser,0)})}
 
 function getTodayWATKey(){try{var d=new Date();var p=new Intl.DateTimeFormat('en-NG',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Africa/Lagos'}).formatToParts(d);var y=p.find(x=>x.type==='year').value,m=p.find(x=>x.type==='month').value,day=p.find(x=>x.type==='day').value;return y+'-'+m+'-'+day;}catch(e){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}}
-function updateFreeUI(){var sec=document.getElementById('freeSlipSection');if(!sec)return;sec.style.display='block';var content=document.getElementById('freeSlipContent');if(content && !document.getElementById('freeGamesList')){content.innerHTML='<p><b>Today FREE slip</b> — same for every user today, free or paid. Changes only at .</p><div id="freeGamesList"></div>';}if(typeof loadFreeGames==='function') loadFreeGames();var freeCard=document.querySelector('.plan[data-plan="FREE"], .plan.free-card');var freeBtn=document.querySelector('[data-free-btn]');if(freeBtn){freeBtn.textContent='FREE Active — See slip below';freeBtn.disabled=true;freeBtn.style.opacity='.55';}var plans=document.querySelectorAll('.plan');plans.forEach(function(pl){var nm=(pl.querySelector('h3')||pl).textContent||'';if(nm.trim().startsWith('FREE')){pl.style.display='none';}});}
+function updateFreeUI(){var sec=document.getElementById('freeSlipSection');if(!sec)return;sec.style.display='block';var content=document.getElementById('freeSlipContent');if(content && !document.getElementById('freeGamesList')){content.innerHTML='<p><b>Today FREE slip</b> — same for every user today, free or paid. Changes only at .</p><div id="freeGamesList"></div>';}if(typeof loadFreeGamesV179==='function') loadFreeGamesV179();var freeCard=document.querySelector('.plan[data-plan="FREE"], .plan.free-card');var freeBtn=document.querySelector('[data-free-btn]');if(freeBtn){freeBtn.textContent='FREE Active — See slip below';freeBtn.disabled=true;freeBtn.style.opacity='.55';}var plans=document.querySelectorAll('.plan');plans.forEach(function(pl){var nm=(pl.querySelector('h3')||pl).textContent||'';if(nm.trim().startsWith('FREE')){pl.style.display='none';}});}
 
-async function loadFreeGames(){var boxes=document.querySelectorAll('#freeGamesList');if(!boxes.length)return;try{var cachedRaw=null;try{cachedRaw=localStorage.getItem('oddsgpt_free_slip');}catch(e){}if(cachedRaw){try{var c=JSON.parse(cachedRaw);if(c&&c.games&&c.games.length){renderFreeGames(c.games,c.combined,c.date||c.serverDate);}}catch(e){}}var base=(window.ODDSGPT_API_BASE||"https://oddsgpt-backend.vercel.app/api/index");var r=await fetch(base+"?endpoint=free-slip&_t="+Date.now(),{cache:'no-store'});var d=await r.json();if(!d.ok)throw new Error('unavailable');var serverDate=d.serverDate||d.date||'';if(serverDate){var dEl=document.getElementById('freeSlipDate');if(dEl){try{var dt=new Date(serverDate);var fmt=new Intl.DateTimeFormat('en-NG',{day:'2-digit',month:'short',year:'numeric'}).format(dt);dEl.textContent=fmt;}catch(e){dEl.textContent=serverDate;}}var tEl=document.getElementById('freeTodayLabel');if(tEl){try{var dt=new Date(serverDate);var fmt=new Intl.DateTimeFormat('en-NG',{day:'2-digit',month:'short',year:'numeric'}).format(dt);tEl.textContent=fmt;}catch(e){tEl.textContent=serverDate;}}}if(!d.games||!d.games.length){try{var g2=await fetch(base+"?endpoint=generate-now&_t="+Date.now(),{cache:'no-store'});var d2=await g2.json();if(d2&&d2.games&&d2.games.length){try{localStorage.setItem('oddsgpt_free_slip',JSON.stringify({games:d2.games,combined:d2.combined,date:serverDate,serverDate:serverDate}));}catch(e){}renderFreeGames(d2.games,d2.combined,serverDate);return;}}catch(e){}try{var lr=localStorage.getItem('oddsgpt_free_slip');if(lr){var lc=JSON.parse(lr);if(lc&&lc.games&&lc.games.length){renderFreeGames(lc.games,lc.combined,lc.date||serverDate);}}}catch(e){}return;}try{localStorage.setItem('oddsgpt_free_slip',JSON.stringify({games:d.games,combined:d.combined,date:serverDate,serverDate:serverDate}));}catch(e){}renderFreeGames(d.games,d.combined,serverDate);}catch(e){}}
+async function loadFreeGames /* V181-FREE-LOGIN-CHECK */V179(){var boxes=document.querySelectorAll('#freeGamesList');if(!boxes.length)return;try{var cachedRaw=null;try{cachedRaw=localStorage.getItem('oddsgpt_free_slip');}catch(e){}if(cachedRaw){try{var c=JSON.parse(cachedRaw);if(c&&c.games&&c.games.length){renderFreeGames(c.games,c.combined,c.date||c.serverDate);}}catch(e){}}var base=(window.ODDSGPT_API_BASE||"https://oddsgpt-backend.vercel.app/api/index");var r=await fetch(base+"?endpoint=free-slip&_t="+Date.now(),{cache:'no-store'});var d=await r.json();if(!d.ok)throw new Error('unavailable');var serverDate=d.serverDate||d.date||'';if(serverDate){var dEl=document.getElementById('freeSlipDate');if(dEl){try{var dt=new Date(serverDate);var fmt=new Intl.DateTimeFormat('en-NG',{day:'2-digit',month:'short',year:'numeric'}).format(dt);dEl.textContent=fmt;}catch(e){dEl.textContent=serverDate;}}var tEl=document.getElementById('freeTodayLabel');if(tEl){try{var dt=new Date(serverDate);var fmt=new Intl.DateTimeFormat('en-NG',{day:'2-digit',month:'short',year:'numeric'}).format(dt);tEl.textContent=fmt;}catch(e){tEl.textContent=serverDate;}}}if(!d.games||!d.games.length){try{var g2=await fetch(base+"?endpoint=generate-now&_t="+Date.now(),{cache:'no-store'});var d2=await g2.json();if(d2&&d2.games&&d2.games.length){try{localStorage.setItem('oddsgpt_free_slip',JSON.stringify({games:d2.games,combined:d2.combined,date:serverDate,serverDate:serverDate}));}catch(e){}renderFreeGames(d2.games,d2.combined,serverDate);return;}}catch(e){}try{var lr=localStorage.getItem('oddsgpt_free_slip');if(lr){var lc=JSON.parse(lr);if(lc&&lc.games&&lc.games.length){renderFreeGames(lc.games,lc.combined,lc.date||serverDate);}}}catch(e){}return;}try{localStorage.setItem('oddsgpt_free_slip',JSON.stringify({games:d.games,combined:d.combined,date:serverDate,serverDate:serverDate}));}catch(e){}renderFreeGames(d.games,d.combined,serverDate);}catch(e){}}
 function renderFreeGames(games,combined,serverDate){var boxes=document.querySelectorAll('#freeGamesList');if(!boxes.length||!games||!games.length)return;var html='';for(var i=0;i<games.length;i++){var g=games[i];html+='<div style="border:1px solid #293c58;border-radius:12px;padding:10px;margin:8px 0;background:#0b1729"><b>'+(i+1)+'. '+g.home+' vs '+g.away+'</b><br><small>'+g.league+' • '+g.kickoff+'</small><br><small style="color:#cfe8d8">'+g.market+' — '+g.pick+' @ '+g.odd+'</small><br><small style="color:#9aa9bd">'+g.reason+'</small></div>';}var footer='';try{var dt=new Date(serverDate);var fmt=new Intl.DateTimeFormat('en-NG',{day:'2-digit',month:'short',year:'numeric'}).format(dt);footer='<p style="font-size:12px;color:#9aa9bd">OddsGPT FREE • '+fmt+' • Combined: '+combined+'</p>';}catch(e){footer='<p style="font-size:12px;color:#9aa9bd">OddsGPT FREE • Combined: '+combined+'</p>';}html+=footer;boxes.forEach(function(box){box.innerHTML=html;});}
 function startFreeCountdown(){} // V172: no countdown, change silent at 10AM
 function updateFreeCountdown(){} // V166: server countdown in startFreeCountdown
@@ -116,7 +116,7 @@ function updateDateTime(){try{var now=new Date();var datePart=new Intl.DateTimeF
 </script>
 
 <script>
-document.addEventListener('DOMContentLoaded', function(){ if(typeof loadFreeGames==='function') loadFreeGames();
+document.addEventListener('DOMContentLoaded', function(){ if(typeof loadFreeGamesV179==='function') loadFreeGamesV179();
   const grid = document.getElementById('plansGrid') || document.querySelector('.plans-grid');
   if(grid){ grid.style.display='grid'; grid.style.visibility='visible'; }
 });
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(refreshPaid
 
 
 <script>
-// V181-FINAL FIX-ALL: Auth, Forgot Password, Eye, Autofill, Wish Box, Double Handlers
+// V181-REQUIRED FIX-ALL: Auth, Forgot Password, Eye, Autofill, Wish Box, Double Handlers
 (function(){
   // Eye toggles - delegate once, no double handlers
   document.addEventListener('click', function(e){
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(refreshPaid
 </script>
 
 
-<!-- V181-FINAL MATURE + REAL CODE -->
+<!-- V181-REQUIRED MATURE + REAL CODE -->
 <div style="background:#0b1729;border:1px solid #1e344d;border-radius:14px;padding:14px;margin:14px 0;text-align:center;">
   <div style="font-size:13px;color:#cbd5e1;">🔒 Secure Payment via Paystack &nbsp;•&nbsp; ✅ Real Fixtures from Official Data &nbsp;•&nbsp; 📊 Smart Analysis, No Guaranteed Wins</div>
   <div style="font-size:12px;color:#9aa9bd;margin-top:6px;">OddsGPT NG — Analysis platform. We provide research and analysis, not guaranteed outcomes. Play responsibly. 18+ only.</div>
@@ -297,47 +297,152 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){
 <div id="sportyCodeNote" style="font-size:12px;color:#9aa9bd;text-align:center;margin:6px 0;"></div>
 
 <script>
-// V181: FREE only logged-in + getUser + Auth header
+// V179: if FREE slip empty, auto-try force-free once, show reason instead of empty box
+(function(){
+  var _orig = window.loadFreeGamesV179 || window.loadFreeGames;
+  window.loadFreeGames = async function(){
+    try{ if(typeof _orig==='function') await _orig(); }catch(e){}
+    setTimeout(async function(){
+      try{
+        var box = document.querySelector('.free-slip-box') || document.getElementById('freeSlipBox');
+        var txt = box ? box.textContent : '';
+        if(!txt || txt.trim().length < 30 || txt.includes('Your FREE Slip For Today') && !txt.includes('vs') && !txt.includes('Over')){
+          // Try force-free
+          var base = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+          var r = await fetch(base+'?endpoint=force-free',{cache:'no-store'}); var d = await r.json();
+          if(d && d.games && d.games.length){
+            // Reload via original to show new slip (now cached)
+            if(typeof _orig==='function') await _orig();
+          } else {
+            if(box){ var err=document.createElement('div'); err.style.cssText='color:#ff9a9a;font-size:13px;margin-top:8px;'; err.textContent='FREE slip never generate yet — Open Admin → Regenerate, or open generate link: '+base+'?endpoint=generate-now . If still empty, check Supabase daily_slips table + API keys for diag.'; box.appendChild(err); }
+          }
+        }
+      }catch(e){}
+    }, 1500);
+  };
+  // Auto-call on load if function exists
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ if(typeof window.loadFreeGames==='function') window.loadFreeGames(); }, 500); });
+})();
+</script>
+
+<script>
+// V180 FINAL FIX: define frontend getUser() - was missing, caused Paystack popup "getUser is not defined"
 async function getUser(){
   try{
     if(typeof sb !== 'undefined' && sb.auth){
       var s = await sb.auth.getSession();
       var u = s && s.data && s.data.session && s.data.session.user;
-      if(u) return {email:(u.email||'').toLowerCase(), id:u.id};
+      if(u) return {email: (u.email||'').toLowerCase(), id: u.id};
     }
+    if(typeof session !== 'undefined' && session && session.user) return {email:(session.user.email||'').toLowerCase(), id: session.user.id};
   }catch(e){}
   return null;
 }
 window.getUser = getUser;
+// V180: Paystack must send Authorization token to backend, else backend getUser returns null
 window.getAuthToken = async function(){
-  try{ if(typeof sb !== 'undefined' && sb.auth){ var s = await sb.auth.getSession(); return (s && s.data && s.data.session && s.data.session.access_token)||''; } }catch(e){}
+  try{
+    if(typeof sb !== 'undefined' && sb.auth){
+      var s = await sb.auth.getSession();
+      return (s && s.data && s.data.session && s.data.session.access_token) || '';
+    }
+  }catch(e){}
   return '';
 };
 </script>
+
+
 <script>
-// V181: block FREE for visitors
+// V181: FREE game ONLY for logged-in. Never call free-slip without token.
 (function(){
-  var _orig = window.loadFreeGames;
+  var _origLoad = window.loadFreeGames;
   window.loadFreeGames = async function(){
     try{
-      var sess=null;
-      if(typeof sb!=='undefined' && sb.auth){ var s = await sb.auth.getSession(); sess = s && s.data && s.data.session; }
+      var sess = null;
+      if(typeof sb !== 'undefined' && sb.auth){ var s = await sb.auth.getSession(); sess = s && s.data && s.data.session; }
       var box = document.querySelector('.free-slip-box') || document.getElementById('freeSlipBox');
       if(!sess){
-        if(box){ box.style.display='block'; box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#c5d1e2">Login to view today\'s FREE game. One game per day, selected at 10:00 AM WAT, odds 1.50-2.00.</p><button onclick="document.querySelector(\'[data-login]\')?.click() || (location.href=\'#login\')" style="background:#6bdaa2;color:#000;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer">Log in to view FREE game</button>'; }
+        if(box){ box.style.display='block'; box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#c5d1e2">Login to view today\'s FREE game. One game per day, selected at 10:00 AM WAT, odds 1.50-2.00.</p><button onclick="document.querySelector(\'[data-login]\')?.click() || location.reload()" style="background:#6bdaa2;color:#000;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer">Log in to view FREE game</button>'; }
         return;
       }
-      if(typeof _orig==='function'){
-        var _fetch=window.fetch;
-        var _token=sess.access_token;
-        window.fetch=function(url,opts){
-          try{ var u=String(url||''); if(u.includes('endpoint=free-slip')){ opts=opts||{}; opts.headers=Object.assign({}, opts.headers||{}, {Authorization:'Bearer '+_token}); } }catch(e){}
-          return _fetch(url,opts);
+      // Logged in: call free-slip WITH token, backend will reject without it
+      if(typeof _origLoad === 'function'){
+        // Monkey-patch fetch for free-slip to include token (in case original does not)
+        var _fetch = window.fetch;
+        var _token = sess.access_token;
+        window.fetch = function(url, opts){
+          try{
+            var u = String(url||'');
+            if(u.includes('endpoint=free-slip')){
+              opts = opts || {}; opts.headers = Object.assign({}, opts.headers||{}, {Authorization:'Bearer '+_token});
+            }
+          }catch(e){}
+          return _fetch(url, opts);
         };
-        try{ await _orig(); } finally { window.fetch=_fetch; }
+        try{ await _origLoad(); } finally { window.fetch = _fetch; }
       }
     }catch(e){}
   };
+})();
+</script>
+
+
+<script>
+// V181.1 HOTFIX: fix logged-in but still shows Login race + show real backend message
+(function(){
+  async function getSess(){
+    try{
+      if(typeof sb!=='undefined' && sb.auth){
+        var s = await sb.auth.getSession();
+        return s && s.data && s.data.session;
+      }
+    }catch(e){}
+    return null;
+  }
+  async function tryLoadFree(){
+    var sess = await getSess();
+    if(!sess){
+      await new Promise(r=>setTimeout(r,1500));
+      sess = await getSess();
+    }
+    var box = document.querySelector('.free-slip-box') || document.getElementById('freeSlipBox');
+    if(!sess){
+      if(box){ box.style.display='block'; box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#c5d1e2">Login to view today\'s FREE game. One game per day, selected at 10:00 AM WAT, odds 1.50-2.00.</p>'; }
+      return;
+    }
+    try{
+      var base = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+      var r = await fetch(base+'?endpoint=free-slip',{headers:{Authorization:'Bearer '+sess.access_token}, cache:'no-store'});
+      var d = await r.json();
+      if(d && d.games && d.games.length){
+        var g = d.games[0];
+        var title = (g.home||g.homeTeam||'') + ' vs ' + (g.away||g.awayTeam||'');
+        if(!title || title.trim()=='vs') title = g.fixture||g.match||"Today's FREE Game";
+        var market = g.market||g.selection||g.pick||'';
+        var odd = g.combined || g.odd || g.odds || '';
+        if(box){
+          box.innerHTML = '<h3>Your FREE Game For Today - ' + (d.date||'') + '</h3>'
+            + '<div style="font-size:15px;font-weight:700;margin:6px 0">'+ title +'</div>'
+            + '<div style="font-size:13px;color:#c5d1e2">'+ market +' - Odd: <b style="color:#6bdaa2">'+ odd +'</b> &nbsp; Bookmaker: '+(d.bookmaker||g.bookmaker||'Marathon Bet')+'</div>'
+            + '<div style="font-size:12px;color:#8fa3b8;margin-top:4px">Kickoff: '+(g.kickoff||g.time||g.date||'')+' &nbsp; Odds 1.50-2.00 verified</div>';
+        }
+        return;
+      } else {
+        if(box){
+          var isAdmin2 = sess.user && sess.user.email && sess.user.email.toLowerCase()==='drpillz4ever@gmail.com';
+          if(isAdmin2){
+            box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#ffd27a">No FREE game saved for today yet (SQL fix clear am). As admin, go Admin page - Generate FREE Game for today, then refresh.</p><a href="/admin.html" style="display:inline-block;background:#6bdaa2;color:#000;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none">Open Admin - Generate FREE Game</a>';
+          } else {
+            box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#c5d1e2">No FREE game saved yet for today. Check back after 10:00 AM WAT.</p>';
+          }
+        }
+        return;
+      }
+    }catch(e){ console.log('free-slip error', e); }
+  }
+  window.loadFreeGames = tryLoadFree;
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(tryLoadFree, 800); });
+  if(typeof sb!=='undefined' && sb.auth){ sb.auth.onAuthStateChange(function(){ setTimeout(tryLoadFree, 500); }); }
 })();
 </script>
 
