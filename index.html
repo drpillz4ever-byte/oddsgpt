@@ -499,13 +499,58 @@ async function verifyPaystackPayment(reference){
 
       // Override payWithPaystack to call ORIGINAL buyPlan (which does paystack-init + popup)
       window.payWithPaystack = async function(){
-        if(!window._pdData) return;
-        var plan = window._pdData.plan;
-        document.getElementById('pdMsg').textContent = 'Opening Paystack...';
-        closePayDetails();
-        // Call original - it will do paystack-init + PaystackPop + verify
-        return originalBuyPlan(plan);
-      };
+  var data = window._pdData; if(!data){ alert('No payment details - pick plan again'); return; }
+  var msg = document.getElementById('pdMsg'); 
+  var btn = document.querySelector('#pdMethodBox button');
+  if(msg) msg.textContent='Connecting to Paystack... please wait';
+  if(btn) btn.textContent='Connecting...';
+  try{
+    var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var token = '';
+    try{ if(typeof sb!=='undefined' && sb.auth){ var s = await sb.auth.getSession(); token = s && s.data && s.data.session && s.data.session.access_token || ''; } }catch(e){}
+    if(!token && typeof session!=='undefined' && session && session.access_token) token = session.access_token;
+    var r = await fetch(base+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({plan: data.plan, txnId: data.txnId, transactionId: data.transactionId})});
+    var txt = await r.text();
+    var d; try{ d = JSON.parse(txt); }catch(e){ d = {ok:false, error: txt.slice(0,200)}; }
+    if(!r.ok || !d.ok){
+      var errMsg = d.error || ('HTTP '+r.status+' - Backend no gree');
+      if(msg) msg.textContent = 'Error: ' + errMsg;
+      if(btn) btn.textContent='Pay with Paystack';
+      alert('Paystack no connect: ' + errMsg + '
+
+Check: 1. You don login? 2. Vercel oddsgpt-backend Env: PAYSTACK_SECRET_KEY, PAYSTACK_PUBLIC_KEY must dey, Redeploy');
+      return;
+    }
+    if(msg) msg.textContent='Paystack connected - opening popup...';
+    if(btn) btn.textContent='Pay with Paystack';
+    var authUrl = d.authorization_url;
+    if(window.PaystackPop && d.publicKey){
+      var email = '';
+      try{ if(typeof session!=='undefined' && session && session.user) email = session.user.email; }catch(e){}
+      try{ if(!email && typeof sb!=='undefined' && sb.auth){ var u = await sb.auth.getUser(); email = u.data.user?.email||''; } }catch(e){}
+      try{
+        var handler = PaystackPop.setup({key: d.publicKey, email: email || d.email || '', amount: d.amount*100, ref: d.reference,
+          callback: function(resp){
+            if(msg) msg.textContent='Verifying payment...';
+            fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({reference: resp.reference})}).then(function(rv){return rv.json();}).then(function(vd){
+              if(vd.ok){ alert('Payment verified! Plan: '+vd.plan+'. Payment ID: '+vd.paymentId); closePayDetails(); location.reload(); }
+              else{ if(msg) msg.textContent = 'Verification failed: '+(vd.error||'try again'); }
+            });
+          },
+          onClose: function(){ if(msg) msg.textContent='Payment window closed'; if(btn) btn.textContent='Pay with Paystack'; }
+        });
+        handler.openIframe(); return;
+      }catch(e){ if(authUrl){ window.location.href = authUrl; return; } if(msg) msg.textContent='Popup blocked - '+e.message; return; }
+    }
+    if(authUrl){ window.location.href = authUrl; return; }
+    if(msg) msg.textContent='No Paystack URL - check PAYSTACK_PUBLIC_KEY in Vercel';
+  }catch(e){ 
+    if(msg) msg.textContent = 'Connection error: '+e.message;
+    if(btn) btn.textContent='Pay with Paystack';
+    alert('Paystack no connect: '+e.message+'
+Open https://oddsgpt-backend.vercel.app/api/index?endpoint=status for phone browser - if e show error, backend down or env missing');
+  }
+};
       console.log('V181.4 buyPlan wrapped OK');
     }
     tries++;
