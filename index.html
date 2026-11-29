@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(refreshPaid
         try{ document.querySelectorAll('.modal').forEach(function(m){ m.style.display='none'; }); }catch(e){}
         showModal && showModal('login');
       } else { alert('Session expired. Open reset link again from email.'); }
-    }catch(e){ alert('Reset failed: '+(e.message||'Link may have expired. Request new link.')); }
+    }catch(e){ alert('Reset failed: '+e.message||'Link may have expired. Request new link.')); }
   };
   // Complaint / Help box - single handler
   window.sendComplaint = async function(){
