@@ -336,7 +336,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
         <li>1 shared selection each day</li>
         <li>Maximum 1 selection in the slip</li>
         <li>Same daily slip for all members</li>
-        <li>Refreshes at midnight Nigeria time</li>
+        <li>Refreshes daily at 11:10 AM Nigeria time</li>
         <li>AI Chat not included</li>
       </ul>
       <button class="btn" data-free-btn="" onclick="buyPlan('FREE')">Get free access</button>
@@ -428,7 +428,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
       <button class="btn" onclick="buyPlan('BABA')" style="background:#d4b25a;color:#1a1400;border-color:#d4b25a">Choose BABA NLA</button>
     </article>
   </div>
-  <div class="note"><strong>How slip allowances work:</strong> The FREE plan gives one shared daily selection. BANGER is one separate high-odds slip and does not include a SAFE slip. QUICK WIN and higher paid plans (except BANGER) include one daily SAFE slip targeting 2.00–3.00; it counts as one slip in your daily allowance and can contain up to 7 selections. Remaining daily slips are additional slips. Daily allowances reset at midnight Nigeria time. Odds shown are targets, not promises; actual odds depend on available markets. *BABA NLA AI access remains subject to fair-use and abuse-prevention limits.</div>
+  <div class="note"><strong>How slip allowances work:</strong> The FREE plan gives one shared daily selection. BANGER is one separate high-odds slip and does not include a SAFE slip. QUICK WIN and higher paid plans (except BANGER) include one daily SAFE slip targeting 2.00–3.00; it counts as one slip in your daily allowance and can contain up to 7 selections. Remaining daily slips are additional slips. Daily allowances reset daily at 11:10 AM Nigeria time (WAT). Odds shown are targets, not promises; actual odds depend on available markets. *BABA NLA AI access remains subject to fair-use and abuse-prevention limits.</div>
 </section>
 <!-- V193 Payment Success Banner -->
 <div id="paymentSuccessBanner">
@@ -590,7 +590,7 @@ async function getAuthTokenSafe(){ try{ if(typeof sb!=='undefined' && sb.auth){ 
 window.getAuthToken = window.getAuthToken || getAuthTokenSafe;
 let selectedDay="today",selectedSport="ALL",session=null,currentProfile=null,usage=null,activeSubscription=null;
 const plans=[
-{id:"FREE",name:"FREE",price:0,desc:"Try the daily shared selection before upgrading.",odds:"Target combined odds: 1.50–2.00",tag:"GET STARTED",features:["1 shared selection each day","Maximum 1 selection in the slip","Same daily slip for all members","Refreshes at midnight Nigeria time","AI Chat not included"],button:"Get free access"},
+{id:"FREE",name:"FREE",price:0,desc:"Try the daily shared selection before upgrading.",odds:"Target combined odds: 1.50–2.00",tag:"GET STARTED",features:["1 shared selection each day","Maximum 1 selection in the slip","Same daily slip for all members","Refreshes daily at 11:10 AM Nigeria time","AI Chat not included"],button:"Get free access"},
 {id:"BANGER",name:"BANGER",price:100,desc:"A single high-odds slip for a one-day run.",odds:"Target combined odds: 1.00–100.00",features:["1 slip for the day","Up to 20 selections","Valid for 1 day","No automatic SAFE slip","AI Chat not included"],button:"Choose BANGER"},
 {id:"QUICK",name:"QUICK WIN",price:200,desc:"A daily SAFE slip plus one additional slip.",odds:"SAFE: 2.00–3.00 · Additional: 1.00–100.00",features:["2 slips per day: 1 SAFE + 1 additional","SAFE slip: maximum 7 selections","Additional slip: up to 10 selections","Valid for 1 day","AI Chat not included"],button:"Choose QUICK WIN"},
 {id:"DAILY",name:"DAILY HUSTLE",price:300,desc:"More daily options, with access to AI assistance.",odds:"SAFE: 2.00–3.00 · Additional: 1.00–100.00",tag:"MOST POPULAR",popular:true,features:["3 slips per day: 1 SAFE + 2 additional","SAFE slip: maximum 7 selections","Additional slips: up to 15 selections each","1 AI Chat request per day","Valid for 1 day"],button:"Choose DAILY HUSTLE"},
@@ -706,7 +706,7 @@ async function askAI(){
   }catch(e){
     let msg = e.message||"Request failed";
     if(msg.includes("AI Chat is available from DAILY HUSTLE")){ out.textContent="AI access starts from DAILY HUSTLE. View the plans section for upgrade details."; }
-    else if(msg.includes("Daily AI limit")||msg.includes("AI limit")){ out.innerHTML=`<p style="color:#ff9a9a">⚠️ ${escapeHtml(msg)}</p><p class="tiny">Resets at midnight Africa/Lagos. BABA NLA has unlimited access with abuse protection.</p>`; }
+    else if(msg.includes("Daily AI limit")||msg.includes("AI limit")){ out.innerHTML=`<p style="color:#ff9a9a">⚠️ ${escapeHtml(msg)}</p><p class="tiny">Resets at 11:10 AM Africa/Lagos. BABA NLA has unlimited access with abuse protection.</p>`; }
     else { out.innerHTML=`<p style="color:#ff9a9a">${escapeHtml(msg)}</p>`; }
   }finally{
     if(btn){ btn.disabled=false; btn.textContent="Send to AI"; }
@@ -737,7 +737,7 @@ async function boot(){
   renderPlans();updateFreeUI();if(typeof loadFreeGames==='function')loadFreeGames();try{fetch((window.ODDSGPT_API_BASE||'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=warmup',{cache:'no-store'}).catch(function(){});}catch(e){}await checkStatus();await refreshUser();if(sb?.auth)sb.auth.onAuthStateChange((_event,newSession)=>{session=newSession;setTimeout(refreshUser,0)})}
 
 function getTodayWATKey(){try{var d=new Date();var p=new Intl.DateTimeFormat('en-NG',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Africa/Lagos'}).formatToParts(d);var y=p.find(x=>x.type==='year').value,m=p.find(x=>x.type==='month').value,day=p.find(x=>x.type==='day').value;return y+'-'+m+'-'+day;}catch(e){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}}
-function updateFreeUI(){var sec=document.getElementById('freeSlipSection');if(!sec)return;sec.style.display='block';var content=document.getElementById('freeSlipContent');if(content && !document.getElementById('freeGamesList')){content.innerHTML='<p><b>Today’s shared FREE slip</b> — the same published selection is available to eligible users and is refreshed daily.</p><div id="freeGamesList"></div>';}if(typeof loadFreeGames==='function') loadFreeGames();var freeCard=document.querySelector('.plan[data-plan="FREE"], .plan.free-card');var freeBtn=document.querySelector('[data-free-btn]');if(freeBtn){freeBtn.textContent='FREE Active — See slip below';freeBtn.disabled=true;freeBtn.style.opacity='.55';}var plans=document.querySelectorAll('.plan');plans.forEach(function(pl){var nm=(pl.querySelector('h3')||pl).textContent||'';if(nm.trim().startsWith('FREE')){pl.style.display='none';}});}
+function updateFreeUI(){var sec=document.getElementById('freeSlipSection');if(!sec)return;sec.style.display='block';var content=document.getElementById('freeSlipContent');if(content && !document.getElementById('freeGamesList')){content.innerHTML='<p><b>Today’s shared FREE slip</b> — the same published selection is available to eligible users and is refreshed daily.</p><div id="freeGamesList"></div>';}if(typeof loadFreeGames==='function') loadFreeGames();var freeCard=document.querySelector('.plan[data-plan="FREE"], .plan.free-card');var freeBtn=document.querySelector('[data-free-btn]');if(freeBtn){freeBtn.textContent='FREE Active — See slip below';freeBtn.disabled=true;freeBtn.style.opacity='.55';}}
 
 
 async function loadFreeGames(){
@@ -775,7 +775,7 @@ async function loadFreeGames(){
 
     if (!response.ok || !data || data.ok === false) {
       const message = data && data.code === 'FREE_SLIP_DATABASE_ERROR'
-        ? 'The FREE selection service is temporarily unavailable. Please try again later.'
+        ? 'We could not read today’s FREE selection from the database. The selection will appear here once the daily record is available.'
         : (data && data.error) || 'No FREE selection has been published for today yet.';
       showMessage(message, '#ffd27a');
       return;
@@ -2188,3 +2188,52 @@ setTimeout(function(){
 })();
 </script>
 </body></html>
+
+
+<!-- V201.1 customer experience refinements -->
+<style id="v2011-ui-fixes">
+/* Login: no large loading/success banners; errors remain visible. */
+#loginMsg.loading,#loginMsg.success{display:none!important}
+#loginMsg.error{display:block!important}
+#loginModal .modal-box{width:min(420px,calc(100vw - 28px));padding:22px}
+#loginModal .btn[disabled]{opacity:.82}
+/* Plans: consistent, readable cards without cramped three-column text. */
+#plansGrid,.plans-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
+#plansGrid>.plan,.plans-grid>.plan{width:100%;min-width:0;min-height:390px;padding:22px;overflow:hidden}
+#plansGrid .plan-name,.plans-grid .plan-name{font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+#plansGrid .plan-desc,.plans-grid .plan-desc{min-height:48px;line-height:1.5}
+#plansGrid .price,.plans-grid .price{font-size:34px;line-height:1.15;white-space:nowrap}
+#plansGrid .plan-odds,.plans-grid .plan-odds{line-height:1.5;min-height:52px}
+#plansGrid ul,.plans-grid ul{margin:14px 0 18px;padding:0}
+#plansGrid li,.plans-grid li{font-size:13px;line-height:1.5;padding:7px 0;overflow-wrap:anywhere}
+#plansGrid .btn,.plans-grid .btn{width:100%;white-space:normal;line-height:1.3;min-height:46px}
+.free-slip-box{border:1px solid #355b4a!important;border-radius:18px!important;padding:20px!important;background:linear-gradient(145deg,#10271f,#0c1926)!important;margin:20px 0 28px!important}
+#freeGamesList{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){#plansGrid,.plans-grid{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}#plansGrid>.plan,.plans-grid>.plan{min-height:0;padding:19px}.plan-desc{min-height:0!important}}
+</style>
+<script>
+(function(){
+  // Keep the login form quiet: show only actionable errors. The button itself
+  // indicates progress; successful login closes the modal on the next refresh.
+  const msg=document.getElementById('loginMsg');
+  if(msg && !msg.classList.contains('error')) msg.style.display='none';
+  const original=window.showLoginMsg;
+  if(typeof original==='function'){
+    window.showLoginMsg=function(text,type){
+      const el=document.getElementById('loginMsg');
+      if(!el)return;
+      if(type==='error'){
+        original(text,type);
+        el.style.display='block';
+      }else{
+        el.textContent='';el.className='';el.style.display='none';
+      }
+    };
+  }
+  // Use concise button progress text instead of a second status banner.
+  const loginBtn=document.querySelector('#loginModal button[onclick*="login"],#loginModal button');
+  if(loginBtn && /log in/i.test(loginBtn.textContent||'')){
+    loginBtn.dataset.v2011Quiet='1';
+  }
+})();
+</script>
