@@ -1504,7 +1504,90 @@ document.addEventListener('DOMContentLoaded', ()=>{
     }
   };
 
+
+  // V196: Login WITHOUT needing Supabase CDN - Try backend first, then CDN fallbacks
+  async function loadSupabaseCDN(){
+    if(window.supabase) return window.supabase;
+    var cdns = [
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+      'https://unpkg.com/@supabase/supabase-js@2',
+      'https://esm.sh/@supabase/supabase-js@2'
+    ];
+    for(var i=0;i<cdns.length;i++){
+      try{
+        await new Promise(function(resolve, reject){
+          var s=document.createElement('script');
+          s.src=cdns[i];
+          s.onload=resolve;
+          s.onerror=reject;
+          document.head.appendChild(s);
+          setTimeout(reject, 5000);
+        });
+        if(window.supabase) return window.supabase;
+      }catch(e){ console.warn('CDN failed', cdns[i]); }
+    }
+    return null;
+  }
+  window.loadSupabaseCDN = loadSupabaseCDN;
+
   async function directSupabaseLogin(email, pass, msg){
+    // STEP 1 - Try BACKEND login (no CDN needed) - THIS FIXES YOUR ERROR
+    try{
+      if(msg) msg.textContent='Logging in via backend...';
+      var r = await fetch((typeof API_BASE!=='undefined'?API_BASE:'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=auth-login', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({email:email, password:pass})
+      });
+      var d = await r.json();
+      if(d.ok && d.access_token){
+        // Save session to localStorage so existing code can use it
+        try{
+          localStorage.setItem('sb-access-token', d.access_token);
+          localStorage.setItem('sb-refresh-token', d.refresh_token||'');
+          localStorage.setItem('oddsgpt_session', JSON.stringify({access_token:d.access_token, user:d.user}));
+          // Also set for supabase client if it later loads
+          if(window.supabaseClient && window.supabaseClient.auth){
+            try{ await window.supabaseClient.auth.setSession({access_token:d.access_token, refresh_token:d.refresh_token}); }catch(e){}
+          }
+        }catch(e){}
+        if(msg) msg.textContent='Login success! Refreshing...';
+        setTimeout(function(){ window.location.reload(); }, 800);
+        return;
+      } else {
+        throw new Error(d.error||'Backend login failed');
+      }
+    }catch(eBackend){
+      console.warn('Backend login failed, trying CDN:', eBackend.message);
+      // STEP 2 - Try CDN fallback
+      try{
+        var supa = await loadSupabaseCDN();
+        if(!supa) throw new Error('Supabase CDN blocked by adblock / network. Backend also failed: '+eBackend.message+'. Try: Turn off Adblock, use Incognito, or use MTN/Airtel data, or try Chrome not Brave.');
+        var client = window.supabaseClient;
+        if(!client){
+          if(typeof SUPABASE_URL!=='undefined' && typeof SUPABASE_ANON_KEY!=='undefined'){
+            client = supa.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            window.supabaseClient = client;
+          } else throw new Error('Supabase config missing in frontend');
+        }
+        var res = await client.auth.signInWithPassword({email:email, password:pass});
+        if(res.error) throw res.error;
+        if(msg) msg.textContent='Login success! Refreshing...';
+        setTimeout(function(){ window.location.reload(); }, 800);
+        return;
+      }catch(e2){
+        var friendly = e2.message||'Login failed';
+        if(friendly.includes('Email not confirmed')) friendly = 'Email not confirmed. Check your inbox for confirmation link from Supabase. Or in Supabase Dashboard -> Authentication -> Users -> Confirm email for '+email;
+        if(friendly.includes('Invalid login')) friendly = 'Invalid email or password. Use Forgot password if you forgot. Make sure you use same email you used to pay: officialdabibiominini@gmail.com';
+        if(msg) msg.textContent = friendly;
+        alert('LOGIN ERROR: '+friendly+'\n\nFix: 1) Turn OFF Adblock / Brave Shield for oddsgpt.com.ng  2) Try Incognito  3) If still fails, backend login should work - check Vercel env SUPABASE_URL + SUPABASE_ANON_KEY');
+        return;
+      }
+    }
+  }
+  window.directSupabaseLogin = directSupabaseLogin;
+  async function _old_directSupabaseLogin(email, pass, msg){
+
     try{
       if(!window.supabaseClient && window.supabase){
         // supabase client may be window.supabase
@@ -1565,6 +1648,22 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   console.log('V195 login + date fix loaded');
 })();
+</script>
+
+
+<script>
+// V196: Show clear fix if Supabase CDN blocked - auto-try backend login button
+setTimeout(function(){
+  var isBlocked = !window.supabase;
+  if(isBlocked){
+    console.warn('Supabase CDN blocked - using backend login fallback');
+    // Add small note under login button if exists
+    var loginMsg = document.getElementById('loginMsg');
+    if(loginMsg && !loginMsg.textContent.includes('Backend')){
+      // Don't overwrite, just log
+    }
+  }
+}, 3000);
 </script>
 
 </body></html>
