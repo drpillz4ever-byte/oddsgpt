@@ -513,12 +513,10 @@ async function verifyPaystackPayment(reference){
     var txt = await r.text();
     var d; try{ d = JSON.parse(txt); }catch(e){ d = {ok:false, error: txt.slice(0,200)}; }
     if(!r.ok || !d.ok){
-      var errMsg = d.error || ('HTTP '+r.status+' - Backend no gree');
+      var errMsg = d.error || ('HTTP '+r.status);
       if(msg) msg.textContent = 'Error: ' + errMsg;
       if(btn) btn.textContent='Pay with Paystack';
-      alert('Paystack no connect: ' + errMsg + '
-
-Check: 1. You don login? 2. Vercel oddsgpt-backend Env: PAYSTACK_SECRET_KEY, PAYSTACK_PUBLIC_KEY must dey, Redeploy');
+      alert('Paystack no connect: ' + errMsg);
       return;
     }
     if(msg) msg.textContent='Paystack connected - opening popup...';
@@ -533,24 +531,114 @@ Check: 1. You don login? 2. Vercel oddsgpt-backend Env: PAYSTACK_SECRET_KEY, PAY
           callback: function(resp){
             if(msg) msg.textContent='Verifying payment...';
             fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({reference: resp.reference})}).then(function(rv){return rv.json();}).then(function(vd){
-              if(vd.ok){ alert('Payment verified! Plan: '+vd.plan+'. Payment ID: '+vd.paymentId); closePayDetails(); location.reload(); }
-              else{ if(msg) msg.textContent = 'Verification failed: '+(vd.error||'try again'); }
-            });
+              // V3 FIX: Close modal FIRST, then show paid games - don't leave modal hanging
+              try{ closePayDetails(); }catch(e){}
+              var modal = document.getElementById('payDetailsModal'); if(modal) modal.style.display='none';
+              if(vd.ok){
+                // Save paid info locally
+                try{ localStorage.setItem('oddsgpt_paid', JSON.stringify({paymentId: vd.paymentId, plan: vd.plan, expiresAt: vd.expiresAt, slipsLeft: vd.slips_left})); }catch(e){}
+                alert('Payment verified! Plan: '+vd.plan+'. Payment ID: '+vd.paymentId+'
+Your games go show now below FREE.');
+                // Show paid slip immediately - don't just reload
+                if(typeof loadPaidSlip==='function'){ loadPaidSlip(vd.plan); }
+                if(typeof refreshPaidFromServer==='function'){ try{ refreshPaidFromServer(); }catch(e){} }
+                if(typeof refreshUser==='function'){ try{ refreshUser(); }catch(e){} }
+                // Hide plan list, show paid box
+                setTimeout(function(){
+                  var paidBox = document.getElementById('paidSlipBox'); if(paidBox) paidBox.style.display='block';
+                  var plans = document.getElementById('plans'); if(plans) plans.style.display='none';
+                  var paidEl = document.getElementById('paidPlanName'); if(paidEl) paidEl.textContent = vd.plan || data.plan;
+                  var acc = document.getElementById('account'); if(acc) acc.scrollIntoView({behavior:"smooth"});
+                }, 300);
+              } else {
+                if(msg) msg.textContent = 'Verification failed: '+(vd.error||'try again');
+                alert('Verification failed: '+(vd.error||''));
+              }
+            }).catch(function(e){ try{ closePayDetails(); }catch(_){} alert('Verify error: '+e.message); });
           },
           onClose: function(){ if(msg) msg.textContent='Payment window closed'; if(btn) btn.textContent='Pay with Paystack'; }
         });
         handler.openIframe(); return;
-      }catch(e){ if(authUrl){ window.location.href = authUrl; return; } if(msg) msg.textContent='Popup blocked - '+e.message; return; }
+      }catch(e){ if(authUrl){ window.location.href = authUrl; return; } }
     }
     if(authUrl){ window.location.href = authUrl; return; }
-    if(msg) msg.textContent='No Paystack URL - check PAYSTACK_PUBLIC_KEY in Vercel';
   }catch(e){ 
     if(msg) msg.textContent = 'Connection error: '+e.message;
     if(btn) btn.textContent='Pay with Paystack';
-    alert('Paystack no connect: '+e.message+'
-Open https://oddsgpt-backend.vercel.app/api/index?endpoint=status for phone browser - if e show error, backend down or env missing');
+    alert('Paystack no connect: '+e.message);
   }
 };
+// V3 - Load Paid Slip after payment - FREE on top + PAID below
+window.loadPaidSlip = async function(planName){
+  try{
+    var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var token = '';
+    try{ if(typeof sb!=='undefined' && sb.auth){ var s = await sb.auth.getSession(); token = s && s.data && s.data.session && s.data.session.access_token || ''; } }catch(e){}
+    if(!token && typeof session!=='undefined' && session && session.access_token) token = session.access_token;
+    var box = document.getElementById('paidSlipBox'); if(box) box.style.display='block';
+    var list = document.getElementById('paidGamesList'); if(list) list.innerHTML = '<p style="color:#cbd5e1">Loading your paid games...</p>';
+    var msgEl = document.getElementById('paidSlipMsg'); if(msgEl) msgEl.textContent='';
+    // First check me - to get plan + expires + slips_left
+    var meR = await fetch(base+'?endpoint=me',{headers:{...(token?{Authorization:'Bearer '+token}:{})}});
+    var me = await meR.json();
+    var plan = planName || (me && me.subscription && me.subscription.plan) || (me && me.profile && me.profile.plan) || 'BANGER';
+    if(planName) { var pn=document.getElementById('paidPlanName'); if(pn) pn.textContent = plan; }
+    if(me && me.subscription){
+      var exp = document.getElementById('paidExpires'); if(exp) exp.textContent = 'Expires: ' + new Date(me.subscription.expires_at).toLocaleString('en-NG',{timeZone:'Africa/Lagos', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+      var sl = document.getElementById('paidSlipsLeft'); if(sl) sl.textContent = me.subscription.slips_left!=null ? me.subscription.slips_left : '1';
+    }
+    // Ask AI for paid slip - BANGER target
+    var targetText = 'Book me BANGER slip';
+    if(plan==='QUICK') targetText='Book me 10 odds from today and tomorrow games';
+    else if(plan==='DAILY') targetText='Book me 10 odds from today and tomorrow games';
+    else if(plan==='TRY_AM') targetText='Book me 10 odds from today and tomorrow games';
+    else if(plan==='SHARP') targetText='Book me 20 odds from today to next 7 days games';
+    else if(plan==='BABA') targetText='Book me 50 odds from today to next 7 days games';
+    else targetText='Book me 10 odds from today and tomorrow games - BANGER high odds';
+    var r = await fetch(base+'?endpoint=ask-ai',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({text: targetText})});
+    var d = await r.json();
+    if(!d.ok){
+      if(list) list.innerHTML = '<p style="color:#ff9a9a">'+(d.message||'No games yet - try Generate again')+'</p>';
+      if(msgEl) msgEl.textContent = d.message||'';
+      return;
+    }
+    var games = d.games||[];
+    if(!games.length){ if(list) list.innerHTML='<p>No games found</p>'; return; }
+    var html = '<div style="background:#101a2d;border-radius:12px;padding:12px"><div style="font-size:13px;color:#a8f0c6;margin-bottom:8px">Combined: <b>'+d.combined+'</b> | '+games.length+' games | '+(d.label||'')+'</div>';
+    games.forEach(function(g,i){
+      html += '<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #1e344d"><div><b style="color:#fff;font-size:13px">'+(i+1)+'. '+g.home+' vs '+g.away+'</b><div style="font-size:12px;color:#9aa9c2">'+(g.league||'')+' • '+ (g.kickoff||'')+' • '+g.date+'</div><div style="font-size:12px;color:#cbd5e1">'+g.market+' — '+g.pick+'</div></div><b style="color:#a8f0c6">'+g.odd+'</b></div>';
+    });
+    html += '</div>';
+    if(list) list.innerHTML = html;
+    // Auto-generate code
+    try{
+      var cr = await fetch(base+'?endpoint=auto-generate-code',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({games: games, slipType: plan})});
+      var cd = await cr.json(); if(cd.ok && cd.code){ var ce=document.getElementById('paidSlipCode'); if(ce) ce.textContent = cd.code; }
+    }catch(e){}
+    // Hide plans after paid loads
+    var plans = document.getElementById('plans'); if(plans) plans.style.display='none';
+  }catch(e){
+    var l=document.getElementById('paidGamesList'); if(l) l.innerHTML='<p style="color:#ff9a9a">Error loading paid games: '+e.message+'</p>';
+  }
+};
+// On load - if user already has paid subscription, show paid box automatically
+document.addEventListener('DOMContentLoaded', function(){
+  setTimeout(async function(){
+    try{
+      var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+      var token='';
+      try{ if(typeof sb!=='undefined' && sb.auth){ var s=await sb.auth.getSession(); token=s&&s.data&&s.data.session&&s.data.session.access_token||''; } }catch(e){}
+      if(!token) return;
+      var r=await fetch(base+'?endpoint=me',{headers:{Authorization:'Bearer '+token}});
+      var d=await r.json();
+      if(d && d.subscription && d.subscription.plan && d.subscription.plan!=='FREE'){
+        var box=document.getElementById('paidSlipBox'); if(box) box.style.display='block';
+        var plans=document.getElementById('plans'); if(plans) plans.style.display='none';
+        loadPaidSlip(d.subscription.plan);
+      }
+    }catch(e){}
+  }, 1500);
+});
       console.log('V181.4 buyPlan wrapped OK');
     }
     tries++;
