@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 
 <html lang="en">
 <head>
-<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>OddsGPT NG | Evidence-led sports research</title>
 <meta content="Real sports fixtures, evidence-led betting analysis and AI assistance from OddsGPT NG." name="description"/>
 <meta content="#080e1c" name="theme-color"/>
@@ -44,6 +43,69 @@
 .manage-card:hover{border-color:#1db954;transform:translateY(-2px)}
 .upgrade-breakdown{background:#0b1729;border:1px solid #1e344d;border-radius:12px;padding:16px;margin:12px 0;font-size:13px;line-height:1.6}
 @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<style>
+
+/* OddsGPT mobile refinement — iPhone + Android */
+:root{color-scheme:dark}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+img,svg,video,canvas{max-width:100%;height:auto}
+.container{width:min(1160px,calc(100% - 36px))}
+button,.btn,a,.chip,select{touch-action:manipulation}
+button,.btn{min-height:42px}
+input,textarea,select{max-width:100%;min-width:0;font-size:16px!important}
+textarea{resize:vertical;max-width:100%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.game,.result,.surface,.plan,.manage-card,.upgrade-breakdown{min-width:0;overflow-wrap:anywhere}
+#paymentSuccessBanner,#expiredScreen,.modal,.modal-content{max-width:100%;overflow-wrap:anywhere}
+.modal{width:min(560px,calc(100vw - 24px));max-height:min(88dvh,780px);padding-bottom:env(safe-area-inset-bottom)}
+.modal-content{max-height:calc(88dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media(max-width:760px){
+  .container{width:calc(100% - 28px)}
+  .nav{gap:8px}
+  .nav-right{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .user-pill{max-width:112px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:32px}
+  .hero-panel,.surface,.manage-section{padding:16px}
+  .research-grid,.ai-layout{grid-template-columns:minmax(0,1fr)}
+  .plans-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .plan{padding:17px;border-radius:16px}
+  .plan-desc{min-height:0}
+  .manage-grid{grid-template-columns:minmax(0,1fr)}
+  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .actions .btn{width:100%}
+  .section{padding:28px 0}
+  .section-head{gap:8px}
+  .trustline{flex-wrap:wrap}
+  .footer-inner{gap:12px}
+  #paymentSuccessBanner,#expiredScreen{padding:17px;border-radius:15px}
+}
+@media(max-width:420px){
+  .container{width:calc(100% - 22px)}
+  .nav{height:auto;min-height:60px;padding:8px 0}
+  .brand{font-size:16px;gap:7px}
+  .brand-mark{width:30px;height:30px}
+  .nav-right .btn{padding:8px 9px;font-size:11px}
+  h1{font-size:clamp(34px,10vw,42px);line-height:1.05;letter-spacing:-1.5px}
+  h2{font-size:clamp(22px,7vw,30px)}
+  .dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .metric,.dashboard-card{min-width:0;padding:12px}
+  .metric-value{font-size:clamp(18px,5vw,24px)}
+  .plan-price{font-size:28px}
+  .plan ul,.plan li{overflow-wrap:anywhere}
+  .chip{padding:7px 10px;min-height:38px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .field-label{display:block;margin-top:12px}
+}
+@media(hover:none){
+  .manage-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -342,19 +404,19 @@
 <!-- V193 Expired Subscription Screen -->
 <div id="expiredScreen">
 <h2>⏰ YOUR SUBSCRIPTION HAS EXPIRED</h2>
-<p style="color:#cbd5e1;font-size:14px">Your premium access has ended. Your account and history are safe.</p>
+<p style="color:#cbd5e1;font-size:14px">Your paid access has ended. Your account, payment records and previous activity remain safe.</p>
 <div class="expired-details" id="expiredDetails">
 <div><span style="color:#9aa9c2">Previous Plan:</span> <b id="expPrevPlan">-</b></div>
 <div style="margin-top:8px"><span style="color:#9aa9c2">Expired On:</span> <b id="expExpiryDate">-</b></div>
 <div style="margin-top:8px"><span style="color:#9aa9c2">Status:</span> <b style="color:#ff9a9a">EXPIRED</b></div>
-<div style="margin-top:8px"><span style="color:#9aa9c2">Note:</span> <span style="font-size:12px">Premium slip generation and premium AI access are locked. FREE daily slip remains available. Unused slips and AI requests do not roll over.</span></div>
+<div style="margin-top:8px"><span style="color:#9aa9c2">Note:</span> <span style="font-size:12px">Paid slip generation and paid AI access are now locked. You can still use the shared FREE daily selection. Unused slips and AI requests do not roll over. Choose a plan and complete payment verification to restore paid access.</span></div>
 </div>
 <button class="btn btn-primary" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})" style="background:#f5ca79;color:#1a1400;border-color:#f5ca79;padding:14px 28px;font-weight:800;font-size:15px;margin-top:12px">🔄 RENEW SUBSCRIPTION</button>
-<p class="tiny" style="margin-top:12px">Choose any plan below to reactivate immediately after payment verification.</p>
+<p class="tiny" style="margin-top:12px">Choose a plan below. Your paid access will reactivate only after Paystack confirms the payment and the server verifies your account.</p>
 </div>
 <!-- V193 Manage Subscription Section -->
 <section class="section" id="manageSubscription" style="display:none">
-<div class="section-head"><div><div class="kicker">Subscription Control</div><h2>Manage Subscription</h2><p class="section-intro">Upgrade, schedule, or renew your plan. Pricing and subscription changes are verified securely before activation.</p></div></div>
+<div class="section-head"><div><div class="kicker">Subscription Control</div><h2>Manage Subscription</h2><p class="section-intro">Upgrade, schedule, or renew your plan. Pricing and subscription changes are verified securely before activation. Your current paid plan remains active until its expiry or total slip allowance is exhausted. A new plan activates only after payment verification; expired plans return to FREE access.</p></div></div>
 <div class="manage-section">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <div>
@@ -565,7 +627,7 @@ function configurePaidSlipType(){
   if(note)note.textContent=`Your ${planId.replaceAll("_"," ")} SAFE slip (2.00–3.00 odds, maximum 7 selections) is prepared automatically when you enter your account. It uses one daily slip. You can request up to ${count} additional slips, each targeting 1.00–100.00 combined odds.`;
 }
 
-function renderAccount(){const state=document.getElementById("accountState"),dash=document.getElementById("dashboard");configurePaidSlipType();if(!session){state.textContent="Log in or create an account to view your subscription details.";dash.classList.add("hidden");document.getElementById("expiryText").textContent="";return;}state.textContent=`Signed in as ${session.user.email}`;dash.classList.remove("hidden");const sub=activeSubscription;const rawPlan=sub?.plan||"FREE";const planId=normalizeUiPlan(rawPlan);const planLabel=planId==="TRY_AM"?"TRY AM":planId==="DAILY"?"DAILY HUSTLE":planId==="QUICK"?"QUICK WIN":planId==="SHARP"?"SHARP GUY":planId==="BABA"?"BABA NLA":planId;currentProfile=currentProfile||{plan:planId};currentProfile.plan=planId;const ai=window.__serverAiUsage||null;const aiLimit=({FREE:0,BANGER:0,QUICK:0,DAILY:1,TRY_AM:2,SHARP:5,BABA:50}[planId]||0);const aiUsed=Number(ai?.used??0);const aiRemaining=aiLimit===50?Math.max(0,aiLimit-aiUsed):Math.max(0,aiLimit-aiUsed);document.getElementById("metricPlan").textContent=planLabel;document.getElementById("metricDaily").textContent=sub?Number(sub.daily_slips_left??0):"Daily shared";document.getElementById("metricTotal").textContent=sub?Number(sub.slips_left??0):"Daily shared";document.getElementById("metricAI").textContent=aiLimit===50?`${aiRemaining} / 50`:aiRemaining;const expiry=sub?.expires_at;document.getElementById("expiryText").textContent=expiry?`Subscription expiry: ${new Date(expiry).toLocaleString("en-NG",{timeZone:"Africa/Lagos"})}. Your plan ends when the expiry date or total slip allowance is reached.`:"You are using FREE access. Upgrade to unlock a paid plan.";}
+function renderAccount(){const state=document.getElementById("accountState"),dash=document.getElementById("dashboard");configurePaidSlipType();if(!session){state.textContent="Log in or create an account to view your subscription details.";dash.classList.add("hidden");document.getElementById("expiryText").textContent="";return;}state.textContent=`Signed in as ${session.user.email}`;dash.classList.remove("hidden");const sub=activeSubscription;const rawPlan=sub?.plan||"FREE";const planId=normalizeUiPlan(rawPlan);const planLabel=planId==="TRY_AM"?"TRY AM":planId==="DAILY"?"DAILY HUSTLE":planId==="QUICK"?"QUICK WIN":planId==="SHARP"?"SHARP GUY":planId==="BABA"?"BABA NLA":planId;currentProfile=currentProfile||{plan:planId};currentProfile.plan=planId;const ai=window.__serverAiUsage||null;const aiLimit=({FREE:0,BANGER:0,QUICK:0,DAILY:1,TRY_AM:2,SHARP:5,BABA:50}[planId]||0);const aiUsed=Number(ai?.used??0);const aiRemaining=aiLimit===50?Math.max(0,aiLimit-aiUsed):Math.max(0,aiLimit-aiUsed);document.getElementById("metricPlan").textContent=planLabel;document.getElementById("metricDaily").textContent=sub?Number(sub.daily_slips_left??0):"Daily shared";document.getElementById("metricTotal").textContent=sub?Number(sub.slips_left??0):"Daily shared";document.getElementById("metricAI").textContent=aiLimit===50?`${aiRemaining} / 50`:aiRemaining;const expiry=sub?.expires_at;document.getElementById("expiryText").textContent=expiry?`Subscription expiry: ${new Date(expiry).toLocaleString("en-NG",{timeZone:"Africa/Lagos"})}. Access ends at the expiry time or when your total slip allowance is exhausted, whichever happens first. Unused daily slips and AI requests do not roll over.`:"You are using FREE access. Upgrade to unlock a paid plan.";}
 function clearOutput(){const out=document.getElementById("slipResult");out.classList.add("hidden");out.innerHTML=""}
 function renderSlip(r){const games=Array.isArray(r.games)?r.games:[];const matches=games.map(g=>`<div class="game"><strong>${escapeHtml(g.home||g.homeTeam||"Home")} vs ${escapeHtml(g.away||g.awayTeam||"Away")}</strong><div class="tiny">${escapeHtml(g.league||"")} · ${g.kickoff?escapeHtml(new Date(g.kickoff).toLocaleString("en-NG")):"Kick-off unavailable"} · ${escapeHtml(g.sport||"")}</div></div>`).join("");const evidence=Array.isArray(r.evidence)?r.evidence.flatMap(e=>(e.odds||[]).map(o=>`<div class="game"><strong>${escapeHtml(e.home||"")} vs ${escapeHtml(e.away||"")}</strong><div class="tiny">${escapeHtml(o.market||"")} · ${escapeHtml(o.selection||"")} · ${escapeHtml(o.odds??"")} · ${escapeHtml(o.bookmaker||"")}</div></div>`)).join(""):"";return `<h3>${escapeHtml(r.shared?"Today's shared FREE slip":(r.slipLabel||"OddsGPT analysis"))} · ${escapeHtml(r.plan||currentProfile?.plan||"FREE")}</h3>${r.oddsTarget?`<p class="tiny">Target: ${escapeHtml(r.oddsTarget)}</p>`:""}${matches||"<p class='muted'>No fixture list was returned with this analysis.</p>"}${evidence?`<h3 style="margin-top:16px">Available odds evidence</h3>${evidence}`:""}<h3 style="margin-top:16px">Primary analysis · ${escapeHtml(r.aiModel||"AI")}</h3><div class="result"><pre>${escapeHtml(r.analysis||r.message||"No analysis text was returned.")}</pre></div>${r.crossCheck?`<h3 style="margin-top:16px">Independent AI cross-check</h3><div class="result"><pre>${escapeHtml(r.crossCheck)}</pre></div>`:""}<p class="tiny" style="margin:12px 0 0">${escapeHtml(r.note||"Targets are not guarantees. Check current market availability before making any decision.")}</p>`}
 async function generateSlip(){if(!session)return showModal("login");const planId=currentProfile?.plan||"FREE";if(["QUICK","DAILY","TRY_AM","SHARP","BABA"].includes(planId)){const chosen=document.getElementById("paidSlipType")?.value||"additional_1";if(!chosen.startsWith("additional_")){alert("Your SAFE slip is prepared automatically. Choose an additional slip here.");return;}}const btn=document.getElementById("generateBtn"),out=document.getElementById("slipResult");btn.disabled=true;btn.textContent="Researching…";out.classList.remove("hidden");out.innerHTML="<p class='muted'>Retrieving available fixtures and preparing evidence-led analysis…</p>";try{const slipType=["QUICK","DAILY","TRY_AM","SHARP","BABA"].includes(planId)?(document.getElementById("paidSlipType")?.value||"additional_1"):"";const response=await api("generate",{day:selectedDay,sport:selectedSport,wish:document.getElementById("wish").value,slipType,additionalOddsMin:1,additionalOddsMax:100,oddsMin:1,oddsMax:100});out.innerHTML=renderSlip({...response,oddsTarget:response.oddsTarget||(slipType.startsWith("additional_")?"1.00–100.00 combined odds":"")});await refreshPaidUsageOnly()}catch(e){out.innerHTML=`<p>${escapeHtml(e.message)}</p>`}finally{btn.disabled=false;btn.textContent="Generate additional slip"}}
