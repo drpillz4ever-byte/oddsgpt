@@ -525,14 +525,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 <h2 style="font-size:28px;margin:6px 0;color:#fff">Ask OddsGPT AI</h2>
 <p style="color:#9aa9bd;font-size:14px;line-height:1.6;max-width:640px;margin:0 auto">Ask for match research, custom slip ideas, alternative markets, explanations or edits to an existing slip. AI access depends on your subscription.</p>
 </div>
-<!-- Locked state - shown for FREE / BANGER / QUICK WIN / expired / logged out -->
-<div id="aiLocked" style="display:none;background:#1a1200;border:1px solid #e8b84a;border-radius:12px;padding:16px;text-align:center">
-<div style="font-size:22px">🔒</div>
-<div style="font-weight:700;color:#fff;margin:6px 0">AI Chat is locked for your plan</div>
-<div style="color:#d6c99a;font-size:13.5px;line-height:1.6">AI Chat is available from DAILY HUSTLE and above. Upgrade your subscription to access match research, custom slips and AI assistance.</div>
-<button onclick="document.getElementById('plansSection')?.scrollIntoView({behavior:'smooth'})" style="margin-top:12px;background:#6bdaa2;color:#000;border:none;padding:10px 18px;border-radius:10px;font-weight:800;cursor:pointer">View Plans to Upgrade</button>
-<div id="aiLockedReason" style="font-size:12px;color:#9aa9bd;margin-top:8px"></div>
-</div>
+<!-- AI locked-state card removed for a cleaner interface. Server-side plan checks remain active. -->
+<div id="aiLocked" style="display:none" aria-hidden="true"></div>
 <!-- Active AI - shown only when plan allows -->
 <div id="aiActive">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -695,7 +689,7 @@ async function askAI(){
     updateAIUsageUI(usage);
   }catch(e){
     let msg = e.message||"Request failed";
-    if(msg.includes("AI Chat is available from DAILY HUSTLE")){ out.innerHTML=`<div style="background:#1a2338;border:1px solid #f5ca79;border-radius:10px;padding:14px"><b style="color:#f5ca79">🔒 AI Chat Locked</b><p style="margin:8px 0 0;font-size:13px;color:#cbd5e1">AI Chat is available from DAILY HUSTLE and above. Upgrade your subscription to access match research, custom slips and AI assistance.</p><button class="btn btn-primary" style="margin-top:10px" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">View Plans</button></div>`; }
+    if(msg.includes("AI Chat is available from DAILY HUSTLE")){ out.textContent="AI access starts from DAILY HUSTLE. View the plans section for upgrade details."; }
     else if(msg.includes("Daily AI limit")||msg.includes("AI limit")){ out.innerHTML=`<p style="color:#ff9a9a">⚠️ ${escapeHtml(msg)}</p><p class="tiny">Resets at midnight Africa/Lagos. BABA NLA has unlimited access with abuse protection.</p>`; }
     else { out.innerHTML=`<p style="color:#ff9a9a">${escapeHtml(msg)}</p>`; }
   }finally{
@@ -708,7 +702,7 @@ function updateAIUsageUI(usage){
     if(!el) return;
     if(!usage) { el.textContent=''; return; }
     if(usage.plan==='FREE' || usage.plan==='BANGER' || usage.plan==='QUICK WIN' || usage.limit===0){
-      el.innerHTML='<span style="color:#f5ca79">🔒 AI Chat is available from DAILY HUSTLE and above. Upgrade your subscription to access match research, custom slips and AI assistance.</span>';
+      el.textContent='AI access starts from DAILY HUSTLE.';
     }else{
       const rem = usage.remaining==='unlimited' ? '∞' : usage.remaining;
       const lim = usage.limit==='unlimited' ? '∞' : usage.limit;
@@ -930,11 +924,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(refreshPaid
   try{ if(!sessionStorage.getItem('oddsgpt_visit_tracked')){ sessionStorage.setItem('oddsgpt_visit_tracked','1'); fetch((window.ODDSGPT_API_BASE||'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=track-visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'home',referrer:document.referrer||''})}).catch(function(){}); } }catch(e){}
 })();
 </script>
-<div style="background:#0b1729;border:1px solid #1e344d;border-radius:14px;padding:14px;margin:14px 0;text-align:center;">
-<div style="font-size:13px;color:#cbd5e1;">🔒 Secure Payment via Paystack  •  ✅ Real Fixtures from Official Data  •  📊 Smart Analysis, No Guaranteed Wins</div>
-<div style="font-size:12px;color:#9aa9bd;margin-top:6px;">OddsGPT NG — Analysis platform. We provide research and analysis, not guaranteed outcomes. Play responsibly. 18+ only.</div>
-<div style="font-size:12px;color:#9aa9bd;">© 2026 OddsGPT NG • https://www.oddsgpt.com.ng • Support: drpillz4ever@gmail.com • Terms • Privacy • Responsible Play</div>
-</div>
+
 <script>
 // V178 AUTOMATIC: Customer asks for game -> code generates automatically, no waiting
 window.autoGenerateCodeForSlip = async function(games, slipType){
@@ -2075,10 +2065,10 @@ setTimeout(function(){
     var token = (session && session.access_token) || localStorage.getItem('sb-access-token') || '';
     // If not logged in, show locked
     if(!token){
-      if(locked) locked.style.display='block';
+      if(locked) locked.style.display='none';
       if(active) active.style.display='none';
       if(usageEl) usageEl.textContent='Login to check AI allowance.';
-      if(lockedReason) lockedReason.textContent='You are not logged in. Login to see your plan AI access.';
+      if(usageEl) usageEl.textContent='Sign in to check AI access.';
       return;
     }
     try{
@@ -2086,18 +2076,18 @@ setTimeout(function(){
       var d=await r.json();
       if(!d.ok){
         // If backend not deployed yet, show locked with reason
-        if(locked) locked.style.display='block';
+        if(locked) locked.style.display='none';
         if(active) active.style.display='none';
-        if(usageEl) usageEl.textContent='AI allowance check failed: '+(d.error||'backend not deployed');
+        if(usageEl) usageEl.textContent='AI access is temporarily unavailable. Please try again later.';
         return;
       }
       // d: {plan, allowed, used, remaining, limit, unlimited}
       var plan = d.plan||'FREE';
       if(!d.allowed){
-        if(locked) locked.style.display='block';
+        if(locked) locked.style.display='none';
         if(active) active.style.display='none';
-        if(lockedReason) lockedReason.textContent='Your plan: '+plan+' — No AI access. Upgrade to DAILY HUSTLE and above.';
-        if(usageEl) usageEl.textContent='Plan: '+plan+' — AI locked';
+        if(lockedReason) lockedReason.textContent='';
+        if(usageEl) usageEl.textContent='AI access starts from DAILY HUSTLE.';
         if(remEl) remEl.textContent='';
       } else {
         if(locked) locked.style.display='none';
