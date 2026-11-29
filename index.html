@@ -35,13 +35,13 @@
 <div class="hero-panel"><div class="panel-top"><span>ODDSGPT MATCH CENTRE</span><span class="live-tag">EVIDENCE FIRST</span></div><div class="score-row"><div class="team">Football research<small>Fixtures · form · available odds</small></div><div class="versus">01 / 02</div></div><div class="score-row"><div class="team">Basketball research<small>Fixtures · team performance</small></div><div class="versus">02 / 02</div></div><div class="analysis-mini"><strong>Smart Analysis</strong><small>Primary analysis with an independent AI cross-check when configured.</small></div></div></section>
 <div id="freeSlipSection" class="free-slip-box"><h3>🎁 Your FREE Slip For Today — <span id="freeSlipDate"></span></h3><div></span> <span class="countdown-pill" style="background:#12212f;border:1px solid #1e344d">📅 <span id="freeTodayLabel"></span></span></div><div id="freeSlipContent" style="margin-top:12px"><div id="freeGamesList"></div></div><div id="subCountdownBox" class="sub-countdown" style="display:none">⏳ Your paid access ends in: <span id="subCountdown">--:--:--</span> — <span id="subPlanName"></span></div></div>
 <div class="statusbar" id="status"><span class="status-light"></span><span>Connecting to OddsGPT services…</span></div>
-<section class="section" id="research"><div class="section-head"><div><div class="kicker">Match centre</div><h2>Research your next slip</h2><p class="section-intro">Choose a sport and match date, then tell OddsGPT what you want investigated. Recommendations depend on available fixture and market evidence.</p></div><span class="tiny" id="planBadge">CURRENT ACCESS: FREE</span></div>
+<section class="section" id="research"><div class="section-head"><div><div class="kicker">V8 — Pay → Plans Off → Ask AI Up • Match centre</div><h2>Research your next slip</h2><p class="section-intro">Choose a sport and match date, then tell OddsGPT what you want investigated. Recommendations depend on available fixture and market evidence.</p></div><span class="tiny" id="planBadge">CURRENT ACCESS: FREE</span></div>
 <div class="surface"><div class="research-grid"><div><label class="field-label">Choose sport</label><div class="chips" id="sports"><button class="chip active" data-sport="ALL">All sports</button><button class="chip" data-sport="FOOTBALL">Football</button><button class="chip" data-sport="BASKETBALL">Basketball</button></div><label class="field-label">Select match date</label><div class="chips" id="days"><button class="chip active" data-day="today">Today</button><button class="chip" data-day="tomorrow">Tomorrow</button><button class="chip" data-day="weekend">Weekend</button></div><div id="dailySlipTypeWrap" class="hidden"><label class="field-label" for="dailySlipType">DAILY HUSTLE slip type</label><select id="dailySlipType"><option value="low_odds">1 SAFE / LOW-ODDS slip · target 2.00–3.00</option><option value="additional_1">Additional evidence-based slip 1</option><option value="additional_2">Additional evidence-based slip 2</option></select><p class="tiny">Choose which of your three DAILY HUSTLE slips you are generating. Each generated slip uses one daily allowance.</p></div><label class="field-label" for="wish">What should we analyse?</label><textarea id="wish" placeholder="Example: Find evidence-backed lower-odds football selections. Explain the form, available odds and risks. Do not invent missing information."></textarea><div class="actions"><button class="btn btn-primary" id="generateBtn" onclick="generateSlip()">Generate my analysis</button><button class="btn" onclick="clearOutput()">Clear results</button></div><p class="tiny" style="margin:12px 0 0">The FREE plan provides one shared daily slip. Paid plan users can generate slips within their plan allowance.</p></div>
 <aside class="research-side"><h3>How OddsGPT works</h3><div class="mini-feature"><span class="tick">✓</span><span>Uses fixtures and statistics returned by connected sports data providers.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Smart analysis with an independent cross-check.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Weak or incomplete evidence should be flagged, not disguised as certainty.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Your plan limits are displayed and enforced by the service.</span></div></aside></div><div id="slipResult" class="result hidden" aria-live="polite"></div></div></section>
 <section class="section" id="plans"><div class="section-head"><div><div class="kicker">Choose your access</div><h2>Plans built around your game</h2><p class="section-intro">Know exactly what you get before checkout: slips per day, maximum selections, odds targets, duration and AI Chat access.</p></div><span class="tiny">Secure checkout powered by Paystack</span></div><div class="plans-grid" id="plansGrid"><article class="plan "><span class="plan-tag">START HERE</span><h3 class="plan-name">FREE</h3><div class="plan-desc">Try the daily OddsGPT experience.</div><div class="price">₦0 <small>/ forever</small></div><div class="plan-odds">1.50–2.00 combined odds target</div><ul><li>1 shared FREE slip every day</li><li>Maximum 3 selections per slip</li><li>Same slip for all registered users</li><li>Login required to view the daily slip</li><li>Refreshes at 12:00 AM Nigeria time</li><li>Ask AI — ask for your slip</li></ul><button class="btn" style="width:100%" data-free-btn onclick="buyPlan('FREE')">Get free access</button></article><article class="plan "><h3 class="plan-name">BANGER</h3><div class="plan-desc">One high-odds opportunity each day.</div><div class="price">₦100 <small>/ plan</small></div><div class="plan-odds">2.00–50.00 combined odds target</div><ul><li>1 BANGER slip per day — via Ask AI</li><li>Maximum 10 selections per slip</li><li>1 slip total for the day</li><li>Valid for 1 day</li><li>Ask AI — ask for your slip</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('BANGER')">Get BANGER</button></article><article class="plan "><h3 class="plan-name">QUICK WIN</h3><div class="plan-desc">Two daily opportunities to explore.</div><div class="price">₦200 <small>/ plan</small></div><div class="plan-odds">1.50–5.00 combined odds target</div><ul><li>2 slips daily — via Ask AI</li><li>Maximum 10 selections per slip</li><li>2 slips total for the day</li><li>Valid for 1 day</li><li>Ask AI — ask for your slip</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('QUICK')">Choose QUICK WIN</button></article><article class="plan popular"><span class="plan-tag">POPULAR</span><h3 class="plan-name">DAILY HUSTLE</h3><div class="plan-desc">A lower-odds target plus AI assistance.</div><div class="price">₦300 <small>/ plan</small></div><div class="plan-odds">1 slip targeting 2.00–3.00 + 2 more slips</div><ul><li>3 slips daily — via Ask AI</li><li>1 lower-odds slip targeting 2.00–3.00</li><li>2 additional evidence-based slips</li><li>Maximum 15 selections per slip</li><li>Ask AI — 3 requests per day = 3 slips</li><li>Valid for 1 day</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('DAILY')">Choose DAILY HUSTLE</button></article><article class="plan "><h3 class="plan-name">TRY AM</h3><div class="plan-desc">More choices across three days.</div><div class="price">₦500 <small>/ plan</small></div><div class="plan-odds">2.00–10.00 combined odds target</div><ul><li>3 slips daily — via Ask AI</li><li>Maximum 20 selections per slip</li><li>9 slips total over 3 days</li><li>Ask AI — 3 requests per day = 3 slips</li><li>Valid for 3 days</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('TRY_AM')">Choose TRY AM</button></article><article class="plan "><h3 class="plan-name">SHARP GUY</h3><div class="plan-desc">Deeper analysis and more daily slips.</div><div class="price">₦2,000 <small>/ plan</small></div><div class="plan-odds">2.00–20.00 combined odds target</div><ul><li>5 slips daily — via Ask AI</li><li>Maximum 30 selections per slip</li><li>35 slips total over 7 days</li><li>Ask AI — 5 requests per day = 5 slips</li><li>Valid for 7 days</li><li>Custom slips, alternatives and detailed analysis</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('SHARP')">Choose SHARP GUY</button></article><article class="plan elite"><span class="plan-tag">TOP TIER</span><h3 class="plan-name">BABA NLA</h3><div class="plan-desc">The complete premium OddsGPT experience.</div><div class="price">₦5,000 <small>/ plan</small></div><div class="plan-odds">2.00–50.00 combined odds target</div><ul><li>10 slips daily — via Ask AI</li><li>Maximum 50 selections per slip</li><li>300 slips total over 30 days</li><li>Ask AI — 10 requests per day = 10 slips*</li><li>Valid for 30 days</li><li>Custom slips, edits, replacements and detailed analysis</li><li>*Subject to reasonable technical and abuse-prevention limits</li></ul><button class="btn" style="width:100%" style="background:#d4b25a;color:#1a1400;border-color:#d4b25a" onclick="buyPlan('BABA')">Unlock BABA NLA</button></article></div><div class="note">Odds ranges are target ranges, not promises. Actual combined odds depend on available bookmaker markets and selected outcomes. OddsGPT does not guarantee wins or provide fabricated booking codes.</div></section>
 <section class="section" id="ai"><div class="section-head"><div><div class="kicker">Your analysis assistant</div><h2>Ask OddsGPT AI</h2><p class="section-intro">Ask for match research, custom slip ideas, alternative markets, explanations or edits to an existing slip. AI access depends on your subscription.</p></div></div><div class="surface"><div class="ai-layout"><div><label class="field-label" for="question">Your request</label><textarea id="question" placeholder="Example: Review my slip and suggest an evidence-supported replacement for the weakest selection. Explain the reason and risks."></textarea><div class="chat-tools"><button class="chip" onclick="insertPrompt('Analyse this fixture and explain the available evidence and risks: ')" type="button">Match analysis</button><button class="chip" onclick="insertPrompt('Suggest an alternative market for this match and explain why: ')" type="button">Alternative market</button><button class="chip" onclick="insertPrompt('Review and edit this slip. Identify weak selections and explain replacements: ')" type="button">Edit my slip</button></div><button class="btn btn-primary" id="askBtn" onclick="askAI()">Send to AI</button><div id="aiResult" class="result hidden" aria-live="polite"></div></div><aside class="ai-side"><h3>AI Chat access</h3><p>Available for all paid plans — BANGER gets 1 slip per day. Your daily request allowance is determined by your active plan.</p><div class="mini-feature"><span class="tick">✓</span><span>Request a match analysis</span></div><div class="mini-feature"><span class="tick">✓</span><span>Build a custom slip</span></div><div class="mini-feature"><span class="tick">✓</span><span>Edit or replace a selection</span></div><div class="mini-feature"><span class="tick">✓</span><span>Compare alternative markets</span></div><p class="tiny" style="margin:12px 0 0">Edits and regeneration count as AI requests where applicable. Server limits apply.</p></aside></div></div></section>
 <section class="section" id="account"><div class="section-head"><div><div class="kicker">Account overview</div><h2>Your subscription</h2><p class="section-intro">Sign in to view your active plan and remaining access. Your active plan and remaining access.</p></div></div><div class="surface"><div id="accountState" class="muted">Log in or create an account to view your subscription details.</div><div id="dashboard" class="dashboard hidden"><div class="metric"><small>ACTIVE PLAN</small><strong id="metricPlan">FREE</strong></div><div class="metric"><small>SLIPS REMAINING TODAY</small><strong id="metricDaily">—</strong></div><div class="metric"><small>TOTAL SLIPS LEFT</small><strong id="metricTotal">—</strong></div><div class="metric"><small>AI REQUESTS LEFT TODAY</small><strong id="metricAI">—</strong></div></div><p class="tiny" id="expiryText" style="margin:12px 0 0"></p></div></section>
-<footer class="footer"><div class="footer-inner"><div><strong>OddsGPT NG</strong><br>Sports research and AI-assisted analysis.</div><div>18+ only. OddsGPT does not accept bets, hold betting funds or guarantee outcomes. Bet responsibly and only where lawful. <a href="#" onclick="showModal('terms');return false">Terms & responsible use</a></div></div></footer>
+<footer class="footer"><div class="footer-inner"><div><strong>OddsGPT NG <span style="background:#1db954;color:#000;font-size:10px;padding:2px 6px;border-radius:10px">V8</span></strong><br>Sports research and AI-assisted analysis.</div><div>18+ only. OddsGPT does not accept bets, hold betting funds or guarantee outcomes. Bet responsibly and only where lawful. <a href="#" onclick="showModal('terms');return false">Terms & responsible use</a></div></div></footer>
 </main>
 <div class="modal" id="loginModal"><div class="modal-box"><div class="modal-head"><h2>Welcome back</h2><button class="close" onclick="hideModals()" aria-label="Close">×</button></div><label class="field-label" for="loginEmail">Email address</label><input class="input" id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com"><label class="field-label" for="loginPassword">Password</label><div class="pass-wrap"><input class="input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="eye-btn" onclick="togglePassword('loginPassword',this)" aria-label="Show password">👁️</button></div><div style="text-align:right;margin:8px 0 0"><a class="forgot-link" href="#" onclick="showModal('forgot');return false">Forgot password?</a></div><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="login()">Log in</button><p class="tiny" style="margin:14px 0 0">New to OddsGPT? <a href="#" onclick="showModal('signup');return false">Create an account</a></p><div id="loginMsg" class="form-msg"></div></div></div>
 <div class="modal" id="signupModal"><div class="modal-box"><div class="modal-head"><h2>Create your account</h2><button class="close" onclick="hideModals()" aria-label="Close">×</button></div><label class="field-label" for="signupEmail">Email address</label><input class="input" id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com"><label class="field-label" for="signupPassword">Password (at least 8 characters)</label><div class="pass-wrap"><input class="input" id="signupPassword" type="password" autocomplete="new-password" placeholder="Create a password"><button type="button" class="eye-btn" onclick="togglePassword('signupPassword',this)" aria-label="Show password">👁️</button></div><label class="check"><input type="checkbox" id="age"><span>I confirm that I am at least <b>18 years old</b>.</span></label><label class="check"><input type="checkbox" id="agree"><span>I accept the <a href="#" onclick="showModal('terms');return false">Terms &amp; Conditions</a> and understand that sports predictions are uncertain and not guaranteed.</span></label><button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="signup()">Create account</button><p class="tiny" style="margin:10px 0 0">Already have account? <a href="#" onclick="showModal('login');return false">Log in</a></p><div id="signupMsg" class="form-msg"></div></div></div>
@@ -544,73 +544,79 @@ async function verifyPaystackPayment(reference){
       };
 
       // Override payWithPaystack to call ORIGINAL buyPlan (which does paystack-init + popup)
-      window.payWithPaystack = async function(){
+      // ===== V7 - PAYSTACK NEVER HANG - Shows real error =====
+window.payWithPaystack = async function(){
   var data = window._pdData; if(!data){ alert('No payment details - pick plan again'); return; }
-  var msg = document.getElementById('pdMsg'); 
+  var msg = document.getElementById('pdMsg');
   var btn = document.querySelector('#pdMethodBox button');
-  if(msg) msg.textContent='Connecting to Paystack... please wait';
-  if(btn) btn.textContent='Connecting...';
+  var origBtn = btn ? btn.textContent : 'Pay with Paystack';
+  function setMsg(t, isErr){ if(msg){ msg.textContent=t; msg.style.color = isErr ? '#ff6b6b' : '#a8f0c6'; } }
+  setMsg('Connecting to Paystack... please wait (10s timeout)', false);
+  if(btn){ btn.textContent='Connecting...'; btn.disabled=true; }
   try{
     var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    // Show which backend we dey call for debug - remove after test
+    console.log('Paystack init base:', base, 'plan:', data.plan, 'txn:', data.txnId);
     var token = '';
     try{ if(typeof sb!=='undefined' && sb.auth){ var s = await sb.auth.getSession(); token = s && s.data && s.data.session && s.data.session.access_token || ''; } }catch(e){}
     if(!token && typeof session!=='undefined' && session && session.access_token) token = session.access_token;
-    var r = await fetch(base+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({plan: data.plan, txnId: data.txnId, transactionId: data.transactionId})});
+    if(!token){ setMsg('You don logout - login again before you pay', true); if(btn){btn.textContent=origBtn; btn.disabled=false;} alert('Login again before you pay'); return; }
+    var ctrl = new AbortController(); var tm = setTimeout(function(){ ctrl.abort(); }, 12000);
+    var r;
+    try{
+      r = await fetch(base+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({plan: data.plan, txnId: data.txnId, transactionId: data.transactionId}), signal: ctrl.signal});
+    }catch(e){ clearTimeout(tm); setMsg('Network error: '+e.message+' — Check internet / backend Ready?', true); if(btn){btn.textContent=origBtn; btn.disabled=false;} alert('Paystack no connect: '+e.message+'\nBackend: '+base+'\nCheck Vercel oddsgpt-backend is Ready and PAYSTACK keys dey set.'); return; }
+    clearTimeout(tm);
     var txt = await r.text();
-    var d; try{ d = JSON.parse(txt); }catch(e){ d = {ok:false, error: txt.slice(0,200)}; }
+    var d; try{ d = JSON.parse(txt); }catch(e){ d = {ok:false, error: txt.slice(0,300)}; }
     if(!r.ok || !d.ok){
-      var errMsg = d.error || ('HTTP '+r.status);
-      if(msg) msg.textContent = 'Error: ' + errMsg;
-      if(btn) btn.textContent='Pay with Paystack';
-      alert('Paystack no connect: ' + errMsg);
+      var errMsg = d.error || ('HTTP '+r.status+' - '+txt.slice(0,200));
+      setMsg('Error: ' + errMsg, true);
+      if(btn){btn.textContent=origBtn; btn.disabled=false;}
+      alert('Paystack no connect: ' + errMsg + '\n\nIf e talk "Paystack secret not configured", go Vercel oddsgpt-backend > Settings > Env > add PAYSTACK_SECRET_KEY + PAYSTACK_PUBLIC_KEY > Redeploy.');
       return;
     }
-    if(msg) msg.textContent='Paystack connected - opening popup...';
-    if(btn) btn.textContent='Pay with Paystack';
+    setMsg('Paystack connected - opening popup...', false);
+    if(btn){btn.textContent=origBtn; btn.disabled=false;}
     var authUrl = d.authorization_url;
     if(window.PaystackPop && d.publicKey){
       var email = '';
       try{ if(typeof session!=='undefined' && session && session.user) email = session.user.email; }catch(e){}
       try{ if(!email && typeof sb!=='undefined' && sb.auth){ var u = await sb.auth.getUser(); email = u.data.user?.email||''; } }catch(e){}
       try{
-        var handler = PaystackPop.setup({key: d.publicKey, email: email || d.email || '', amount: d.amount*100, ref: d.reference,
+        var handler = PaystackPop.setup({key: d.publicKey, email: email || d.email || '', amount: Math.round(d.amount*100), ref: d.reference,
           callback: function(resp){
-            if(msg) msg.textContent='Verifying payment...';
+            setMsg('Verifying payment...', false);
             fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({reference: resp.reference})}).then(function(rv){return rv.json();}).then(function(vd){
-              // V3 FIX: Close modal FIRST, then show paid games - don't leave modal hanging
+              // V8 RULE: Pay -> Screen reloads on its own -> Paid plan shows -> Countdown begins
+              // Close modal FIRST
               try{ closePayDetails(); }catch(e){}
               var modal = document.getElementById('payDetailsModal'); if(modal) modal.style.display='none';
               if(vd.ok){
-                // Save paid info locally
-                try{ localStorage.setItem('oddsgpt_paid', JSON.stringify({paymentId: vd.paymentId, plan: vd.plan, expiresAt: vd.expiresAt, slipsLeft: vd.slips_left})); }catch(e){}
-                alert('Payment verified! Plan: '+vd.plan+'. Payment ID: '+vd.paymentId+'
-Your games go show now below FREE.');
-                // Show paid slip immediately - don't just reload
-                if(typeof showPaidFlow==='function'){ showPaidFlow(vd.plan); }
-                if(typeof refreshPaidFromServer==='function'){ try{ refreshPaidFromServer(); }catch(e){} }
-                if(typeof refreshUser==='function'){ try{ refreshUser(); }catch(e){} }
-                // Hide plan list, show paid box
-                setTimeout(function(){
-                  var paidBox = document.getElementById('paidSlipBox'); if(paidBox) paidBox.style.display='block';
-                  var plans = document.getElementById('plans'); if(plans) plans.style.display='none';
-                  var paidEl = document.getElementById('paidPlanName'); if(paidEl) paidEl.textContent = vd.plan || data.plan;
-                  var acc = document.getElementById('account'); if(acc) acc.scrollIntoView({behavior:"smooth"});
-                }, 300);
+                try{ localStorage.setItem('oddsgpt_paid', JSON.stringify({paymentId: vd.paymentId, plan: vd.plan, expiresAt: vd.expiresAt})); }catch(e){}
+                // Show reloading message, then AUTO-RELOAD - no manual refresh needed
+                var reloadDiv = document.createElement('div');
+                reloadDiv.id='autoReloadBanner';
+                reloadDiv.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#1db954;color:#000;text-align:center;padding:14px;font-weight:800;font-size:14px';
+                reloadDiv.textContent='✅ Payment verified! Plan: '+vd.plan+' — Reloading to your paid plan, countdown go begin...';
+                document.body.appendChild(reloadDiv);
+                setTimeout(function(){ window.location.reload(); }, 1200);
               } else {
-                if(msg) msg.textContent = 'Verification failed: '+(vd.error||'try again');
+                setMsg('Verification failed: '+(vd.error||'try again'), true);
                 alert('Verification failed: '+(vd.error||''));
               }
             }).catch(function(e){ try{ closePayDetails(); }catch(_){} alert('Verify error: '+e.message); });
           },
-          onClose: function(){ if(msg) msg.textContent='Payment window closed'; if(btn) btn.textContent='Pay with Paystack'; }
+          },
+          onClose: function(){ setMsg('Payment window closed - try again', true); if(btn) btn.textContent=origBtn; }
         });
         handler.openIframe(); return;
       }catch(e){ if(authUrl){ window.location.href = authUrl; return; } }
     }
     if(authUrl){ window.location.href = authUrl; return; }
-  }catch(e){ 
-    if(msg) msg.textContent = 'Connection error: '+e.message;
-    if(btn) btn.textContent='Pay with Paystack';
+  }catch(e){
+    setMsg('Connection error: '+e.message, true);
+    if(btn){btn.textContent=origBtn; btn.disabled=false;}
     alert('Paystack no connect: '+e.message);
   }
 };
@@ -970,6 +976,52 @@ window.refreshPaidFromServerV5 = async function(){
 document.addEventListener('DOMContentLoaded', function(){
   setTimeout(function(){ window.refreshPaidFromServerV5(); }, 1000);
 });
+</script>
+
+
+<script>
+// ===== V8 - ON LOAD: If you don already pay, screen go auto-change to paid plan, countdown begin - no pay again =====
+window.checkAlreadyPaidV8 = async function(){
+  try{
+    var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var token='';
+    try{ if(typeof sb!=='undefined' && sb.auth){ var s=await sb.auth.getSession(); token=s&&s.data&&s.data.session&&s.data.session.access_token||''; } }catch(e){}
+    if(!token) return;
+    var r=await fetch(base+'?endpoint=me',{headers:{Authorization:'Bearer '+token}});
+    var d=await r.json();
+    if(d && d.subscription && d.subscription.plan && d.subscription.plan!=='FREE'){
+      // RULE: Plans OFF, Ask AI UP, Countdown BEGIN from payment time (server expires_at)
+      if(typeof showPaidFlow==='function'){ showPaidFlow(d.subscription.plan); }
+      if(typeof syncServerCountdown==='function'){ syncServerCountdown(); }
+      // Hide Payment Details modal if e still dey open from previous pay (video bug)
+      var modal=document.getElementById('payDetailsModal'); if(modal) modal.style.display='none';
+      try{ if(typeof closePayDetails==='function') closePayDetails(); }catch(e){}
+    }
+  }catch(e){}
+};
+document.addEventListener('DOMContentLoaded', function(){
+  setTimeout(function(){ window.checkAlreadyPaidV8(); }, 800);
+  // Also check again after 3s in case auth slow
+  setTimeout(function(){ window.checkAlreadyPaidV8(); }, 3000);
+});
+// V8 - "I don already pay" button for stuck modal
+window.checkMyPayment = async function(){
+  var data = window._pdData;
+  alert('Checking your payment... If you don already pay, screen go reload to your paid plan now. No pay again.');
+  await window.checkAlreadyPaidV8();
+  // If still FREE, tell user
+  setTimeout(async function(){
+    var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var token='';
+    try{ if(typeof sb!=='undefined' && sb.auth){ var s=await sb.auth.getSession(); token=s&&s.data&&s.data.session&&s.data.session.access_token||''; } }catch(e){}
+    if(!token) return;
+    var r=await fetch(base+'?endpoint=me',{headers:{Authorization:'Bearer '+token}});
+    var d=await r.json();
+    if(!d.subscription || d.subscription.plan==='FREE'){
+      alert('We no see paid plan for this login email yet. Check: 1) You login with same email wey you pay with? 2) Go Admin search your Transaction ID 20261129091547. No pay again.');
+    }
+  }, 1500);
+};
 </script>
 
 </body></html>
