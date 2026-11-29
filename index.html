@@ -534,6 +534,22 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 <button class="ai-type-btn" data-ai-type="alternative-market" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🔄 Alternative market</button>
 <button class="ai-type-btn" data-ai-type="edit-slip" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">✏️ Edit my slip</button>
 <button class="ai-type-btn" data-ai-type="custom-slip" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🎯 Build custom slip</button>
+<button class="ai-type-btn" data-ai-type="safe-picks" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🛡️ SAFE PICKS</button>
+<button class="ai-type-btn" data-ai-type="value-picks" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">📈 VALUE PICKS</button>
+<button class="ai-type-btn" data-ai-type="goals-specialist" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">⚽ GOALS</button>
+<button class="ai-type-btn" data-ai-type="match-winners" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🏆 MATCH WINNERS</button>
+<button class="ai-type-btn" data-ai-type="btts" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🥅 BTTS</button>
+<button class="ai-type-btn" data-ai-type="corners-specialist" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🚩 CORNERS</button>
+<button class="ai-type-btn" data-ai-type="first-half-specialist" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">⏱️ FIRST HALF</button>
+<button class="ai-type-btn" data-ai-type="player-specials" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">👤 PLAYER SPECIALS</button>
+<div style="width:100%;flex-basis:100%;margin:10px 0 4px;padding:10px 12px;border:1px solid #2a3d5f;border-radius:10px;background:#101e32;color:#dbe7f5;font-weight:800">🏀 BASKETBALL AI MODES</div>
+<button class="ai-type-btn" data-ai-type="basketball-moneyline" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🏀 MONEYLINE</button>
+<button class="ai-type-btn" data-ai-type="basketball-spread" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">📊 SPREAD / HANDICAP</button>
+<button class="ai-type-btn" data-ai-type="basketball-totals" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🔢 TOTAL POINTS</button>
+<button class="ai-type-btn" data-ai-type="basketball-team-totals" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">🎯 TEAM TOTALS</button>
+<button class="ai-type-btn" data-ai-type="basketball-halves-quarters" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">⏱️ HALVES / QUARTERS</button>
+<button class="ai-type-btn" data-ai-type="basketball-player-props" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer" type="button">👤 PLAYER PROPS</button>
+
 </div>
 <div id="aiTypeHint" style="font-size:13px;color:#9aa9bd;background:#0a1220;padding:10px;border-radius:10px;margin-bottom:12px">Selected: <b style="color:#fff">Match analysis</b> — e.g. "Analyse Arsenal vs Chelsea, form, H2H, best markets and risks."</div>
 <label style="font-size:12px;color:#9aa9bd;font-weight:700">YOUR REQUEST</label>
@@ -2033,7 +2049,13 @@ setTimeout(function(){
 
   // 2) AI STATE
   var aiType = 'match-analysis';
-  var aiHints = {
+  var aiHints = { 'safe-picks':'Compare relatively lower-variance priced markets. No outcome is guaranteed.', 'value-picks':'Compare bookmaker implied probability with evidence-based estimates; insufficient evidence means no value claim.', 'goals-specialist':'Goals and totals markets only, when actual prices are available.', 'match-winners':'1X2, double chance and result markets only.', 'btts':'Both Teams To Score Yes/No only, with actual bookmaker prices.', 'corners-specialist':'Corners markets only; requires supplied priced corner markets.', 'first-half-specialist':'First-half markets only, where actual prices are supplied.', 'player-specials':'Football player markets only, with named player, line and bookmaker price.',
+    'basketball-moneyline':'Basketball match winner / moneyline only; needs actual bookmaker prices.',
+    'basketball-spread':'Basketball point spread / handicap only; needs actual line and bookmaker price.',
+    'basketball-totals':'Basketball full-game total points over/under only.',
+    'basketball-team-totals':'Basketball home/away team points totals only.',
+    'basketball-halves-quarters':'Basketball first/second half and quarter markets only.',
+    'basketball-player-props':'Basketball named-player points, rebounds, assists and other props only, where priced data exists.',
     'match-analysis': 'Selected: <b style="color:#fff">Match analysis</b> — e.g. "Analyse Arsenal vs Chelsea, form, H2H, best markets and risks."',
     'alternative-market': 'Selected: <b style="color:#fff">Alternative market</b> — e.g. "Give alternative markets for Man City vs Liverpool, why they fit."',
     'edit-slip': 'Selected: <b style="color:#fff">Edit my slip</b> — Paste your slip: teams, markets, odds. AI will explain weaknesses and suggest replacements.',
@@ -2139,7 +2161,7 @@ setTimeout(function(){
         var r=await fetch(apiBase+'?endpoint=ai-ask', {
           method:'POST',
           headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-          body: JSON.stringify({type:aiType, prompt:prompt, requestId:reqId})
+          body: JSON.stringify({type:aiType, sport:aiType.indexOf('basketball-')===0?'BASKETBALL':'FOOTBALL', prompt:prompt, requestId:reqId})
         });
         var d=await r.json();
         if(!d.ok){
