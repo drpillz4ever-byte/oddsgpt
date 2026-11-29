@@ -1397,4 +1397,174 @@ document.addEventListener('DOMContentLoaded', ()=>{
 });
 </script>
 
+
+<!-- V195 FIX: Login + Loading Date Stuck + Payment-but-logged-out -->
+<script>
+(function(){
+  // 1) DATE/TIME: Never stay on "Loading..." - fallback to browser time in Africa/Lagos
+  function fixDateTime(){
+    try{
+      var el = document.getElementById('dateTimeLine');
+      if(!el) return;
+      if(el.textContent.includes('Loading')){
+        var now = new Date();
+        try{
+          var s = now.toLocaleString('en-NG',{timeZone:'Africa/Lagos', weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true});
+          el.textContent = s + ' • Nigeria Time (WAT)';
+        }catch(e){ el.textContent = now.toLocaleString() + ' • Nigeria Time (WAT)'; }
+      }
+    }catch(e){}
+  }
+  setTimeout(fixDateTime, 1500);
+  setInterval(fixDateTime, 5000);
+  // Also try to update every second from local clock so it never freezes
+  setInterval(function(){
+    var el=document.getElementById('dateTimeLine');
+    if(el && !el.textContent.includes('Loading')) return;
+    fixDateTime();
+  }, 1000);
+
+  // 2) LOGIN BUTTON: Ensure Log in always opens modal even if Supabase fails
+  window.__v195_loginFix = true;
+  function ensureLoginButtons(){
+    // Find all buttons with text Log in / Create account and ensure onclick
+    var btns = document.querySelectorAll('button, a');
+    btns.forEach(function(b){
+      var t=(b.textContent||'').trim().toLowerCase();
+      if(t==='log in' || t==='login'){
+        if(!b.dataset.v195){
+          b.dataset.v195='1';
+          b.addEventListener('click', function(e){
+            e.preventDefault();
+            try{
+              if(typeof showModal==='function'){ showModal('login'); }
+              else {
+                var m=document.getElementById('loginModal');
+                if(m){ m.classList.add('open'); m.style.display='flex'; }
+              }
+              var msg=document.getElementById('loginMsg');
+              if(msg) msg.textContent='';
+            }catch(err){ alert('Login modal error: '+err.message+' - Try hard refresh Ctrl+Shift+R'); }
+          });
+        }
+      }
+      if(t==='create account'){
+        if(!b.dataset.v195){
+          b.dataset.v195='1';
+          b.addEventListener('click', function(e){
+            e.preventDefault();
+            try{
+              if(typeof showModal==='function'){ showModal('signup'); }
+              else{
+                var m=document.getElementById('signupModal');
+                if(m){ m.classList.add('open'); m.style.display='flex'; }
+              }
+            }catch(err){ alert('Signup error: '+err.message); }
+          });
+        }
+      }
+    });
+  }
+  setTimeout(ensureLoginButtons, 500);
+  setInterval(ensureLoginButtons, 2000);
+
+  // 3) LOGIN ERROR: Show real Supabase error, not silent fail
+  window.__origLogin = window.login;
+  window.login = async function(){
+    var emailEl=document.getElementById('loginEmail');
+    var passEl=document.getElementById('loginPassword');
+    var msg=document.getElementById('loginMsg');
+    var email=(emailEl?emailEl.value:'').trim();
+    var pass=(passEl?passEl.value:'');
+    if(!email || !pass){
+      if(msg) msg.textContent='Enter email and password.';
+      alert('Enter email and password.');
+      return;
+    }
+    try{
+      if(msg) msg.textContent='Logging in...';
+      // Try original login first
+      if(window.__origLogin && window.__origLogin!==window.login){
+        await window.__origLogin();
+        // Check after 1s if still not logged in, show detailed error
+        setTimeout(function(){
+          var stillLoggedOut = document.body.innerHTML.includes('Log in');
+          if(stillLoggedOut && msg && !msg.textContent.includes('success')){
+            // Try direct Supabase login as fallback
+            directSupabaseLogin(email, pass, msg);
+          }
+        }, 1200);
+        return;
+      } else {
+        await directSupabaseLogin(email, pass, msg);
+      }
+    }catch(e){
+      if(msg) msg.textContent='Login failed: '+e.message;
+      alert('Login failed: '+e.message+'\n\nIf you just created account, check email for confirmation link. If forgot password, use Forgot password.');
+    }
+  };
+
+  async function directSupabaseLogin(email, pass, msg){
+    try{
+      if(!window.supabaseClient && window.supabase){
+        // supabase client may be window.supabase
+      }
+      var client = window.supabaseClient || window.sb || null;
+      if(!client){
+        // Create client from constants if available
+        if(typeof SUPABASE_URL!=='undefined' && typeof SUPABASE_ANON_KEY!=='undefined' && window.supabase){
+          client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          window.supabaseClient = client;
+        }
+      }
+      if(!client){ throw new Error('Supabase not loaded - check internet / adblock. Try Incognito.'); }
+      var res = await client.auth.signInWithPassword({email:email, password:pass});
+      if(res.error) throw res.error;
+      if(msg) msg.textContent='Login success! Refreshing...';
+      setTimeout(function(){ window.location.reload(); }, 800);
+    }catch(e){
+      var friendly = e.message||'Login failed';
+      if(friendly.includes('Email not confirmed')) friendly = 'Email not confirmed. Check your inbox for confirmation link from Supabase. Or in Supabase Dashboard -> Authentication -> Users -> Confirm email for '+email;
+      if(friendly.includes('Invalid login')) friendly = 'Invalid email or password. Use Forgot password if you forgot. Make sure you use same email you used to pay: officialdabibiominini@gmail.com';
+      if(msg) msg.textContent = friendly;
+      alert('LOGIN ERROR: '+friendly);
+    }
+  }
+  window.directSupabaseLogin = directSupabaseLogin;
+
+  // 4) PAYMENT BUT LOGGED OUT: If Payment Successful shows but still logged out, explain and auto-recover
+  window.__checkPaymentLoggedOut = function(){
+    var banner=document.getElementById('paymentSuccessBanner');
+    var isLoggedOut = document.body.innerHTML.includes('Log in') && document.body.innerHTML.includes('Create account');
+    if(banner && banner.style.display!=='none' && isLoggedOut){
+      // Show helper inside banner
+      if(!document.getElementById('v195-pay-logout-help')){
+        var div=document.createElement('div');
+        div.id='v195-pay-logout-help';
+        div.style.cssText='margin-top:10px;background:#fff;color:#111;padding:12px;border-radius:10px;font-size:12px;text-align:left';
+        div.innerHTML='<b>⚠️ You paid but you are NOT logged in.</b><br>Your payment is tied to the email you used on Paystack. Login with THAT same email to see your plan.<br><br>1. Click <b>Log in</b> top right<br>2. Use email you paid with: <b>officialdabibiominini@gmail.com</b><br>3. If password forgotten, click <b>Forgot password</b><br>4. After login, click <b>Already paid? Check my payment</b> and paste your Paystack reference.';
+        banner.appendChild(div);
+      }
+    }
+  };
+  setInterval(window.__checkPaymentLoggedOut, 3000);
+
+  // 5) FORGOT PASSWORD quick helper
+  window.__v195_forgot = function(){
+    var email = prompt('Enter your email to reset password:','officialdabibiominini@gmail.com');
+    if(!email) return;
+    if(window.supabaseClient){
+      window.supabaseClient.auth.resetPasswordForEmail(email, {redirectTo: window.location.origin}).then(function(r){
+        if(r.error) alert('Reset failed: '+r.error.message);
+        else alert('Password reset link sent to '+email+'. Check inbox + spam.');
+      });
+    } else {
+      alert('Supabase not loaded. Try hard refresh Ctrl+Shift+R then try again.');
+    }
+  };
+
+  console.log('V195 login + date fix loaded');
+})();
+</script>
+
 </body></html>
