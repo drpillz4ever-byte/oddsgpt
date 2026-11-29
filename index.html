@@ -2174,7 +2174,7 @@ setTimeout(function(){
         if(respEl){ respEl.style.display='block'; respEl.textContent=d.response||d.answer||'No response'; }
         // Refresh allowance after counting
         refreshAIAllowance();
-      }catch(e)
+      }catch(e){
         if(errEl){ errEl.style.display='block'; errEl.textContent='AI Error: '+e.message+'\n\nIf quota reached, try tomorrow or upgrade. If backend not deployed, deploy V200 backend.'; }
       }finally{
         aiSending=false;
