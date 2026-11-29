@@ -877,7 +877,7 @@ document.addEventListener('click', function(e){
       <button onclick="payWithPaystack()" style="width:100%;margin-top:12px;background:#011c33;color:#fff;border:none;padding:14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px">Pay with Paystack — Card / Bank / USSD</button>
       <p style="font-size:11px;color:#666;text-align:center;margin-top:10px">You pay exact plan price. We pay Paystack fee. Payment verifies before access.</p>
     </div>
-    <button type="button" onclick="checkMyPayment()" style="width:100%;margin-top:10px;background:transparent;border:1px solid #d5dbe3;color:#145b3b;padding:11px;border-radius:10px;font-weight:700;cursor:pointer">Already paid? Check my payment</button>
+    <button type="button" onclick="checkMyPayment()" style="width:100%;margin-top:10px;background:transparent;border:1px solid #d5dbe3;color:#145b3b;padding:11px;border-radius:10px;font-weight:700;cursor:pointer">Already paid? Check my payment Check my payment</button>
     <p style="font-size:11px;color:#666;text-align:center;margin:9px 0 0">You pay the displayed plan price. Payment is verified before access is activated.</p>
     <div id="pdMsg" style="font-size:12px;color:#d32f2f;margin-top:10px;text-align:center"></div>
   </div>
@@ -1790,7 +1790,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         var div=document.createElement('div');
         div.id='v195-pay-logout-help';
         div.style.cssText='margin-top:10px;background:#fff;color:#111;padding:12px;border-radius:10px;font-size:12px;text-align:left';
-        div.innerHTML='<b>⚠️ You paid but you are NOT logged in.</b><br>Your payment is tied to the email you used on Paystack. Login with THAT same email to see your plan.<br><br>1. Click <b>Log in</b> top right<br>2. Use email you paid with: <b>officialdabibiominini@gmail.com</b><br>3. If password forgotten, click <b>Forgot password</b><br>4. After login, click <b>Already paid? Check my payment</b> and paste your Paystack reference.';
+        div.innerHTML='<b>⚠️ You paid but you are NOT logged in.</b><br>Your payment is tied to the email you used on Paystack. Login with THAT same email to see your plan.<br><br>1. Click <b>Log in</b> top right<br>2. Use email you paid with: <b>officialdabibiominini@gmail.com</b><br>3. If password forgotten, click <b>Forgot password</b><br>4. After login, click <b>Already paid? Check my payment Check my payment</b> and paste your Paystack reference.';
         banner.appendChild(div);
       }
     }
@@ -2041,6 +2041,16 @@ setTimeout(function(){
   }
   console.log('V200 single AI loaded');
 })();
+</script>
+
+
+<!-- V201 RESET EVERYTHING - OLD PAYMENTS FORGOTTEN -->
+<div id="v201-reset-notice" style="display:none"></div>
+<script>
+console.log('V201 RESET EVERYTHING - All old payments forgotten, fresh start');
+localStorage.removeItem('oddsgpt_pending_payment');
+localStorage.removeItem('oddsgpt_last_pay_id');
+localStorage.removeItem('oddsgpt_last_transaction');
 </script>
 
 </body></html>
