@@ -47,6 +47,93 @@
 
 </head>
 <body>
+
+<!-- V197 EMERGENCY FIX: Can't Close + Supabase config missing + Alert loop -->
+<style>
+/* V197: Every modal and banner MUST have a working close */
+.modal .closeBtn, .modal [data-close]{cursor:pointer!important;pointer-events:auto!important;z-index:9999!important}
+#paymentSuccessBanner{position:relative}
+#paymentSuccessBanner .v197-close{position:absolute;top:8px;right:12px;background:#fff;color:#000;border:none;border-radius:50%;width:28px;height:28px;font-size:16px;font-weight:900;cursor:pointer;z-index:9999}
+</style>
+<script>
+(function(){
+  // Universal close - works even if other JS crashed
+  window.closeAllModals = function(){
+    try{
+      document.querySelectorAll('.modal').forEach(function(m){ m.classList.remove('open'); m.style.display='none'; });
+      var b=document.getElementById('paymentSuccessBanner'); if(b) b.style.display='none';
+      document.body.style.overflow='';
+    }catch(e){}
+  };
+  window.hideModals = window.closeAllModals;
+  window.closeModal = window.closeAllModals;
+
+  function bindClose(){
+    // X buttons inside modals
+    document.querySelectorAll('.modal').forEach(function(modal){
+      // Add X if missing
+      if(!modal.querySelector('[data-v197-x]')){
+        var x=document.createElement('button');
+        x.textContent='✕';
+        x.setAttribute('data-v197-x','1');
+        x.setAttribute('aria-label','Close');
+        x.style.cssText='position:absolute;top:12px;right:14px;background:#fff;color:#111;border:none;border-radius:50%;width:32px;height:32px;font-size:18px;font-weight:900;cursor:pointer;z-index:9999;line-height:1';
+        x.onclick=function(e){ e.preventDefault(); e.stopPropagation(); window.closeAllModals(); };
+        // modal content wrapper is usually first child - append to modal itself
+        modal.style.position='fixed';
+        modal.appendChild(x);
+      }
+      // Backdrop click: click on modal itself (not content) closes
+      if(!modal.dataset.v197Backdrop){
+        modal.dataset.v197Backdrop='1';
+        modal.addEventListener('click', function(e){
+          if(e.target===modal){ window.closeAllModals(); }
+        });
+      }
+      // Any element with class close, or text ✕ / × inside modal
+      modal.querySelectorAll('button, span, div').forEach(function(el){
+        var t=(el.textContent||'').trim();
+        if((t==='×' || t==='✕' || t==='x') && !el.dataset.v197Close){
+          el.dataset.v197Close='1';
+          el.style.cursor='pointer';
+          el.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); window.closeAllModals(); });
+        }
+      });
+    });
+    // Payment banner close button
+    var banner=document.getElementById('paymentSuccessBanner');
+    if(banner && !banner.querySelector('.v197-close')){
+      var c=document.createElement('button');
+      c.textContent='✕'; c.className='v197-close'; c.title='Close';
+      c.onclick=function(e){ e.preventDefault(); banner.style.display='none'; };
+      banner.appendChild(c);
+    }
+  }
+  // Esc closes
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' || e.key==='Esc'){ window.closeAllModals(); }
+  });
+  // Run now + repeatedly (new modals may appear)
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', bindClose); } else { bindClose(); }
+  setInterval(bindClose, 1500);
+  // Also override native alert for login - prevent alert loop that can't be closed
+  var _alert = window.alert;
+  window.alert = function(msg){
+    var s=String(msg||'');
+    if(s.includes('LOGIN ERROR') || s.includes('Supabase') || s.includes('Login failed')){
+      console.error('Suppressed alert (V197):', s);
+      var m=document.getElementById('loginMsg');
+      if(m) m.textContent = s.replace('LOGIN ERROR:','').replace('oddsgpt.com.ng says','').slice(0,300);
+      // Show inline banner instead
+      var banner=document.getElementById('paymentSuccessBanner');
+      return;
+    }
+    return _alert(msg);
+  };
+  console.log('V197 close fix loaded');
+})();
+</script>
+
 <header class="topbar"><div class="container nav"><a class="brand" href="#home"><span class="brand-mark">O</span>OddsGPT<span>NG</span></a><nav class="nav-links"><a href="#research">Research</a><a href="#plans">Plans</a><a href="#ai">AI Chat</a></nav><div class="nav-right" id="navAuth"><button class="btn btn-quiet" onclick="showModal('login')">Log in</button><button class="btn btn-primary" onclick="showModal('signup')">Create account</button></div></div></header><div class="datebar" style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#0b1729;border:1px solid #293c58;border-radius:30px;padding:9px 14px;margin:14px auto 0;max-width:560px;font-size:13px;font-weight:700;color:#e8eef7"><span style="width:8px;height:8px;border-radius:50%;background:#6bdaa2;display:inline-block"></span><span id="dateTimeLine">Loading date &amp; time...</span><small style="color:#9aa9bd;font-weight:500">• Nigeria Time (WAT)</small></div>
 <main class="container" id="home">
 <section class="hero"><div><div class="eyebrow"><i class="dot"></i> Football · Basketball · AI-assisted research</div><h1>Read the game.<br><em>Play the evidence.</em></h1><p class="hero-copy">Real fixtures. Transparent match research. AI-assisted analysis built around the information available — not invented certainty.</p><div class="hero-actions"><a class="btn btn-primary" href="#plans" style="text-decoration:none">Explore plans <span aria-hidden="true">↗</span></a><a class="btn" href="#research" style="text-decoration:none">Explore match research</a></div><div class="trustline"><span>✓ Real provider data</span><span>✓ Smart analysis</span><span>✓ No guaranteed wins</span></div></div>
@@ -161,10 +248,10 @@
 <div class="modal" id="forgotModal"><div class="modal-box"><div class="modal-head"><h2>Forgot password</h2><button class="close" onclick="hideModals()" aria-label="Close">×</button></div><p class="muted" style="font-size:13px">Enter the email you used to create your account. We will send you a link to reset your password.</p><label class="field-label" for="forgotEmail">Email address</label><input class="input" id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="forgotPassword()">Send reset link</button><p class="tiny" style="margin:12px 0 0">Remember password? <a href="#" onclick="showModal('login');return false">Back to Log in</a></p><div id="forgotMsg" class="form-msg"></div></div></div><div class="modal" id="termsModal"><div class="modal-box"><div class="modal-head"><h2>Terms & responsible use</h2><button class="close" onclick="hideModals()" aria-label="Close">×</button></div><p class="muted" style="font-size:13px">OddsGPT is an informational sports research and AI-assisted analysis service. It does not accept bets, hold funds, guarantee wins or issue official bookmaker booking codes. Data availability depends on third-party providers. AI analysis can be incomplete or incorrect. You must be 18 or older and comply with applicable local laws. Never stake money you cannot afford to lose.</p></div></div>
 <script>
 // Configure the backend URL for your deployment. Never put secret API keys in this frontend.
-const SUPABASE_URL = "https://hssbqkvrvdjpexgsqgsh.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_f7FMboSQ_y-7JxvmuIqwVQ_Y9sBBLLp";
+const SUPABASE_URL = "https://hssbqkvrvdjpexgsqgsh.supabase.co"; window.SUPABASE_URL = SUPABASE_URL;
+const SUPABASE_ANON_KEY = "sb_publishable_f7FMboSQ_y-7JxvmuIqwVQ_Y9sBBLLp"; window.SUPABASE_ANON_KEY = SUPABASE_ANON_KEY;
 const API_BASE = window.ODDSGPT_API_BASE || "https://oddsgpt-backend.vercel.app/api/index";
-const sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let sb=null; try{ if(window.supabase && window.supabase.createClient){ sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); window.supabaseClient=sb; window.sb=sb; } }catch(e){ console.warn('Supabase CDN blocked, using backend login instead:', e.message); sb=null; }
 
 // V181.2 SAFE: getUser + token (no global fetch override)
 async function getUserSafe(){
@@ -1500,7 +1587,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       }
     }catch(e){
       if(msg) msg.textContent='Login failed: '+e.message;
-      alert('Login failed: '+e.message+'\n\nIf you just created account, check email for confirmation link. If forgot password, use Forgot password.');
+      console.error('Login failed suppressed');
     }
   };
 
@@ -1565,8 +1652,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
         if(!supa) throw new Error('Supabase CDN blocked by adblock / network. Backend also failed: '+eBackend.message+'. Try: Turn off Adblock, use Incognito, or use MTN/Airtel data, or try Chrome not Brave.');
         var client = window.supabaseClient;
         if(!client){
-          if(typeof SUPABASE_URL!=='undefined' && typeof SUPABASE_ANON_KEY!=='undefined'){
-            client = supa.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          if(typeof window.SUPABASE_URL!=='undefined' && typeof window.SUPABASE_ANON_KEY!=='undefined'){
+            client = supa.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
             window.supabaseClient = client;
           } else throw new Error('Supabase config missing in frontend');
         }
@@ -1580,7 +1667,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         if(friendly.includes('Email not confirmed')) friendly = 'Email not confirmed. Check your inbox for confirmation link from Supabase. Or in Supabase Dashboard -> Authentication -> Users -> Confirm email for '+email;
         if(friendly.includes('Invalid login')) friendly = 'Invalid email or password. Use Forgot password if you forgot. Make sure you use same email you used to pay: officialdabibiominini@gmail.com';
         if(msg) msg.textContent = friendly;
-        alert('LOGIN ERROR: '+friendly+'\n\nFix: 1) Turn OFF Adblock / Brave Shield for oddsgpt.com.ng  2) Try Incognito  3) If still fails, backend login should work - check Vercel env SUPABASE_URL + SUPABASE_ANON_KEY');
+        if(msg) msg.textContent=friendly; console.error('LOGIN ERROR:', friendly);
         return;
       }
     }
@@ -1595,7 +1682,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       var client = window.supabaseClient || window.sb || null;
       if(!client){
         // Create client from constants if available
-        if(typeof SUPABASE_URL!=='undefined' && typeof SUPABASE_ANON_KEY!=='undefined' && window.supabase){
+        if(typeof window.SUPABASE_URL!=='undefined' && typeof window.SUPABASE_ANON_KEY!=='undefined' && window.supabase){
           client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
           window.supabaseClient = client;
         }
@@ -1610,7 +1697,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       if(friendly.includes('Email not confirmed')) friendly = 'Email not confirmed. Check your inbox for confirmation link from Supabase. Or in Supabase Dashboard -> Authentication -> Users -> Confirm email for '+email;
       if(friendly.includes('Invalid login')) friendly = 'Invalid email or password. Use Forgot password if you forgot. Make sure you use same email you used to pay: officialdabibiominini@gmail.com';
       if(msg) msg.textContent = friendly;
-      alert('LOGIN ERROR: '+friendly);
+      if(msg) msg.textContent=friendly; console.error('LOGIN ERROR:', friendly); /* V197: no alert() - alert blocks and can't be closed */
     }
   }
   window.directSupabaseLogin = directSupabaseLogin;
