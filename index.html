@@ -107,6 +107,41 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 }
 
 </style>
+<style>
+
+/* Compact in-page payment confirmation box */
+#payDetailsModal{
+ position:fixed!important;inset:0!important;z-index:10000!important;
+ display:none;align-items:center!important;justify-content:center!important;
+ padding:14px!important;background:rgba(2,7,18,.72)!important;
+ backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+}
+#payDetailsModal .modal-card{
+ width:min(390px,calc(100vw - 28px))!important;
+ max-width:390px!important;max-height:min(78dvh,560px)!important;
+ overflow-y:auto!important;-webkit-overflow-scrolling:touch;
+ padding:17px!important;border-radius:16px!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.48)!important;
+}
+#payDetailsModal>div:not(.modal-card){
+ width:min(390px,calc(100vw - 28px))!important;
+ max-width:390px!important;max-height:min(78dvh,560px)!important;
+ overflow-y:auto!important;-webkit-overflow-scrolling:touch;
+ padding:16px!important;border-radius:16px!important;
+}
+#payDetailsModal .detail-row{gap:12px;align-items:flex-start}
+#payDetailsModal .detail-row span:last-child{overflow-wrap:anywhere;text-align:right}
+#pdMsg{overflow-wrap:anywhere}
+@media(max-width:480px){
+ #payDetailsModal{padding:12px!important}
+ #payDetailsModal .modal-card,
+ #payDetailsModal>div:not(.modal-card){
+  width:calc(100vw - 28px)!important;max-width:360px!important;
+  max-height:76dvh!important;padding:15px!important
+ }
+}
+
+</style>
 </head>
 <body>
 <!-- V199 LOGIN WORKS: Visible error + spinner + debug, modal never closes on failure -->
