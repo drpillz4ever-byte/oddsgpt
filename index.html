@@ -47,6 +47,170 @@
 
 </head>
 <body>
+
+<!-- V199 LOGIN WORKS: Visible error + spinner + debug, modal never closes on failure -->
+<style>
+#loginMsg{font-size:14px!important;line-height:1.5;min-height:24px;white-space:pre-wrap;word-break:break-word}
+#loginMsg.error{color:#ff6b6b!important;background:#3a0a0a;padding:10px;border-radius:8px;border:1px solid #ff6b6b}
+#loginMsg.success{color:#6bdaa2!important;background:#0a2a1a;padding:10px;border-radius:8px;border:1px solid #6bdaa2}
+#loginMsg.loading{color:#ffd166!important;background:#2a2200;padding:10px;border-radius:8px}
+.v199-spinner{display:inline-block;width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:v199spin 0.7s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes v199spin{to{transform:rotate(360deg)}}
+</style>
+<script>
+(function(){
+  // V199: Override login completely - guaranteed visible feedback
+  window.__v199LoginOverride = true;
+  function showLoginMsg(text, type){
+    var m = document.getElementById('loginMsg');
+    if(!m){
+      // Create msg element if missing
+      var modal = document.getElementById('loginModal');
+      if(modal){
+        m = document.createElement('div');
+        m.id='loginMsg';
+        modal.appendChild(m);
+      } else return;
+    }
+    m.textContent = text;
+    m.className = type||'';
+    m.style.display='block';
+    m.style.visibility='visible';
+    console.log('[V199 LOGIN]', type, text);
+  }
+  window.showLoginMsg = showLoginMsg;
+
+  // Find login button and force correct behaviour
+  function fixLoginButton(){
+    var modal = document.getElementById('loginModal');
+    if(!modal) return;
+    var btns = modal.querySelectorAll('button');
+    btns.forEach(function(b){
+      var t = (b.textContent||'').trim().toLowerCase();
+      if(t==='log in' || t.includes('log in')){
+        if(!b.dataset.v199){
+          b.dataset.v199='1';
+          b.setAttribute('type','button');
+          // Remove old onclick to avoid double call
+          b.onclick = null;
+          b.addEventListener('click', function(e){
+            e.preventDefault(); e.stopPropagation();
+            window.v199DoLogin();
+          });
+        }
+      }
+    });
+    // Ensure loginMsg exists and is visible
+    if(!document.getElementById('loginMsg')){
+      var div=document.createElement('div');
+      div.id='loginMsg';
+      div.style.cssText='margin-top:12px;font-size:14px;';
+      modal.appendChild(div);
+    }
+  }
+  setInterval(fixLoginButton, 1000);
+  fixLoginButton();
+
+  window.v199DoLogin = async function(){
+    var emailEl = document.getElementById('loginEmail');
+    var passEl = document.getElementById('loginPassword');
+    var btn = null;
+    var modal = document.getElementById('loginModal');
+    if(modal){ modal.querySelectorAll('button').forEach(function(b){ if((b.textContent||'').trim().toLowerCase()==='log in') btn=b; }); }
+    var email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+    var pass = passEl ? passEl.value : '';
+    console.log('[V199] Login attempt for', email);
+    if(!email || !pass){
+      showLoginMsg('❌ Enter email and password.', 'error');
+      return;
+    }
+    var origText = btn ? btn.innerHTML : '';
+    if(btn){ btn.disabled=true; btn.innerHTML='<span class="v199-spinner"></span> Logging in... Please wait'; }
+    showLoginMsg('⏳ Logging in via backend... Please wait, do not close.', 'loading');
+
+    // Try BACKEND login first - this is the fix for Supabase CDN blocked
+    var apiBase = (typeof API_BASE!=='undefined' && API_BASE) ? API_BASE : 'https://oddsgpt-backend.vercel.app/api/index';
+    // If frontend is on oddsgpt.com.ng, backend is Vercel
+    try{
+      var r = await fetch(apiBase + '?endpoint=auth-login', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({email:email, password:pass})
+      });
+      var txt = await r.text();
+      console.log('[V199] Backend login raw:', txt.slice(0,1000));
+      var d = null;
+      try{ d = JSON.parse(txt); }catch(e){ throw new Error('Backend returned non-JSON: '+txt.slice(0,200)); }
+      if(d && d.ok && d.access_token){
+        showLoginMsg('✅ Login success! Saving session and refreshing...', 'success');
+        try{
+          localStorage.setItem('sb-access-token', d.access_token);
+          localStorage.setItem('sb-refresh-token', d.refresh_token||'');
+          localStorage.setItem('oddsgpt_session', JSON.stringify({access_token:d.access_token, user:d.user}));
+          localStorage.setItem('oddsgpt_user_email', email);
+          localStorage.setItem('oddsgpt_user', JSON.stringify(d.user||{email:email}));
+        }catch(e){}
+        // Also try to set supabase session if client exists
+        try{
+          if(window.supabaseClient && window.supabaseClient.auth){
+            await window.supabaseClient.auth.setSession({access_token:d.access_token, refresh_token:d.refresh_token||''});
+          }
+        }catch(e){ console.warn('setSession failed', e); }
+        setTimeout(function(){ window.location.reload(); }, 900);
+        return;
+      } else {
+        // Backend failed - show REAL error, do NOT close modal
+        var err = (d && (d.error||d.message)) || 'Login failed - unknown error';
+        console.error('[V199] Backend login failed:', err);
+        // Translate common errors to plain language
+        var friendly = err;
+        if(err.includes('Invalid login')) friendly = '❌ Invalid email or password.\n\nThis email exists but password is wrong.\nClick "Forgot password?" below to reset.\nOr click "Create account" if you never created account with this email.';
+        if(err.includes('Email not confirmed')) friendly = '❌ Email not confirmed.\n\nCheck Gmail (including Spam) for Supabase confirmation link.\nOr go to Supabase Dashboard -> Authentication -> Users -> Find '+email+' -> Confirm email.';
+        if(err.includes('not configured')) friendly = '❌ Backend not configured.\n\nVercel is missing SUPABASE_URL / ANON_KEY.\nYou have NOT deployed V198 backend yet. Deploy backend first, then login will work.';
+        if(err.includes('Failed to fetch') || err.includes('Network')) friendly = '❌ Cannot reach backend.\n\nCheck internet, turn off VPN, try MTN data.\nBackend URL: '+apiBase;
+        if(err.includes('User not found') || err.includes('No user')) friendly = '❌ No account with this email.\n\nYou paid but never created account.\nClick "Create account" below, use SAME email '+email+', create password, then login.';
+        showLoginMsg(friendly, 'error');
+        if(btn){ btn.disabled=false; btn.innerHTML=origText||'Log in'; }
+        return;
+      }
+    }catch(eNet){
+      console.error('[V199] Network/backend error:', eNet);
+      showLoginMsg('❌ Cannot reach backend: '+eNet.message+'\n\n1) Check internet\n2) Backend may not be deployed yet - deploy V198 backend to Vercel\n3) Try Incognito Ctrl+Shift+N\n\nTap Log in again after checking.', 'error');
+      if(btn){ btn.disabled=false; btn.innerHTML=origText||'Log in'; }
+      return;
+    }
+  };
+
+  // Forgot password via backend - visible feedback
+  window.v199Forgot = async function(){
+    var emailEl = document.getElementById('loginEmail');
+    var email = emailEl ? emailEl.value.trim() : '';
+    if(!email){ showLoginMsg('Enter your email first, then click Forgot password.', 'error'); return; }
+    showLoginMsg('⏳ Sending password reset to '+email+'...', 'loading');
+    var apiBase = (typeof API_BASE!=='undefined' && API_BASE) ? API_BASE : 'https://oddsgpt-backend.vercel.app/api/index';
+    try{
+      var r = await fetch(apiBase + '?endpoint=auth-reset', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email:email})});
+      var d = await r.json();
+      if(d.ok) showLoginMsg('✅ Reset link sent to '+email+'. Check inbox + Spam. Click link, set new password, then login.', 'success');
+      else showLoginMsg('❌ Reset failed: '+(d.error||'unknown'), 'error');
+    }catch(e){ showLoginMsg('❌ Reset failed: '+e.message, 'error'); }
+  };
+
+  // Hook Forgot password link if exists
+  setInterval(function(){
+    document.querySelectorAll('a, button, span').forEach(function(el){
+      var t=(el.textContent||'').trim().toLowerCase();
+      if((t.includes('forgot password') || t.includes('forgot')) && !el.dataset.v199forgot){
+        el.dataset.v199forgot='1';
+        el.addEventListener('click', function(e){ e.preventDefault(); window.v199Forgot(); });
+      }
+    });
+  }, 1500);
+
+  console.log('V199 login override loaded');
+})();
+</script>
+
 <style>#paymentSuccessBanner{position:relative}#paymentSuccessBanner .v197-close{position:absolute;top:8px;right:12px;background:#fff;color:#000;border:none;border-radius:50%;width:28px;height:28px;font-size:16px;font-weight:900;cursor:pointer;z-index:9999}</style><script>(function(){window.closeAllModals=function(){try{document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open');m.style.display='none';});var b=document.getElementById('paymentSuccessBanner');if(b)b.style.display='none';document.body.style.overflow='';}catch(e){}};window.hideModals=window.closeAllModals;function bindClose(){document.querySelectorAll('.modal').forEach(function(modal){if(!modal.querySelector('[data-v197-x]')){var x=document.createElement('button');x.textContent='✕';x.setAttribute('data-v197-x','1');x.style.cssText='position:absolute;top:12px;right:14px;background:#fff;color:#111;border:none;border-radius:50%;width:32px;height:32px;font-size:18px;font-weight:900;cursor:pointer;z-index:9999;';x.onclick=function(e){e.preventDefault();window.closeAllModals();};modal.appendChild(x);}if(!modal.dataset.v197Backdrop){modal.dataset.v197Backdrop='1';modal.addEventListener('click',function(e){if(e.target===modal)window.closeAllModals();});}});var banner=document.getElementById('paymentSuccessBanner');if(banner&&!banner.querySelector('.v197-close')){var c=document.createElement('button');c.textContent='✕';c.className='v197-close';c.onclick=function(){banner.style.display='none';};banner.appendChild(c);}}document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeAllModals();});setInterval(bindClose,1500);bindClose();var _alert=window.alert;window.alert=function(msg){var s=String(msg||'');if(s.includes('LOGIN ERROR')||s.includes('Supabase')||s.includes('Login failed')){console.error('Suppressed',s);var m=document.getElementById('loginMsg');if(m)m.textContent=s.slice(0,300);return;}return _alert(msg);};})();</script>
 <header class="topbar"><div class="container nav"><a class="brand" href="#home"><span class="brand-mark">O</span>OddsGPT<span>NG</span></a><nav class="nav-links"><a href="#research">Research</a><a href="#plans">Plans</a><a href="#ai">AI Chat</a></nav><div class="nav-right" id="navAuth"><button class="btn btn-quiet" onclick="showModal('login')">Log in</button><button class="btn btn-primary" onclick="showModal('signup')">Create account</button></div></div></header><div class="datebar" style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#0b1729;border:1px solid #293c58;border-radius:30px;padding:9px 14px;margin:14px auto 0;max-width:560px;font-size:13px;font-weight:700;color:#e8eef7"><span style="width:8px;height:8px;border-radius:50%;background:#6bdaa2;display:inline-block"></span><span id="dateTimeLine">Loading date &amp; time...</span><small style="color:#9aa9bd;font-weight:500">• Nigeria Time (WAT)</small></div>
 <main class="container" id="home">
@@ -1667,4 +1831,216 @@ setTimeout(function(){
 }, 3000);
 </script>
 
-<script>window.__v198=true; console.log('V198 A-Z COMPLETE REST AND FIT');</script></body></html>
+<script>window.__v198=true; console.log('V198 A-Z COMPLETE REST AND FIT');</script>
+<!-- V200 SINGLE CENTRAL AI ASSISTANT - ONLY ONE IN WHOLE SITE -->
+<section id="central-ai-section" class="ai-central" style="max-width:900px;margin:32px auto;padding:24px;background:#0f1a2e;border:1px solid #1e2f4a;border-radius:18px">
+  <div style="text-align:center;margin-bottom:16px">
+    <div style="font-size:11px;letter-spacing:2.5px;color:#6bdaa2;font-weight:800">OUR ANALYSIS ASSISTANT</div>
+    <h2 style="font-size:28px;margin:6px 0;color:#fff">Ask OddsGPT AI</h2>
+    <p style="color:#9aa9bd;font-size:14px;line-height:1.6;max-width:640px;margin:0 auto">Ask for match research, custom slip ideas, alternative markets, explanations or edits to an existing slip. AI access depends on your subscription.</p>
+  </div>
+
+  <!-- Locked state - shown for FREE / BANGER / QUICK WIN / expired / logged out -->
+  <div id="aiLocked" style="display:none;background:#1a1200;border:1px solid #e8b84a;border-radius:12px;padding:16px;text-align:center">
+    <div style="font-size:22px">🔒</div>
+    <div style="font-weight:700;color:#fff;margin:6px 0">AI Chat is locked for your plan</div>
+    <div style="color:#d6c99a;font-size:13.5px;line-height:1.6">AI Chat is available from DAILY HUSTLE and above. Upgrade your subscription to access match research, custom slips and AI assistance.</div>
+    <button onclick="document.getElementById('plansSection')?.scrollIntoView({behavior:'smooth'})" style="margin-top:12px;background:#6bdaa2;color:#000;border:none;padding:10px 18px;border-radius:10px;font-weight:800;cursor:pointer">View Plans to Upgrade</button>
+    <div id="aiLockedReason" style="font-size:12px;color:#9aa9bd;margin-top:8px"></div>
+  </div>
+
+  <!-- Active AI - shown only when plan allows -->
+  <div id="aiActive">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button type="button" data-ai-type="match-analysis" class="ai-type-btn" style="flex:1;min-width:140px;background:#6bdaa2;color:#000;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">📊 Match analysis</button>
+      <button type="button" data-ai-type="alternative-market" class="ai-type-btn" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer">🔄 Alternative market</button>
+      <button type="button" data-ai-type="edit-slip" class="ai-type-btn" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer">✏️ Edit my slip</button>
+      <button type="button" data-ai-type="custom-slip" class="ai-type-btn" style="flex:1;min-width:140px;background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:11px;border-radius:10px;font-weight:700;cursor:pointer">🎯 Build custom slip</button>
+    </div>
+    <div id="aiTypeHint" style="font-size:13px;color:#9aa9bd;background:#0a1220;padding:10px;border-radius:10px;margin-bottom:12px">Selected: <b style="color:#fff">Match analysis</b> — e.g. "Analyse Arsenal vs Chelsea, form, H2H, best markets and risks."</div>
+    <label style="font-size:12px;color:#9aa9bd;font-weight:700">YOUR REQUEST</label>
+    <textarea id="aiInput" rows="4" placeholder="Type your request here... e.g. Analyse Arsenal vs Chelsea. Or: Build a 5-selection slip, 2.00-3.00 odds, football only. Or: Edit my slip - remove risky pick." style="width:100%;margin-top:6px;padding:14px;border-radius:12px;border:1px solid #2a3d5f;background:#0a1220;color:#fff;font-size:15px;resize:vertical"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+      <button id="aiSendBtn" type="button" style="flex:1;min-width:160px;background:#6bdaa2;color:#000;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer">Send to AI →</button>
+      <button id="aiClearBtn" type="button" style="background:#1a2a44;color:#fff;border:1px solid #2a3d5f;padding:14px 18px;border-radius:12px;cursor:pointer">Clear</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:#9aa9bd;flex-wrap:wrap">
+      <span id="aiUsage">Checking AI allowance...</span>
+      <span id="aiRemaining">—</span>
+    </div>
+    <div id="aiLoading" style="display:none;margin-top:14px;padding:14px;background:#0a1220;border-radius:12px;text-align:center;color:#ffd166"><span class="v199-spinner"></span> AI is analysing... Checking Gemini + Groq + API-Football. Please wait, do not double-tap.</div>
+    <div id="aiError" style="display:none;margin-top:14px;padding:12px;background:#3a0a0a;border:1px solid #ff6b6b;color:#ff9a9a;border-radius:12px;font-size:14px;white-space:pre-wrap"></div>
+    <div id="aiResponse" style="display:none;margin-top:14px;padding:16px;background:#0a1220;border:1px solid #1e2f4a;border-radius:12px;color:#e6edf7;font-size:14.5px;line-height:1.7;white-space:pre-wrap"></div>
+    <div style="font-size:11.5px;color:#7a8a9e;margin-top:10px">AI uses real fixtures and verified odds only. It never invents odds, injuries or results. No guaranteed wins. If data is unavailable, it will tell you.</div>
+  </div>
+</section>
+
+
+<!-- V200 SINGLE AI ENGINE: Remove duplicates, enforce quota server-side, no bypass -->
+<script>
+(function(){
+  // 1) REMOVE DUPLICATE AI SECTIONS - any section containing old duplicate wording
+  function removeDuplicates(){
+    var badPhrases = ["Type What You Want", "Ask AI —", "Ask AI -", "10 odds •", "5 odds • Over 1.5"];
+    document.querySelectorAll('section, div').forEach(function(el){
+      if(el.id==='central-ai-section') return;
+      var t = (el.textContent||'');
+      // Only remove if it's a top-level section that is clearly the old AI block, not the central one
+      if(t.includes('Ask AI — Type What You Want') || t.includes('Ask AI — Type What')){
+        if(el.tagName==='SECTION' || el.className.includes('ai')){
+          el.remove();
+        }
+      }
+    });
+    // Remove old chips
+    document.querySelectorAll('button, span, div').forEach(function(el){
+      var t=(el.textContent||'').trim();
+      if(t==='10 odds • Today + Tomorrow' || t==='5 odds • Over 1.5' || t==='10 odds • Today + Tomorrow'){
+        el.remove();
+      }
+    });
+    // Ensure only ONE central AI exists - if duplicates of central, keep first
+    var centrals = document.querySelectorAll('#central-ai-section');
+    for(var i=1;i<centrals.length;i++) centrals[i].remove();
+    // Move central AI to after FREE / before plans if needed - keep in flow before footer
+    var central = document.getElementById('central-ai-section');
+    var plans = document.getElementById('plansSection') || document.getElementById('plans');
+    if(central && plans && central.compareDocumentPosition(plans) & Node.DOCUMENT_POSITION_PRECEDING){
+      // central is after plans - move before plans? Actually spec says keep original layout, AI after plans is ok. Keep as is if already visible.
+    }
+  }
+  setInterval(removeDuplicates, 2000);
+  removeDuplicates();
+
+  // 2) AI STATE
+  var aiType = 'match-analysis';
+  var aiHints = {
+    'match-analysis': 'Selected: <b style="color:#fff">Match analysis</b> — e.g. "Analyse Arsenal vs Chelsea, form, H2H, best markets and risks."',
+    'alternative-market': 'Selected: <b style="color:#fff">Alternative market</b> — e.g. "Give alternative markets for Man City vs Liverpool, why they fit."',
+    'edit-slip': 'Selected: <b style="color:#fff">Edit my slip</b> — Paste your slip: teams, markets, odds. AI will explain weaknesses and suggest replacements.',
+    'custom-slip': 'Selected: <b style="color:#fff">Build custom slip</b> — e.g. "Build 5-selection slip, 2.00-3.00, football only, max 15 picks for DAILY HUSTLE."'
+  };
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-ai-type]');
+    if(!btn) return;
+    aiType = btn.getAttribute('data-ai-type');
+    document.querySelectorAll('.ai-type-btn').forEach(function(b){
+      b.style.background = '#1a2a44'; b.style.color='#fff';
+    });
+    btn.style.background='#6bdaa2'; btn.style.color='#000';
+    var hint=document.getElementById('aiTypeHint');
+    if(hint) hint.innerHTML = aiHints[aiType]||'';
+  });
+  var clearBtn=document.getElementById('aiClearBtn');
+  if(clearBtn) clearBtn.onclick=function(){ var inp=document.getElementById('aiInput'); if(inp) inp.value=''; var r=document.getElementById('aiResponse'); if(r) r.style.display='none'; var err=document.getElementById('aiError'); if(err) err.style.display='none'; };
+
+  // 3) Check AI allowance from backend (server is source of truth)
+  async function refreshAIAllowance(){
+    var usageEl=document.getElementById('aiUsage');
+    var remEl=document.getElementById('aiRemaining');
+    var locked=document.getElementById('aiLocked');
+    var active=document.getElementById('aiActive');
+    var lockedReason=document.getElementById('aiLockedReason');
+    if(!usageEl) return;
+    var apiBase = (typeof API_BASE!=='undefined' && API_BASE) ? API_BASE : 'https://oddsgpt-backend.vercel.app/api/index';
+    var token = localStorage.getItem('sb-access-token') || '';
+    // If not logged in, show locked
+    if(!token){
+      if(locked) locked.style.display='block';
+      if(active) active.style.display='none';
+      if(usageEl) usageEl.textContent='Login to check AI allowance.';
+      if(lockedReason) lockedReason.textContent='You are not logged in. Login to see your plan AI access.';
+      return;
+    }
+    try{
+      var r=await fetch(apiBase+'?endpoint=ai-allowance', {headers:{'Authorization':'Bearer '+token}});
+      var d=await r.json();
+      if(!d.ok){
+        // If backend not deployed yet, show locked with reason
+        if(locked) locked.style.display='block';
+        if(active) active.style.display='none';
+        if(usageEl) usageEl.textContent='AI allowance check failed: '+(d.error||'backend not deployed');
+        return;
+      }
+      // d: {plan, allowed, used, remaining, limit, unlimited}
+      var plan = d.plan||'FREE';
+      if(!d.allowed){
+        if(locked) locked.style.display='block';
+        if(active) active.style.display='none';
+        if(lockedReason) lockedReason.textContent='Your plan: '+plan+' — No AI access. Upgrade to DAILY HUSTLE and above.';
+        if(usageEl) usageEl.textContent='Plan: '+plan+' — AI locked';
+        if(remEl) remEl.textContent='';
+      } else {
+        if(locked) locked.style.display='none';
+        if(active) active.style.display='block';
+        if(d.unlimited){
+          if(usageEl) usageEl.textContent='Plan: '+plan+' — Unlimited AI (abuse protection on)';
+          if(remEl) remEl.textContent='Used today: '+(d.used||0)+' • No daily limit';
+        } else {
+          if(usageEl) usageEl.textContent='Plan: '+plan+' — Used today: '+(d.used||0)+' / '+(d.limit||0);
+          if(remEl) remEl.textContent='Remaining today: '+(d.remaining||0)+' • Resets midnight Africa/Lagos';
+        }
+      }
+    }catch(e){
+      if(usageEl) usageEl.textContent='Cannot check AI allowance - check internet / backend.';
+    }
+  }
+  setTimeout(refreshAIAllowance, 1200);
+  setInterval(refreshAIAllowance, 30000);
+
+  // 4) Send to AI - duplicate protection + server counting
+  var aiSending=false;
+  var lastAiRequestId=null;
+  var sendBtn=document.getElementById('aiSendBtn');
+  if(sendBtn){
+    sendBtn.onclick = async function(){
+      if(aiSending) return; // prevent double-click
+      var inp=document.getElementById('aiInput');
+      var prompt=(inp?inp.value.trim():'');
+      if(!prompt){
+        var err=document.getElementById('aiError'); if(err){ err.style.display='block'; err.textContent='Enter your request first.'; }
+        return;
+      }
+      var token=localStorage.getItem('sb-access-token')||'';
+      if(!token){
+        var err2=document.getElementById('aiError'); if(err2){ err2.style.display='block'; err2.textContent='Login first to use AI. Your plan determines AI access.'; }
+        return;
+      }
+      // Duplicate protection: idempotency key
+      var reqId = 'ai-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+      lastAiRequestId=reqId;
+      aiSending=true;
+      sendBtn.disabled=true;
+      sendBtn.textContent='Sending...';
+      var loading=document.getElementById('aiLoading'); if(loading) loading.style.display='block';
+      var errEl=document.getElementById('aiError'); if(errEl) errEl.style.display='none';
+      var respEl=document.getElementById('aiResponse'); if(respEl) respEl.style.display='none';
+      var apiBase = (typeof API_BASE!=='undefined' && API_BASE) ? API_BASE : 'https://oddsgpt-backend.vercel.app/api/index';
+      try{
+        var r=await fetch(apiBase+'?endpoint=ai-ask', {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+          body: JSON.stringify({type:aiType, prompt:prompt, requestId:reqId})
+        });
+        var d=await r.json();
+        if(!d.ok){
+          throw new Error(d.error||'AI request failed');
+        }
+        if(respEl){ respEl.style.display='block'; respEl.textContent=d.response||d.answer||'No response'; }
+        // Refresh allowance after counting
+        refreshAIAllowance();
+      }catch(e){
+        if(errEl){ errEl.style.display='block'; errEl.textContent='AI Error: '+e.message+'\n\nIf quota reached, try tomorrow or upgrade. If backend not deployed, deploy V200 backend.'; }
+      }finally{
+        aiSending=false;
+        sendBtn.disabled=false;
+        sendBtn.textContent='Send to AI →';
+        if(loading) loading.style.display='none';
+      }
+    };
+  }
+  console.log('V200 single AI loaded');
+})();
+</script>
+
+</body></html>
