@@ -38,7 +38,7 @@
 <section class="section" id="research"><div class="section-head"><div><div class="kicker">Match centre</div><h2>Research your next slip</h2><p class="section-intro">Choose a sport and match date, then tell OddsGPT what you want investigated. Recommendations depend on available fixture and market evidence.</p></div><span class="tiny" id="planBadge">CURRENT ACCESS: FREE</span></div>
 <div class="surface"><div class="research-grid"><div><label class="field-label">Choose sport</label><div class="chips" id="sports"><button class="chip active" data-sport="ALL">All sports</button><button class="chip" data-sport="FOOTBALL">Football</button><button class="chip" data-sport="BASKETBALL">Basketball</button></div><label class="field-label">Select match date</label><div class="chips" id="days"><button class="chip active" data-day="today">Today</button><button class="chip" data-day="tomorrow">Tomorrow</button><button class="chip" data-day="weekend">Weekend</button></div><div id="dailySlipTypeWrap" class="hidden"><label class="field-label" for="dailySlipType">DAILY HUSTLE slip type</label><select id="dailySlipType"><option value="low_odds">1 SAFE / LOW-ODDS slip · target 2.00–3.00</option><option value="additional_1">Additional evidence-based slip 1</option><option value="additional_2">Additional evidence-based slip 2</option></select><p class="tiny">Choose which of your three DAILY HUSTLE slips you are generating. Each generated slip uses one daily allowance.</p></div><label class="field-label" for="wish">What should we analyse?</label><textarea id="wish" placeholder="Example: Find evidence-backed lower-odds football selections. Explain the form, available odds and risks. Do not invent missing information."></textarea><div class="actions"><button class="btn btn-primary" id="generateBtn" onclick="generateSlip()">Generate my analysis</button><button class="btn" onclick="clearOutput()">Clear results</button></div><p class="tiny" style="margin:12px 0 0">The FREE plan provides one shared daily slip. Paid plan users can generate slips within their plan allowance.</p></div>
 <aside class="research-side"><h3>How OddsGPT works</h3><div class="mini-feature"><span class="tick">✓</span><span>Uses fixtures and statistics returned by connected sports data providers.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Smart analysis with an independent cross-check.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Weak or incomplete evidence should be flagged, not disguised as certainty.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Your plan limits are displayed and enforced by the service.</span></div></aside></div><div id="slipResult" class="result hidden" aria-live="polite"></div></div></section>
-<section class="section" id="plans"><div class="section-head"><div><div class="kicker">Choose your access</div><h2>Plans built around your game</h2><p class="section-intro">Know exactly what you get before checkout: slips per day, maximum selections, odds targets, duration and AI Chat access.</p></div><span class="tiny">Secure checkout powered by Paystack</span></div><div class="plans-grid" id="plansGrid"><article class="plan "><span class="plan-tag">START HERE</span><h3 class="plan-name">FREE</h3><div class="plan-desc">Try the daily OddsGPT experience.</div><div class="price">₦0 <small>/ forever</small></div><div class="plan-odds">1.50–2.00 combined odds target</div><ul><li>1 shared FREE slip every day</li><li>Maximum 3 selections per slip</li><li>Same slip for all registered users</li><li>Login required to view the daily slip</li><li>Refreshes at 12:00 AM Nigeria time</li><li>No AI Chat</li></ul><button class="btn" style="width:100%" data-free-btn onclick="buyPlan('FREE')">Get free access</button></article><article class="plan "><h3 class="plan-name">BANGER</h3><div class="plan-desc">One high-odds opportunity each day.</div><div class="price">₦100 <small>/ plan</small></div><div class="plan-odds">2.00–50.00 combined odds target</div><ul><li>1 BANGER slip per day</li><li>Maximum 10 selections per slip</li><li>1 slip total for the day</li><li>Valid for 1 day</li><li>No AI Chat</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('BANGER')">Get BANGER</button></article><article class="plan "><h3 class="plan-name">QUICK WIN</h3><div class="plan-desc">Two daily opportunities to explore.</div><div class="price">₦200 <small>/ plan</small></div><div class="plan-odds">1.50–5.00 combined odds target</div><ul><li>Up to 2 betting slips daily</li><li>Maximum 10 selections per slip</li><li>2 slips total for the day</li><li>Valid for 1 day</li><li>No AI Chat</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('QUICK')">Choose QUICK WIN</button></article><article class="plan popular"><span class="plan-tag">POPULAR</span><h3 class="plan-name">DAILY HUSTLE</h3><div class="plan-desc">A lower-odds target plus AI assistance.</div><div class="price">₦300 <small>/ plan</small></div><div class="plan-odds">1 slip targeting 2.00–3.00 + 2 more slips</div><ul><li>3 betting slips daily</li><li>1 lower-odds slip targeting 2.00–3.00</li><li>2 additional evidence-based slips</li><li>Maximum 15 selections per slip</li><li>1 AI Chat request per day</li><li>Valid for 1 day</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('DAILY')">Choose DAILY HUSTLE</button></article><article class="plan "><h3 class="plan-name">TRY AM</h3><div class="plan-desc">More choices across three days.</div><div class="price">₦500 <small>/ plan</small></div><div class="plan-odds">2.00–10.00 combined odds target</div><ul><li>3 betting slips daily</li><li>Maximum 20 selections per slip</li><li>9 slips total over 3 days</li><li>2 AI Chat requests daily</li><li>Valid for 3 days</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('TRY_AM')">Choose TRY AM</button></article><article class="plan "><h3 class="plan-name">SHARP GUY</h3><div class="plan-desc">Deeper analysis and more daily slips.</div><div class="price">₦2,000 <small>/ plan</small></div><div class="plan-odds">2.00–20.00 combined odds target</div><ul><li>5 betting slips daily</li><li>Maximum 30 selections per slip</li><li>35 slips total over 7 days</li><li>5 AI Chat requests daily</li><li>Valid for 7 days</li><li>Custom slips, alternatives and detailed analysis</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('SHARP')">Choose SHARP GUY</button></article><article class="plan elite"><span class="plan-tag">TOP TIER</span><h3 class="plan-name">BABA NLA</h3><div class="plan-desc">The complete premium OddsGPT experience.</div><div class="price">₦5,000 <small>/ plan</small></div><div class="plan-odds">2.00–50.00 combined odds target</div><ul><li>10 betting slips daily</li><li>Maximum 50 selections per slip</li><li>300 slips total over 30 days</li><li>Unlimited AI Chat*</li><li>Valid for 30 days</li><li>Custom slips, edits, replacements and detailed analysis</li><li>*Subject to reasonable technical and abuse-prevention limits</li></ul><button class="btn" style="width:100%" style="background:#d4b25a;color:#1a1400;border-color:#d4b25a" onclick="buyPlan('BABA')">Unlock BABA NLA</button></article></div><div class="note">Odds ranges are target ranges, not promises. Actual combined odds depend on available bookmaker markets and selected outcomes. OddsGPT does not guarantee wins or provide fabricated booking codes.</div></section>
+<section class="section" id="plans"><div class="section-head"><div><div class="kicker">Choose your access</div><h2>Plans built around your game</h2><p class="section-intro">Know exactly what you get before checkout: slips per day, maximum selections, odds targets, duration and AI Chat access.</p></div><span class="tiny">Secure checkout powered by Paystack</span></div><div class="plans-grid" id="plansGrid"><article class="plan "><span class="plan-tag">START HERE</span><h3 class="plan-name">FREE</h3><div class="plan-desc">Try the daily OddsGPT experience.</div><div class="price">₦0 <small>/ forever</small></div><div class="plan-odds">1.50–2.00 combined odds target</div><ul><li>1 shared FREE slip every day</li><li>Maximum 3 selections per slip</li><li>Same slip for all registered users</li><li>Login required to view the daily slip</li><li>Refreshes at 12:00 AM Nigeria time</li><li>Ask AI — ask for your slip</li></ul><button class="btn" style="width:100%" data-free-btn onclick="buyPlan('FREE')">Get free access</button></article><article class="plan "><h3 class="plan-name">BANGER</h3><div class="plan-desc">One high-odds opportunity each day.</div><div class="price">₦100 <small>/ plan</small></div><div class="plan-odds">2.00–50.00 combined odds target</div><ul><li>1 BANGER slip per day — via Ask AI</li><li>Maximum 10 selections per slip</li><li>1 slip total for the day</li><li>Valid for 1 day</li><li>Ask AI — ask for your slip</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('BANGER')">Get BANGER</button></article><article class="plan "><h3 class="plan-name">QUICK WIN</h3><div class="plan-desc">Two daily opportunities to explore.</div><div class="price">₦200 <small>/ plan</small></div><div class="plan-odds">1.50–5.00 combined odds target</div><ul><li>2 slips daily — via Ask AI</li><li>Maximum 10 selections per slip</li><li>2 slips total for the day</li><li>Valid for 1 day</li><li>Ask AI — ask for your slip</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('QUICK')">Choose QUICK WIN</button></article><article class="plan popular"><span class="plan-tag">POPULAR</span><h3 class="plan-name">DAILY HUSTLE</h3><div class="plan-desc">A lower-odds target plus AI assistance.</div><div class="price">₦300 <small>/ plan</small></div><div class="plan-odds">1 slip targeting 2.00–3.00 + 2 more slips</div><ul><li>3 slips daily — via Ask AI</li><li>1 lower-odds slip targeting 2.00–3.00</li><li>2 additional evidence-based slips</li><li>Maximum 15 selections per slip</li><li>Ask AI — 3 requests per day = 3 slips</li><li>Valid for 1 day</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('DAILY')">Choose DAILY HUSTLE</button></article><article class="plan "><h3 class="plan-name">TRY AM</h3><div class="plan-desc">More choices across three days.</div><div class="price">₦500 <small>/ plan</small></div><div class="plan-odds">2.00–10.00 combined odds target</div><ul><li>3 slips daily — via Ask AI</li><li>Maximum 20 selections per slip</li><li>9 slips total over 3 days</li><li>Ask AI — 3 requests per day = 3 slips</li><li>Valid for 3 days</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('TRY_AM')">Choose TRY AM</button></article><article class="plan "><h3 class="plan-name">SHARP GUY</h3><div class="plan-desc">Deeper analysis and more daily slips.</div><div class="price">₦2,000 <small>/ plan</small></div><div class="plan-odds">2.00–20.00 combined odds target</div><ul><li>5 slips daily — via Ask AI</li><li>Maximum 30 selections per slip</li><li>35 slips total over 7 days</li><li>Ask AI — 5 requests per day = 5 slips</li><li>Valid for 7 days</li><li>Custom slips, alternatives and detailed analysis</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('SHARP')">Choose SHARP GUY</button></article><article class="plan elite"><span class="plan-tag">TOP TIER</span><h3 class="plan-name">BABA NLA</h3><div class="plan-desc">The complete premium OddsGPT experience.</div><div class="price">₦5,000 <small>/ plan</small></div><div class="plan-odds">2.00–50.00 combined odds target</div><ul><li>10 slips daily — via Ask AI</li><li>Maximum 50 selections per slip</li><li>300 slips total over 30 days</li><li>Ask AI — 10 requests per day = 10 slips*</li><li>Valid for 30 days</li><li>Custom slips, edits, replacements and detailed analysis</li><li>*Subject to reasonable technical and abuse-prevention limits</li></ul><button class="btn" style="width:100%" style="background:#d4b25a;color:#1a1400;border-color:#d4b25a" onclick="buyPlan('BABA')">Unlock BABA NLA</button></article></div><div class="note">Odds ranges are target ranges, not promises. Actual combined odds depend on available bookmaker markets and selected outcomes. OddsGPT does not guarantee wins or provide fabricated booking codes.</div></section>
 <section class="section" id="ai"><div class="section-head"><div><div class="kicker">Your analysis assistant</div><h2>Ask OddsGPT AI</h2><p class="section-intro">Ask for match research, custom slip ideas, alternative markets, explanations or edits to an existing slip. AI access depends on your subscription.</p></div></div><div class="surface"><div class="ai-layout"><div><label class="field-label" for="question">Your request</label><textarea id="question" placeholder="Example: Review my slip and suggest an evidence-supported replacement for the weakest selection. Explain the reason and risks."></textarea><div class="chat-tools"><button class="chip" onclick="insertPrompt('Analyse this fixture and explain the available evidence and risks: ')" type="button">Match analysis</button><button class="chip" onclick="insertPrompt('Suggest an alternative market for this match and explain why: ')" type="button">Alternative market</button><button class="chip" onclick="insertPrompt('Review and edit this slip. Identify weak selections and explain replacements: ')" type="button">Edit my slip</button></div><button class="btn btn-primary" id="askBtn" onclick="askAI()">Send to AI</button><div id="aiResult" class="result hidden" aria-live="polite"></div></div><aside class="ai-side"><h3>AI Chat access</h3><p>Available for all paid plans — BANGER gets 1 slip per day. Your daily request allowance is determined by your active plan.</p><div class="mini-feature"><span class="tick">✓</span><span>Request a match analysis</span></div><div class="mini-feature"><span class="tick">✓</span><span>Build a custom slip</span></div><div class="mini-feature"><span class="tick">✓</span><span>Edit or replace a selection</span></div><div class="mini-feature"><span class="tick">✓</span><span>Compare alternative markets</span></div><p class="tiny" style="margin:12px 0 0">Edits and regeneration count as AI requests where applicable. Server limits apply.</p></aside></div></div></section>
 <section class="section" id="account"><div class="section-head"><div><div class="kicker">Account overview</div><h2>Your subscription</h2><p class="section-intro">Sign in to view your active plan and remaining access. Your active plan and remaining access.</p></div></div><div class="surface"><div id="accountState" class="muted">Log in or create an account to view your subscription details.</div><div id="dashboard" class="dashboard hidden"><div class="metric"><small>ACTIVE PLAN</small><strong id="metricPlan">FREE</strong></div><div class="metric"><small>SLIPS REMAINING TODAY</small><strong id="metricDaily">—</strong></div><div class="metric"><small>TOTAL SLIPS LEFT</small><strong id="metricTotal">—</strong></div><div class="metric"><small>AI REQUESTS LEFT TODAY</small><strong id="metricAI">—</strong></div></div><p class="tiny" id="expiryText" style="margin:12px 0 0"></p></div></section>
 <footer class="footer"><div class="footer-inner"><div><strong>OddsGPT NG</strong><br>Sports research and AI-assisted analysis.</div><div>18+ only. OddsGPT does not accept bets, hold betting funds or guarantee outcomes. Bet responsibly and only where lawful. <a href="#" onclick="showModal('terms');return false">Terms & responsible use</a></div></div></footer>
@@ -64,12 +64,12 @@ window.getAuthToken = window.getAuthToken || getAuthTokenSafe;
 let selectedDay="today",selectedSport="ALL",session=null,currentProfile=null,usage=null,activeSubscription=null;
 const plans=[
 {id:"FREE",name:"FREE",price:0,desc:"Try the daily OddsGPT experience.",odds:"1.50–2.00 combined odds target",tag:"START HERE",features:["1 shared FREE slip every day","Maximum 3 selections per slip","Same slip for all registered users","Login required to view the daily slip","Refreshes at 12:00 AM Nigeria time","No AI Chat"],button:"Get free access"},
-{id:"BANGER",name:"BANGER",price:100,desc:"One high-odds opportunity each day.",odds:"2.00–50.00 combined odds target",features:["1 BANGER slip per day","Maximum 10 selections per slip","1 slip total for the day","Valid for 1 day","No AI Chat"],button:"Get BANGER"},
-{id:"QUICK",name:"QUICK WIN",price:200,desc:"Two daily opportunities to explore.",odds:"1.50–5.00 combined odds target",features:["Up to 2 betting slips daily","Maximum 10 selections per slip","2 slips total for the day","Valid for 1 day","No AI Chat"],button:"Choose QUICK WIN"},
-{id:"DAILY",name:"DAILY HUSTLE",price:300,desc:"A lower-odds target plus AI assistance.",odds:"1 slip targeting 2.00–3.00 + 2 more slips",tag:"POPULAR",popular:true,features:["3 betting slips daily","1 lower-odds slip targeting 2.00–3.00","2 additional evidence-based slips","Maximum 15 selections per slip","1 AI Chat request per day","Valid for 1 day","Request analysis, alternatives and slip edits"],button:"Choose DAILY HUSTLE"},
-{id:"TRY_AM",name:"TRY AM",price:500,desc:"More choices across three days.",odds:"2.00–10.00 combined odds target",features:["3 betting slips daily","Maximum 20 selections per slip","9 slips total over 3 days","2 AI Chat requests daily","Valid for 3 days","Request analysis, alternatives and slip edits"],button:"Choose TRY AM"},
-{id:"SHARP",name:"SHARP GUY",price:2000,desc:"Deeper analysis and more daily slips.",odds:"2.00–20.00 combined odds target",features:["5 betting slips daily","Maximum 30 selections per slip","35 slips total over 7 days","5 AI Chat requests daily","Valid for 7 days","Custom slips, alternatives and detailed analysis"],button:"Choose SHARP GUY"},
-{id:"BABA",name:"BABA NLA",price:5000,desc:"The complete premium OddsGPT experience.",odds:"2.00–50.00 combined odds target",tag:"TOP TIER",elite:true,features:["10 betting slips daily","Maximum 50 selections per slip","300 slips total over 30 days","Unlimited AI Chat*","Valid for 30 days","Custom slips, edits, replacements and detailed analysis","*Subject to reasonable technical and abuse-prevention limits"],button:"Unlock BABA NLA"}
+{id:"BANGER",name:"BANGER",price:100,desc:"One high-odds opportunity each day.",odds:"2.00–50.00 combined odds target",features:["1 BANGER slip per day — via Ask AI","Maximum 10 selections per slip","1 slip total for the day","Valid for 1 day","No AI Chat"],button:"Get BANGER"},
+{id:"QUICK",name:"QUICK WIN",price:200,desc:"Two daily opportunities to explore.",odds:"1.50–5.00 combined odds target",features:["2 slips daily — via Ask AI","Maximum 10 selections per slip","2 slips total for the day","Valid for 1 day","No AI Chat"],button:"Choose QUICK WIN"},
+{id:"DAILY",name:"DAILY HUSTLE",price:300,desc:"A lower-odds target plus AI assistance.",odds:"1 slip targeting 2.00–3.00 + 2 more slips",tag:"POPULAR",popular:true,features:["3 slips daily — via Ask AI","1 lower-odds slip targeting 2.00–3.00","2 additional evidence-based slips","Maximum 15 selections per slip","Ask AI — 3 requests per day = 3 slips","Valid for 1 day","Request analysis, alternatives and slip edits"],button:"Choose DAILY HUSTLE"},
+{id:"TRY_AM",name:"TRY AM",price:500,desc:"More choices across three days.",odds:"2.00–10.00 combined odds target",features:["3 slips daily — via Ask AI","Maximum 20 selections per slip","9 slips total over 3 days","Ask AI — 3 requests per day = 3 slips","Valid for 3 days","Request analysis, alternatives and slip edits"],button:"Choose TRY AM"},
+{id:"SHARP",name:"SHARP GUY",price:2000,desc:"Deeper analysis and more daily slips.",odds:"2.00–20.00 combined odds target",features:["5 slips daily — via Ask AI","Maximum 30 selections per slip","35 slips total over 7 days","Ask AI — 5 requests per day = 5 slips","Valid for 7 days","Custom slips, alternatives and detailed analysis"],button:"Choose SHARP GUY"},
+{id:"BABA",name:"BABA NLA",price:5000,desc:"The complete premium OddsGPT experience.",odds:"2.00–50.00 combined odds target",tag:"TOP TIER",elite:true,features:["10 slips daily — via Ask AI","Maximum 50 selections per slip","300 slips total over 30 days","Ask AI — 10 requests per day = 10 slips*","Valid for 30 days","Custom slips, edits, replacements and detailed analysis","*Subject to reasonable technical and abuse-prevention limits"],button:"Unlock BABA NLA"}
 ];
 const money=n=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(n);
 function renderPlans(){ if(document.querySelectorAll('#plansGrid .plan').length>=7) return; document.getElementById("plansGrid").innerHTML=plans.map(p=>`<article class="plan ${p.popular?"popular":""} ${p.elite?"elite":""}">${p.tag?`<span class="plan-tag">${p.tag}</span>`:""}<h3 class="plan-name">${p.name}</h3><div class="plan-desc">${p.desc}</div><div class="price">${money(p.price)} <small>${p.price?"/ plan":"/ forever"}</small></div><div class="plan-odds">${p.odds}</div><ul>${p.features.map(f=>`<li>${escapeHtml(f)}</li>`).join("")}</ul><button class="btn ${p.price?"btn-primary":""}" onclick="buyPlan('${p.id}')">${p.button}</button></article>`).join("")}
@@ -168,8 +168,54 @@ async function loadFreeGames(){
 function renderFreeGames(games,combined,serverDate){var boxes=document.querySelectorAll('#freeGamesList');if(!boxes.length||!games||!games.length)return;var html='';for(var i=0;i<games.length;i++){var g=games[i];html+='<div style="border:1px solid #293c58;border-radius:12px;padding:10px;margin:8px 0;background:#0b1729"><b>'+(i+1)+'. '+g.home+' vs '+g.away+'</b><br><small>'+g.league+' • '+g.kickoff+'</small><br><small style="color:#cfe8d8">'+g.market+' — '+g.pick+' @ '+g.odd+'</small><br><small style="color:#9aa9bd">'+g.reason+'</small></div>';}var footer='';try{var dt=new Date(serverDate);var fmt=new Intl.DateTimeFormat('en-NG',{day:'2-digit',month:'short',year:'numeric'}).format(dt);footer='<p style="font-size:12px;color:#9aa9bd">OddsGPT FREE • '+fmt+' • Combined: '+combined+'</p>';}catch(e){footer='<p style="font-size:12px;color:#9aa9bd">OddsGPT FREE • Combined: '+combined+'</p>';}html+=footer;boxes.forEach(function(box){box.innerHTML=html;});}
 function startFreeCountdown(){} // V172: no countdown, change silent at 10AM
 function updateFreeCountdown(){} // V166: server countdown in startFreeCountdown
-function updateSubCountdown(){try{var raw=localStorage.getItem('oddsgpt_sub');if(!raw)return;var sub=JSON.parse(raw);var end=new Date(sub.expiresAt);var now=new Date();var diff=end-now;var box=document.getElementById('subCountdownBox');if(diff<=0){localStorage.removeItem('oddsgpt_sub');if(box)box.style.display='none';return;}if(box)box.style.display='block';var d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);var el=document.getElementById('subCountdown');if(el)el.textContent=(d>0?d+'d ':'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');var pn=document.getElementById('subPlanName');if(pn)pn.textContent=sub.plan+' — expires '+end.toLocaleString('en-NG',{timeZone:'Africa/Lagos'});}catch(e){}}
-setInterval(function(){updateFreeCountdown();updateSubCountdown();},1000);
+
+// V6 - COUNTDOWN RULES - Server is truth, not phone storage
+// FREE: NO countdown. Only date. Changes 10AM WAT silently.
+// PAID: Countdown starts at PAYMENT time. BANGER/QUICK/DAILY = 24h, TRY AM = 72h (3 days), SHARP = 7 days, BABA = 30 days.
+// Countdown survives phone/browser change because expires_at comes from server /me, not localStorage.
+window.__serverExpiresAt = null;
+async function syncServerCountdown(){
+  try{
+    var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var token='';
+    try{ if(typeof sb!=='undefined' && sb.auth){ var s=await sb.auth.getSession(); token=s&&s.data&&s.data.session&&s.data.session.access_token||''; } }catch(e){}
+    if(!token) return;
+    var r=await fetch(base+'?endpoint=me',{headers:{Authorization:'Bearer '+token}});
+    var d=await r.json();
+    if(d && d.subscription && d.subscription.plan && d.subscription.plan!=='FREE' && d.subscription.expires_at){
+      window.__serverExpiresAt = new Date(d.subscription.expires_at).getTime();
+      var box=document.getElementById('subCountdownBox'); if(box) box.style.display='block';
+      var expEl=document.getElementById('paidExpires'); if(expEl) expEl.textContent='Expires: '+new Date(d.subscription.expires_at).toLocaleString('en-NG',{timeZone:'Africa/Lagos',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    } else {
+      window.__serverExpiresAt=null;
+      var box2=document.getElementById('subCountdownBox'); if(box2) box2.style.display='none';
+    }
+  }catch(e){}
+}
+function updateSubCountdown(){
+  try{
+    var box=document.getElementById('subCountdownBox'); if(!box) return;
+    if(!window.__serverExpiresAt){ return; }
+    var diff=window.__serverExpiresAt-Date.now();
+    if(diff<=0){
+      box.style.display='none';
+      window.__serverExpiresAt=null;
+      // Expired -> plans come back, Ask AI locks, FREE remains
+      var plans=document.getElementById('plans'); if(plans) plans.style.display='block';
+      var ai=document.getElementById('ai'); if(ai) ai.style.opacity='0.6';
+      return;
+    }
+    box.style.display='block';
+    var d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+    var el=document.getElementById('subCountdown'); if(el) el.textContent=(d>0?d+'d ':'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    var el2=document.getElementById('paidCountdown'); if(el2) el2.textContent=(d>0?d+'d ':'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }catch(e){}
+}
+function updateFreeCountdown(){} // V6: FREE has NO countdown - only date, changes 10AM silently
+function startFreeCountdown(){} // V6: FREE has NO countdown
+setInterval(function(){updateSubCountdown();},1000);
+document.addEventListener('DOMContentLoaded', function(){ syncServerCountdown(); setInterval(syncServerCountdown, 30000); });
+
 function updateDateTime(){try{var now=new Date();var datePart=new Intl.DateTimeFormat('en-NG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Lagos'}).format(now);var timePart=new Intl.DateTimeFormat('en-NG',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true,timeZone:'Africa/Lagos'}).format(now);var el=document.getElementById('dateTimeLine');if(el)el.textContent=datePart+' • '+timePart;}catch(e){}} updateDateTime(); setInterval(updateDateTime,1000); boot();
 </script>
 
@@ -540,7 +586,7 @@ async function verifyPaystackPayment(reference){
                 alert('Payment verified! Plan: '+vd.plan+'. Payment ID: '+vd.paymentId+'
 Your games go show now below FREE.');
                 // Show paid slip immediately - don't just reload
-                if(typeof loadPaidSlip==='function'){ loadPaidSlip(vd.plan); }
+                if(typeof showPaidFlow==='function'){ showPaidFlow(vd.plan); }
                 if(typeof refreshPaidFromServer==='function'){ try{ refreshPaidFromServer(); }catch(e){} }
                 if(typeof refreshUser==='function'){ try{ refreshUser(); }catch(e){} }
                 // Hide plan list, show paid box
@@ -634,7 +680,7 @@ document.addEventListener('DOMContentLoaded', function(){
       if(d && d.subscription && d.subscription.plan && d.subscription.plan!=='FREE'){
         var box=document.getElementById('paidSlipBox'); if(box) box.style.display='block';
         var plans=document.getElementById('plans'); if(plans) plans.style.display='none';
-        loadPaidSlip(d.subscription.plan);
+        showPaidFlow(d.subscription.plan);
       }
     }catch(e){}
   }, 1500);
@@ -842,7 +888,7 @@ window.payWithPaystack = async function(){
           if(typeof loadPaidSlip==='function'){
             var list=document.getElementById('paidGamesList');
             if(list && (!list.innerHTML || list.innerHTML.includes('Loading') || list.innerHTML.trim()==='')){
-              loadPaidSlip(plan);
+              showPaidFlow(plan);
             }
           }
         }
@@ -872,6 +918,58 @@ window.payWithPaystack = async function(){
     if(typeof _origSend==='function') return _origSend();
   };
 })();
+</script>
+
+
+<script>
+// ===== V5 - PAY -> PLANS OFF -> ASK AI UP -> BACKEND ENFORCES PLAN RULES =====
+window.ODDSGPT_PLAN_RULES = {
+  FREE:{price:0,days:365,maxSelections:1,minOdds:1.5,maxOdds:2.0,totalSlips:1,perDay:1,aiPerDay:0,label:'FREE - 1 shared game 1.50-2.00'},
+  BANGER:{price:100,days:1,maxSelections:10,minOdds:2.0,maxOdds:50.0,totalSlips:1,perDay:1,aiPerDay:1,label:'BANGER - 1 slip, max 10 games, 2.00-50.00 odds, 1 day'},
+  QUICK:{price:200,days:1,maxSelections:10,minOdds:1.5,maxOdds:5.0,totalSlips:2,perDay:2,aiPerDay:2,label:'QUICK WIN - 2 slips, max 10 games each, 1.50-5.00 odds, 1 day'},
+  DAILY:{price:300,days:1,maxSelections:15,minOdds:2.0,maxOdds:3.0,totalSlips:3,perDay:3,aiPerDay:3,label:'DAILY HUSTLE - 3 slips, max 15 games each, 2.00-3.00 target, 1 day'},
+  TRY_AM:{price:500,days:3,maxSelections:20,minOdds:2.0,maxOdds:10.0,totalSlips:9,perDay:3,aiPerDay:3,label:'TRY AM - 9 slips over 3 days (3/day), max 20 games, 2.00-10.00 odds'},
+  SHARP:{price:2000,days:7,maxSelections:30,minOdds:2.0,maxOdds:20.0,totalSlips:35,perDay:5,aiPerDay:5,label:'SHARP GUY - 35 slips over 7 days (5/day), max 30 games, 2.00-20.00 odds'},
+  BABA:{price:5000,days:30,maxSelections:50,minOdds:2.0,maxOdds:50.0,totalSlips:300,perDay:10,aiPerDay:10,label:'BABA NLA - 300 slips over 30 days (10/day), max 50 games, 2.00-50.00 odds'},
+};
+window.showPaidFlow = function(plan){
+  var rules = window.ODDSGPT_PLAN_RULES[plan] || window.ODDSGPT_PLAN_RULES['BANGER'];
+  // 1. Plans OFF
+  var plans = document.getElementById('plans'); if(plans) plans.style.display='none';
+  // Also hide any plan grid section
+  document.querySelectorAll('[id*="plan"], .plan-grid, .plans').forEach(function(el){ if(el.id!=='paidSlipBox' && el.id!=='account' && el.id!=='ai') { /* keep account + ai */ } });
+  // 2. Ask AI UP - show + scroll
+  var ai = document.getElementById('ai'); if(ai){ ai.style.display='block'; ai.style.border='2px solid #1db954'; ai.style.borderRadius='16px'; }
+  // 3. Banner with plan rules
+  var bannerId='paidFlowBanner';
+  var old=document.getElementById(bannerId); if(old) old.remove();
+  var banner=document.createElement('div');
+  banner.id=bannerId;
+  banner.style.cssText='background:#0b1729;border:2px solid #1db954;border-radius:14px;padding:16px;margin:14px 0;color:#fff';
+  banner.innerHTML='<div style="font-size:14px;font-weight:800">✅ Payment verified — '+plan+' Active</div><div style="font-size:13px;color:#a8f0c6;margin-top:6px">'+rules.label+'</div><div style="font-size:12px;color:#cbd5e1;margin-top:6px">Ask below wetin you want — e.g. “I need 5 odds for today” — backend go enforce your plan. If you ask pass your plan max, e go tell you.</div><div style="font-size:12px;color:#ffcc00;margin-top:6px">FREE slip still dey on top. Your paid slips dey below Ask AI.</div>';
+  if(ai && ai.parentNode) ai.parentNode.insertBefore(banner, ai);
+  // 4. FREE slip still visible on top
+  var freeBox=document.getElementById('freeSlipBox'); if(freeBox) freeBox.style.display='block';
+  // 5. Scroll to Ask AI
+  setTimeout(function(){ if(ai) ai.scrollIntoView({behavior:'smooth'}); }, 400);
+};
+window.refreshPaidFromServerV5 = async function(){
+  try{
+    var base = window.ODDSGPT_API_BASE || window.API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    var token='';
+    try{ if(typeof sb!=='undefined' && sb.auth){ var s=await sb.auth.getSession(); token=s&&s.data&&s.data.session&&s.data.session.access_token||''; } }catch(e){}
+    if(!token) return;
+    var r=await fetch(base+'?endpoint=me',{headers:{Authorization:'Bearer '+token}});
+    var d=await r.json();
+    if(d && d.subscription && d.subscription.plan && d.subscription.plan!=='FREE'){
+      window.showPaidFlow(d.subscription.plan);
+    }
+  }catch(e){}
+};
+// Patch payWithPaystack success to use V5 flow - wrap loadPaidSlip if exists
+document.addEventListener('DOMContentLoaded', function(){
+  setTimeout(function(){ window.refreshPaidFromServerV5(); }, 1000);
+});
 </script>
 
 </body></html>
