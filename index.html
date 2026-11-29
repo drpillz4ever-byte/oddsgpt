@@ -27,20 +27,133 @@
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAKqUlEQVR42u2aa4xdVRXHf2uffe/MvfPoY4aZWlpFoCCNlNAQpE1DqlIaQ4whEZEQQ0yMCV80lEf8RvSDRgwPQ6IlfLFoIJZHAp8ENEWhWLCBolALLS3QTum0nc50XvfOPWfv5Yez75kzt1PpDEwZyF2Zc2fmnnP2Xuu/nnvtDU1qUpOa1KQmNalJTWrSWSdFRVH5NHk4a5OrqgAmzKmAFxH9qHuffS2rRqpqZvleNNf82bkUPGjSAYy9PXZusad4lS3ar2G5BOj1+A4EjJoR4IhP/B5f86/WjtReFpHDdRtVr1F9nM+CxiWvOT2h12lFn9JYT+qZUqxDWtEn9IRe12ARMt+Fz0xdj+sGreqLDaIlqhqH34mqunAlDfcyclW3XY/rhunmmHe+DqA7texG3Oa8DEEo36hoP92Xk7fqAKWDjLrNukvb8nPNO+ErH1QudBX3WoPgOSS8xt5prF59TnSvXuNwz50KySQQNX2t8n7lgnkFQqb5I3qpm3CHA9O1RsGT/6frUyT20wFRU1V1Ndc38cHEpZ8UCPJxfV5EfOX9yvnFLxS3m4JZAiT57OJQojBNXzzKc+OHeKl2lLdrQwz6CRTollZWFDpY19LLhrblLCu0n/JuoHTshMPVvuq60nmlA3UezjoAWfHyT4r+cr/DtJpVpxP+QDzMPYO7eGx0Hyd9JZQ7AiZM7z1oKsOCqJ0b28/nZwtX8+Vix2lB8BP+DfOaWcMaah+ncPo4AEQi4tyYe8iUzY+994kxxhJKOUUxCA8P7+GugZcY8hWQFqxE4a6iCqgiCCKgYnDqQGssMmXu6VrDjzovwROemZw+Bgp+zG+O2qNb67ycNQDqE8bH4vW2224DEhSLhDo2aO2OgR3cO7gToiJWDE5TUdKZfb3oDZBJ+qMQiSFRB77GbYuu4L7uNbgAqJA9ngA2PhZfXewpvjhbEMysDeBuNabD3pMBWbfmIPydAzu4d/BVrG1FEBKvqfAaBHDhqgsEIIKKkqhDEGyhlfuH/sVdx18hQvD1B2XyM+qIfqN3q8mNMrcWkGl/IN5oF9u/BDGivM8/MvwOtxx9loItkWgwdRREkETBGLRVoBiCeOKhmoAPKvHBIESxaohdlUd6NvKDBRc1xgQHRMlAsrHQXXhuNlYwawBcxT1tWs23AxO27qdHknFWHtrKsNYAM6k1AK/QUUQqHrtvkKhvPPWCc9tIVixAWyMYngCRzDQMAuLppIXdX7yRJbacxZcQECOq/mkpRdfPBgA708gvIk4P6BIs3wwARnUrNsCvBl9nyI1ioxKJ+kn/9grtRVqfO0hpyx7s3mG0lvIqLYZkxULGb7mYiWuWwWicqcerYjEMuVF+PbiLB85ZSy7nRYB4ywZ9V3tFpD/wqHMTA15IhaWbq7G0Be2LAhHCsaTCH8f2IqaAy7PpFdqKtG1+k45N2ynsHgIr0F5Ir8hgdw/SsWk77Zt3Q0dLQFxAJJ3EWh4Z3cvxpEKE5KOBM9a0uS539RQe5wSA9UGeyK9N/Trlw4Uc/uz4IYaSUYzY4PcBos4WSs+8R/nB/6ALW9CyTUOCU8QpKGjZogtaKD34b0pPH4DOYhg9FdaIZdCN8Ox4H/k561k3KkZr8jzOVRbwACYyK0Ua4zH8vXokzddeJ3krGMzxKqWH34K2Qkh9kxZaX+CKU0RB2wqUHt6NGZiAgoQiCcQLIsIL1cON0UsAwfiv5nmcEwDEiFdUvPil+SAahWH+Gw+iBlRDrvNA2VJ49SjRwVG0JQKfdgF9LiNmq3yvSEtE9MEIhVf6oWSzWRSPCuyJh4Lzy5RA7g1LFRUxMjcAqGpqiw9hgfa8/QlpsBrwaQTXKNfdA+w7Q6imgmsQvB6mRHN/5+zM7jsJUWDPKPUuwDFXxYfqsSHStbMTi2Zl+hwVQssxxphpfEOJ8eBNTr2alrqVZIq3GJ0UNs9pHRwgfSfzJJM97VSntXFjDLTOPK3PHIBREjxJYyFhxVDG1pu6mfCI4LtbJ81BpxYhOrVPHqxE8V2tYfBQH4cqsmQsdkoAyjSQ8HPmrhQWEVVVke+J896fyBexLoixzLYBHjECYlITdkqyqhsKUeYveQOVxrJMgWJEfFk3xD41Fw+iKbBLo3JmcVNCnvpBeVzc3NYB4Xmj5r08ABpy3uqWbkR9UJymy93xhPjyLtwVPZjhGhKZzOc1d3kBrMGcrBFf2UN8WReM18KMimiaXVYXu0K81DpHAYKMJzOXLiAALna7GqwDgI2lZajYVDuZ/6bBb/S2VfjOIozFqDWokdQSBIgkBWYkRhe1MLbpshRA1RQZI3hRVCwby8unzJktCmL3+mzK+5kCoABRJfpH/v16ZbamtYeVxW7Uu1CrBxTGY+KLFzLy23W4JWXkRBUqCSQeTTwyniADVdzSMifvX0ty4QKoOJDUbQygmnBJsZu1pV50ahpMeahlPM1oVTjTjZHUvnez0y/0B03RLA9eaByKFcOdC1bxw2PPE0U2rXdMus5nrEZtdRdDf/gGpSf3U9jRjxyvIEDcXSJe00vluxfgu4owEkMkWcFk1JA4xx1dl1IQM9l8qK8fYw5ykp0BEz9jk57hgsiKSOKG3b2mw2zKt8E8igLrDj7NjrgPa1pIcMHBg24KAmULFYeMxIgovr2YfjcWp4FPJvNhJAanE1xZXMr2Zd/BiNRXgpM9wnF/n7RFt9d5m+uGSFoOV8zvcNTCGDq5PBO29K6nU0okmhB5E9JhWLs5DycnIHFou8WXCpAkMFSFZDLdIRAZg8PRKa1s6VmPFdPojsY7X2PU/H42ZfCsABARr6qR9Mq7fsJvCWO4dDDBoVxUXMjjvddS9IJTh42iXOFvUvOWAIYLgU4kHSnsEdtIcCQUFLb2XstXWhZlbbHcMsswwRbplX2hFzBjAGbbEzQAY++N9bQta3sLy8I8oIkqVoS/jfdxc//z9PtRjGlFBLz3oQ7ITR36BmIMBoOqx+sEPdLOn3o2sKFtWd7vM0372J80fWYl53G0rpyz3hVOBpLvR4ujx+qd2saW+PvxKJuOv8RT4/tTvsViJAodcckWTV4UjwdNwAvXl8/n/nPW8aXCtK3xGCi4QXezXWwfPetd4VMC4qh7wLSZn54OBIC/jh1i8/BbbKt+yAkdTwWdUhJGLDIlvt66lFs7V3JN2/LTbY6kc4zxoLTLT2YT+D5JAAQwIuLcuNtqSuYGIEYp5LvE9fgAcDQZ543aCd6uDdHvKgjCkqiVFcWFrCoupteWp30vBMZU+CpPSEluyJ1B+PROk4TzAEZv0Egr+mhuY9Q17veddn/wo/cRs41WN+b+rFvTUyfz5rxAACEtk0fcL6YcdWgAwgcBY++mXEnDjnFO8Dj7Z8T9snG++bRFLvXsoEN6jau6Nxu2uJPTHweY9mxAtrXuJtzu+Gj8rXoGmtcnRbLt8pe1pCN6m6u5/acRMG64TgHITbj9OqK36zNanldnAs4UBADdpu06ojdpRZ/UWD88g/NBh7WiT+qQ3tS/rb99ujE/SZK5dIl6hsi+26kLOI+LsazAunO9SKfBgDJM4vrixO8t7CvskatkuEHwOYv0cjZiQ71CPNNiJaftz8+BySxQpinMTntt/QwchWtSk5rUpCY1qUlNatLnhP4HwvdXJcE//CwAAAAASUVORK5CYII=">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
-<style>.askai-box{border:1px solid #1e344d;background:#0b1729;border-radius:14px;padding:14px;margin:14px 0}.askai-box input,.askai-box textarea{width:100%;background:#0a1526;color:#fff;border:1px solid #293c58;border-radius:10px;padding:10px}.paid-box{border:1px solid #2e7d4f;background:#0e1f16;border-radius:14px;padding:14px;margin:14px 0}.chip{ display:inline-block;background:#12212f;border:1px solid #1e344d;border-radius:20px;padding:4px 10px;font-size:12px;margin:2px}</style><style>.modal{overflow-y:auto; max-height:90vh;} .modal-content{max-height:85vh; overflow-y:auto; -webkit-overflow-scrolling:touch;} input,textarea{font-size:16px;} /* prevents iPhone zoom */</style></head>
+<style>.askai-box{border:1px solid #1e344d;background:#0b1729;border-radius:14px;padding:14px;margin:14px 0}.askai-box input,.askai-box textarea{width:100%;background:#0a1526;color:#fff;border:1px solid #293c58;border-radius:10px;padding:10px}.paid-box{border:1px solid #2e7d4f;background:#0e1f16;border-radius:14px;padding:14px;margin:14px 0}.chip{ display:inline-block;background:#12212f;border:1px solid #1e344d;border-radius:20px;padding:4px 10px;font-size:12px;margin:2px}</style><style>.modal{overflow-y:auto; max-height:90vh;} .modal-content{max-height:85vh; overflow-y:auto; -webkit-overflow-scrolling:touch;} input,textarea{font-size:16px;} /* prevents iPhone zoom */</style>
+<style>
+#paymentSuccessBanner{display:none;background:linear-gradient(135deg,#0b2e1a,#123d22);border:2px solid #1db954;border-radius:16px;padding:20px;margin:16px 0;color:#fff;box-shadow:0 8px 32px rgba(29,185,84,.25);animation:slideDown .4s ease}
+#paymentSuccessBanner.show{display:block}
+#paymentSuccessBanner h3{margin:0 0 8px;font-size:18px;color:#a8f0c6;font-weight:800}
+#paymentSuccessBanner p{margin:4px 0;font-size:13px;color:#cbd5e1}
+#expiredScreen{display:none;background:linear-gradient(135deg,#1a2338,#0b1729);border:2px solid #f5ca79;border-radius:20px;padding:28px;margin:20px 0;color:#fff;text-align:center}
+#expiredScreen.show{display:block}
+#expiredScreen h2{color:#f5ca79;margin:0 0 12px;font-size:22px}
+#expiredScreen .expired-details{background:#0b1729;border:1px solid #1e344d;border-radius:12px;padding:16px;margin:16px 0;text-align:left}
+.manage-section{background:#101a2d;border:1px solid #24364f;border-radius:16px;padding:20px;margin:20px 0}
+.manage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.manage-card{background:#0b1729;border:1px solid #1e344d;border-radius:12px;padding:14px;cursor:pointer;transition:all .2s}
+.manage-card:hover{border-color:#1db954;transform:translateY(-2px)}
+.upgrade-breakdown{background:#0b1729;border:1px solid #1e344d;border-radius:12px;padding:16px;margin:12px 0;font-size:13px;line-height:1.6}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+</head>
 <body>
 <header class="topbar"><div class="container nav"><a class="brand" href="#home"><span class="brand-mark">O</span>OddsGPT<span>NG</span></a><nav class="nav-links"><a href="#research">Research</a><a href="#plans">Plans</a><a href="#ai">AI Chat</a></nav><div class="nav-right" id="navAuth"><button class="btn btn-quiet" onclick="showModal('login')">Log in</button><button class="btn btn-primary" onclick="showModal('signup')">Create account</button></div></div></header><div class="datebar" style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#0b1729;border:1px solid #293c58;border-radius:30px;padding:9px 14px;margin:14px auto 0;max-width:560px;font-size:13px;font-weight:700;color:#e8eef7"><span style="width:8px;height:8px;border-radius:50%;background:#6bdaa2;display:inline-block"></span><span id="dateTimeLine">Loading date &amp; time...</span><small style="color:#9aa9bd;font-weight:500">• Nigeria Time (WAT)</small></div>
 <main class="container" id="home">
 <section class="hero"><div><div class="eyebrow"><i class="dot"></i> Football · Basketball · AI-assisted research</div><h1>Read the game.<br><em>Play the evidence.</em></h1><p class="hero-copy">Real fixtures. Transparent match research. AI-assisted analysis built around the information available — not invented certainty.</p><div class="hero-actions"><a class="btn btn-primary" href="#plans" style="text-decoration:none">Explore plans <span aria-hidden="true">↗</span></a><a class="btn" href="#research" style="text-decoration:none">Explore match research</a></div><div class="trustline"><span>✓ Real provider data</span><span>✓ Smart analysis</span><span>✓ No guaranteed wins</span></div></div>
 <div class="hero-panel"><div class="panel-top"><span>ODDSGPT MATCH CENTRE</span><span class="live-tag">EVIDENCE FIRST</span></div><div class="score-row"><div class="team">Football research<small>Fixtures · form · available odds</small></div><div class="versus">01 / 02</div></div><div class="score-row"><div class="team">Basketball research<small>Fixtures · team performance</small></div><div class="versus">02 / 02</div></div><div class="analysis-mini"><strong>Smart Analysis</strong><small>Primary analysis with an independent AI cross-check when configured.</small></div></div></section>
-<div id="freeSlipSection" class="free-slip-box"><h3>🎁 Your FREE Slip For Today — <span id="freeSlipDate"></span></h3><div></span> <span class="countdown-pill" style="background:#12212f;border:1px solid #1e344d">📅 <span id="freeTodayLabel"></span></span></div><div id="freeSlipContent" style="margin-top:12px"><div id="freeGamesList"></div></div><div id="subCountdownBox" class="sub-countdown" style="display:none">⏳ Your paid access ends in: <span id="subCountdown">--:--:--</span> — <span id="subPlanName"></span></div></div>
+<div id="freeSlipSection" class="free-slip-box"><h3>🎁 Your FREE Slip For Today — <span id="freeSlipDate"></span></h3><div></span> <span class="countdown-pill" style="background:#12212f;border:1px solid #1e344d">📅 <span id="freeTodayLabel"></span></span></div><div id="freeSlipContent" style="margin-top:12px"><div id="freeGamesList"></div></div><div id="subCountdownBox" class="sub-countdown" style="display:none">⏳ Your paid access ends in: <span id="subCountdown">--:--:--</span> — <span id="subPlanName"></span> <span id="accountExpiry"></span></div></div>
 <div class="statusbar" id="status"><span class="status-light"></span><span>Connecting to OddsGPT services…</span></div>
 <section class="section" id="research"><div class="section-head"><div><div class="kicker">Match centre</div><h2>Research your next slip</h2><p class="section-intro">Choose a sport and match date, then tell OddsGPT what you want investigated. Recommendations depend on available fixture and market evidence.</p></div><span class="tiny" id="planBadge">CURRENT ACCESS: FREE</span></div>
-<div class="surface"><div class="research-grid"><div><label class="field-label">Choose sport</label><div class="chips" id="sports"><button class="chip active" data-sport="ALL">All sports</button><button class="chip" data-sport="FOOTBALL">Football</button><button class="chip" data-sport="BASKETBALL">Basketball</button></div><label class="field-label">Select match date</label><div class="chips" id="days"><button class="chip active" data-day="today">Today</button><button class="chip" data-day="tomorrow">Tomorrow</button><button class="chip" data-day="weekend">Weekend</button></div><div id="dailySlipTypeWrap" class="hidden"><label class="field-label" for="dailySlipType">DAILY HUSTLE slip type</label><select id="dailySlipType"><option value="low_odds">1 SAFE / LOW-ODDS slip · target 2.00–3.00</option><option value="additional_1">Additional evidence-based slip 1</option><option value="additional_2">Additional evidence-based slip 2</option></select><p class="tiny">Choose which of your three DAILY HUSTLE slips you are generating. Each generated slip uses one daily allowance.</p></div><label class="field-label" for="wish">What should we analyse?</label><textarea id="wish" placeholder="Example: Find evidence-backed lower-odds football selections. Explain the form, available odds and risks. Do not invent missing information."></textarea><div class="actions"><button class="btn btn-primary" id="generateBtn" onclick="generateSlip()">Generate my analysis</button><button class="btn" onclick="clearOutput()">Clear results</button></div><p class="tiny" style="margin:12px 0 0">The FREE plan provides one shared daily slip. Paid plan users can generate slips within their plan allowance.</p></div>
-<aside class="research-side"><h3>How OddsGPT works</h3><div class="mini-feature"><span class="tick">✓</span><span>Uses fixtures and statistics returned by connected sports data providers.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Smart analysis with an independent cross-check.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Weak or incomplete evidence should be flagged, not disguised as certainty.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Your plan limits are displayed and enforced by the service.</span></div></aside></div><div id="slipResult" class="result hidden" aria-live="polite"></div></div></section>
-<section class="section" id="plans"><div class="section-head"><div><div class="kicker">Choose your access</div><h2>Plans built around your game</h2><p class="section-intro">Know exactly what you get before checkout: slips per day, maximum selections, odds targets, duration and AI Chat access.</p></div><span class="tiny">Secure checkout powered by Paystack</span></div><div class="plans-grid" id="plansGrid"><article class="plan "><span class="plan-tag">START HERE</span><h3 class="plan-name">FREE</h3><div class="plan-desc">Try the daily OddsGPT experience.</div><div class="price">₦0 <small>/ forever</small></div><div class="plan-odds">1.50–2.00 combined odds target</div><ul><li>1 shared FREE slip every day</li><li>Maximum 3 selections per slip</li><li>Same slip for all registered users</li><li>Login required to view the daily slip</li><li>Refreshes at 12:00 AM Nigeria time</li><li>No AI Chat</li></ul><button class="btn" style="width:100%" data-free-btn onclick="buyPlan('FREE')">Get free access</button></article><article class="plan "><h3 class="plan-name">BANGER</h3><div class="plan-desc">One high-odds opportunity each day.</div><div class="price">₦100 <small>/ plan</small></div><div class="plan-odds">2.00–50.00 combined odds target</div><ul><li>1 BANGER slip per day</li><li>Maximum 10 selections per slip</li><li>1 slip total for the day</li><li>Valid for 1 day</li><li>No AI Chat</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('BANGER')">Get BANGER</button></article><article class="plan "><h3 class="plan-name">QUICK WIN</h3><div class="plan-desc">Two daily opportunities to explore.</div><div class="price">₦200 <small>/ plan</small></div><div class="plan-odds">1.50–5.00 combined odds target</div><ul><li>Up to 2 betting slips daily</li><li>Maximum 10 selections per slip</li><li>2 slips total for the day</li><li>Valid for 1 day</li><li>No AI Chat</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('QUICK')">Choose QUICK WIN</button></article><article class="plan popular"><span class="plan-tag">POPULAR</span><h3 class="plan-name">DAILY HUSTLE</h3><div class="plan-desc">A lower-odds target plus AI assistance.</div><div class="price">₦300 <small>/ plan</small></div><div class="plan-odds">1 slip targeting 2.00–3.00 + 2 more slips</div><ul><li>3 betting slips daily</li><li>1 lower-odds slip targeting 2.00–3.00</li><li>2 additional evidence-based slips</li><li>Maximum 15 selections per slip</li><li>1 AI Chat request per day</li><li>Valid for 1 day</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('DAILY')">Choose DAILY HUSTLE</button></article><article class="plan "><h3 class="plan-name">TRY AM</h3><div class="plan-desc">More choices across three days.</div><div class="price">₦500 <small>/ plan</small></div><div class="plan-odds">2.00–10.00 combined odds target</div><ul><li>3 betting slips daily</li><li>Maximum 20 selections per slip</li><li>9 slips total over 3 days</li><li>2 AI Chat requests daily</li><li>Valid for 3 days</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('TRY_AM')">Choose TRY AM</button></article><article class="plan "><h3 class="plan-name">SHARP GUY</h3><div class="plan-desc">Deeper analysis and more daily slips.</div><div class="price">₦2,000 <small>/ plan</small></div><div class="plan-odds">2.00–20.00 combined odds target</div><ul><li>5 betting slips daily</li><li>Maximum 30 selections per slip</li><li>35 slips total over 7 days</li><li>5 AI Chat requests daily</li><li>Valid for 7 days</li><li>Custom slips, alternatives and detailed analysis</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('SHARP')">Choose SHARP GUY</button></article><article class="plan elite"><span class="plan-tag">TOP TIER</span><h3 class="plan-name">BABA NLA</h3><div class="plan-desc">The complete premium OddsGPT experience.</div><div class="price">₦5,000 <small>/ plan</small></div><div class="plan-odds">2.00–50.00 combined odds target</div><ul><li>10 betting slips daily</li><li>Maximum 50 selections per slip</li><li>300 slips total over 30 days</li><li>Unlimited AI Chat*</li><li>Valid for 30 days</li><li>Custom slips, edits, replacements and detailed analysis</li><li>*Subject to reasonable technical and abuse-prevention limits</li></ul><button class="btn" style="width:100%" style="background:#d4b25a;color:#1a1400;border-color:#d4b25a" onclick="buyPlan('BABA')">Unlock BABA NLA</button></article></div><div class="note">Odds ranges are target ranges, not promises. Actual combined odds depend on available bookmaker markets and selected outcomes. OddsGPT does not guarantee wins or provide fabricated booking codes.</div></section>
-<section class="section" id="ai"><div class="section-head"><div><div class="kicker">Your analysis assistant</div><h2>Ask OddsGPT AI</h2><p class="section-intro">Ask for match research, custom slip ideas, alternative markets, explanations or edits to an existing slip. AI access depends on your subscription.</p></div></div><div class="surface"><div class="ai-layout"><div><label class="field-label" for="question">Your request</label><textarea id="question" placeholder="Example: Review my slip and suggest an evidence-supported replacement for the weakest selection. Explain the reason and risks."></textarea><div class="chat-tools"><button class="chip" onclick="insertPrompt('Analyse this fixture and explain the available evidence and risks: ')" type="button">Match analysis</button><button class="chip" onclick="insertPrompt('Suggest an alternative market for this match and explain why: ')" type="button">Alternative market</button><button class="chip" onclick="insertPrompt('Review and edit this slip. Identify weak selections and explain replacements: ')" type="button">Edit my slip</button></div><button class="btn btn-primary" id="askBtn" onclick="askAI()">Send to AI</button><div id="aiResult" class="result hidden" aria-live="polite"></div></div><aside class="ai-side"><h3>AI Chat access</h3><p>Available from DAILY HUSTLE and above. Your daily request allowance is determined by your active plan.</p><div class="mini-feature"><span class="tick">✓</span><span>Request a match analysis</span></div><div class="mini-feature"><span class="tick">✓</span><span>Build a custom slip</span></div><div class="mini-feature"><span class="tick">✓</span><span>Edit or replace a selection</span></div><div class="mini-feature"><span class="tick">✓</span><span>Compare alternative markets</span></div><p class="tiny" style="margin:12px 0 0">Edits and regeneration count as AI requests where applicable. Server limits apply.</p></aside></div></div></section>
-<section class="section" id="account"><div class="section-head"><div><div class="kicker">Account overview</div><h2>Your subscription</h2><p class="section-intro">Sign in to view your active plan and remaining access. Your active plan and remaining access.</p></div></div><div class="surface"><div id="accountState" class="muted">Log in or create an account to view your subscription details.</div><div id="dashboard" class="dashboard hidden"><div class="metric"><small>ACTIVE PLAN</small><strong id="metricPlan">FREE</strong></div><div class="metric"><small>SLIPS REMAINING TODAY</small><strong id="metricDaily">—</strong></div><div class="metric"><small>TOTAL SLIPS LEFT</small><strong id="metricTotal">—</strong></div><div class="metric"><small>AI REQUESTS LEFT TODAY</small><strong id="metricAI">—</strong></div></div><p class="tiny" id="expiryText" style="margin:12px 0 0"></p></div></section>
+<div class="surface"><div class="research-grid"><div><label class="field-label">Choose sport</label><div class="chips" id="sports"><button class="chip active" data-sport="ALL">All sports</button><button class="chip" data-sport="FOOTBALL">Football</button><button class="chip" data-sport="BASKETBALL">Basketball</button></div><label class="field-label">Select match date</label><div class="chips" id="days"><button class="chip active" data-day="today">Today</button><button class="chip" data-day="tomorrow">Tomorrow</button><button class="chip" data-day="weekend">Weekend</button></div><div id="paidSlipTypeWrap" class="hidden"><label class="field-label" for="paidSlipType">Choose an additional slip</label><select id="paidSlipType"><option value="low_odds">Daily SAFE slip · target 2.00–3.00 · max 7 selections</option></select><p class="tiny" id="paidSlipTypeNote">The SAFE slip is included in your daily slip allowance. Each generation uses one slip.</p></div><label class="field-label" for="wish">What should we analyse for your additional slip?</label><textarea id="wish" placeholder="Example: Find evidence-backed lower-odds football selections. Explain the form, available odds and risks. Do not invent missing information."></textarea><div class="actions"><button class="btn btn-primary" id="generateBtn" onclick="generateSlip()">Generate additional slip</button><button class="btn" onclick="clearOutput()">Clear results</button></div><p class="tiny" style="margin:12px 0 0">Your included paid SAFE slip is prepared automatically on entry. Use this button only when you want an additional slip. Additional slips target 1.00–100.00 combined odds.</p></div>
+<aside class="research-side"><h3>How OddsGPT works</h3><div class="mini-feature"><span class="tick">✓</span><span>Uses fixtures and statistics returned by connected sports data providers.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Smart analysis with an independent cross-check.</span></div><div class="mini-feature"><span class="tick">✓</span><span>Weak or incomplete evidence should be flagged, not disguised as certainty.</span></div><div class="mini-feature"><span class="tick">✓</span><span>SAFE slips are limited to 7 selections; additional slips target 1.00–100.00 odds.</span></div></aside></div><div id="slipResult" class="result hidden" aria-live="polite"></div></div></section>
+<section class="section" id="plans"><div class="section-head"><div><div class="kicker">Choose your access</div><h2>Plans built around your game</h2><p class="section-intro">Know exactly what you get before checkout: slips per day, maximum selections, odds targets, duration and AI Chat access.</p></div><span class="tiny">Secure checkout powered by Paystack</span></div><div class="plans-grid" id="plansGrid"><article class="plan "><span class="plan-tag">START HERE</span><h3 class="plan-name">FREE</h3><div class="plan-desc">Try the daily OddsGPT experience.</div><div class="price">₦0 <small>/ forever</small></div><div class="plan-odds">Daily shared SAFE slip · 1.50–2.00 target</div><ul><li>1 shared FREE SAFE slip every day · 1.50–2.00 target</li><li>Maximum 3 selections per slip</li><li>Same slip for all registered users</li><li>Login required to view the daily slip</li><li>Refreshes at 12:00 AM Nigeria time</li><li>No AI Chat</li></ul><button class="btn" style="width:100%" data-free-btn onclick="buyPlan('FREE')">Get free access</button></article><article class="plan "><h3 class="plan-name">BANGER</h3><div class="plan-desc">One high-odds opportunity each day, capped at 100.00 combined odds.</div><div class="price">₦100 <small>/ plan</small></div><div class="plan-odds">1.00–100.00 combined odds target</div><ul><li>1 BANGER slip per day</li><li>Maximum 20 selections per slip</li><li>1 slip total for the day</li><li>Valid for 1 day</li><li>No AI Chat</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('BANGER')">Get BANGER</button></article><article class="plan "><h3 class="plan-name">QUICK WIN</h3><div class="plan-desc">One SAFE slip is ready automatically, plus one additional high-odds slip.</div><div class="price">₦200 <small>/ plan</small></div><div class="plan-odds">SAFE: 2.00–3.00 (max 7 selections) · Additional: 1.00–100.00</div><ul><li>2 betting slips daily</li><li>1 SAFE slip targeting 2.00–3.00, prepared automatically · maximum 7 selections</li><li>1 additional evidence-based slip · 1.00–100.00 combined odds</li><li>Maximum 10 selections on the additional slip</li><li>2 slips total for the day</li><li>Valid for 1 day</li><li>No AI Chat</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('QUICK')">Choose QUICK WIN</button></article><article class="plan popular"><span class="plan-tag">POPULAR</span><h3 class="plan-name">DAILY HUSTLE</h3><div class="plan-desc">One SAFE slip is ready automatically, plus two additional high-odds slips and AI assistance.</div><div class="price">₦300 <small>/ plan</small></div><div class="plan-odds">SAFE: 2.00–3.00 (max 7 selections) · Additional slips: 1.00–100.00</div><ul><li>3 slips daily: 1 automatic SAFE + 2 additional</li><li>SAFE slip targeting 2.00–3.00 · maximum 7 selections</li><li>2 additional evidence-based slips · 1.00–100.00 combined odds each</li><li>Maximum 15 selections on each additional slip</li><li>1 AI Chat request per day</li><li>Valid for 1 day</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('DAILY')">Choose DAILY HUSTLE</button></article><article class="plan "><h3 class="plan-name">TRY AM</h3><div class="plan-desc">One SAFE slip is ready automatically, plus two additional high-odds slips.</div><div class="price">₦500 <small>/ plan</small></div><div class="plan-odds">SAFE: 2.00–3.00 (max 7 selections) · Additional: 1.00–100.00</div><ul><li>3 slips daily: 1 automatic SAFE + 2 additional</li><li>SAFE slip targeting 2.00–3.00 · maximum 7 selections</li><li>2 additional evidence-based slips · 1.00–100.00 combined odds each</li><li>Maximum 20 selections on each additional slip</li><li>9 slips total over 3 days</li><li>2 AI Chat requests daily</li><li>Valid for 3 days</li><li>Request analysis, alternatives and slip edits</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('TRY_AM')">Choose TRY AM</button></article><article class="plan "><h3 class="plan-name">SHARP GUY</h3><div class="plan-desc">One SAFE slip is ready automatically, plus four additional high-odds slips.</div><div class="price">₦2,000 <small>/ plan</small></div><div class="plan-odds">SAFE: 2.00–3.00 (max 7 selections) · Additional: 1.00–100.00</div><ul><li>5 slips daily: 1 automatic SAFE + 4 additional</li><li>SAFE slip targeting 2.00–3.00 · maximum 7 selections</li><li>4 additional evidence-based slips · 1.00–100.00 combined odds each</li><li>Maximum 30 selections on each additional slip</li><li>35 slips total over 7 days</li><li>5 AI Chat requests daily</li><li>Valid for 7 days</li><li>Custom slips, alternatives and detailed analysis</li></ul><button class="btn btn-primary" style="width:100%" onclick="buyPlan('SHARP')">Choose SHARP GUY</button></article><article class="plan elite"><span class="plan-tag">TOP TIER</span><h3 class="plan-name">BABA NLA</h3><div class="plan-desc">One SAFE slip is ready automatically, plus nine additional high-odds slips.</div><div class="price">₦5,000 <small>/ plan</small></div><div class="plan-odds">SAFE: 2.00–3.00 (max 7 selections) · Additional: 1.00–100.00</div><ul><li>10 slips daily: 1 automatic SAFE + 9 additional</li><li>SAFE slip targeting 2.00–3.00 · maximum 7 selections</li><li>9 additional evidence-based slips · 1.00–100.00 combined odds each</li><li>Maximum 50 selections on each additional slip</li><li>300 slips total over 30 days</li><li>Unlimited AI Chat*</li><li>Valid for 30 days</li><li>Custom slips, edits, replacements and detailed analysis</li><li>*Subject to reasonable technical and abuse-prevention limits</li></ul><button class="btn" style="width:100%;background:#d4b25a;color:#1a1400;border-color:#d4b25a" onclick="buyPlan('BABA')">Unlock BABA NLA</button></article></div><div class="note">Daily SAFE-slip rule: The FREE plan provides one shared SAFE slip targeting 1.50–2.00 combined odds per Nigeria calendar day. Every paid plan except BANGER includes one SAFE slip targeting 2.00–3.00 combined odds per Nigeria calendar day. For paid plans, the 2.00–3.00 SAFE slip is prepared automatically when you enter your account; no request is needed. It is included in the daily allowance. Each SAFE slip is limited to 7 selections. Every additional slip has a 1.00–100.00 combined-odds target. BANGER is the separate high-odds plan. All odds are targets, not promises; actual combined odds depend on available markets. OddsGPT does not guarantee wins or fabricate fixtures, odds or booking codes.</div></section>
+
+<!-- V193 Payment Success Banner -->
+<div id="paymentSuccessBanner">
+  <h3>✅ PAYMENT SUCCESSFUL!</h3>
+  <p><b>Your subscription is now active. Welcome to OddsGPT NG.</b></p>
+  <p style="font-size:11px;color:#9aa9c2;margin-top:8px">Refreshing your dashboard...</p>
+</div>
+
+<!-- V193 Expired Subscription Screen -->
+<div id="expiredScreen">
+  <h2>⏰ YOUR SUBSCRIPTION HAS EXPIRED</h2>
+  <p style="color:#cbd5e1;font-size:14px">Your premium access has ended. Your account and history are safe.</p>
+  <div class="expired-details" id="expiredDetails">
+    <div><span style="color:#9aa9c2">Previous Plan:</span> <b id="expPrevPlan">-</b></div>
+    <div style="margin-top:8px"><span style="color:#9aa9c2">Expired On:</span> <b id="expExpiryDate">-</b></div>
+    <div style="margin-top:8px"><span style="color:#9aa9c2">Status:</span> <b style="color:#ff9a9a">EXPIRED</b></div>
+    <div style="margin-top:8px"><span style="color:#9aa9c2">Note:</span> <span style="font-size:12px">Premium slip generation and premium AI access are locked. FREE daily slip remains available. Unused slips and AI requests do not roll over.</span></div>
+  </div>
+  <button class="btn btn-primary" style="background:#f5ca79;color:#1a1400;border-color:#f5ca79;padding:14px 28px;font-weight:800;font-size:15px;margin-top:12px" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">🔄 RENEW SUBSCRIPTION</button>
+  <p class="tiny" style="margin-top:12px">Choose any plan below to reactivate immediately after payment verification.</p>
+</div>
+
+
+
+<!-- V193 Manage Subscription Section -->
+<section class="section" id="manageSubscription" style="display:none">
+  <div class="section-head"><div><div class="kicker">Subscription Control</div><h2>Manage Subscription</h2><p class="section-intro">Upgrade, schedule, or renew your plan. All calculations are done by backend — never frontend.</p></div></div>
+  <div class="manage-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <div style="font-size:12px;color:#9aa9c2">Current Plan</div>
+        <div style="font-size:18px;font-weight:800" id="msCurrentPlan">-</div>
+        <div style="font-size:12px;color:#9aa9c2;margin-top:4px" id="msExpiry">Expires: -</div>
+        <div style="font-size:11px;color:#9aa9c2" id="msAllowance">Daily: - | Total: - | AI: -</div>
+      </div>
+      <div id="msCountdown" style="background:#0b1729;border:1px solid #1e344d;border-radius:10px;padding:10px 14px;font-family:monospace;font-weight:700;color:#a8f0c6">--:--:--</div>
+    </div>
+    <div class="manage-grid">
+      <div class="manage-card" onclick="openUpgradeModal('immediate')">
+        <div style="font-weight:700">⬆️ Upgrade Now</div>
+        <div style="font-size:11px;color:#9aa9c2;margin-top:4px">Switch to higher plan immediately with pro-rata credit</div>
+      </div>
+      <div class="manage-card" onclick="openUpgradeModal('scheduled')">
+        <div style="font-weight:700">📅 Schedule New Plan</div>
+        <div style="font-size:11px;color:#9aa9c2;margin-top:4px">Buy different plan to start after current expires</div>
+      </div>
+      <div class="manage-card" onclick="openUpgradeModal('renewal')">
+        <div style="font-weight:700">🔄 Renew Current Plan</div>
+        <div style="font-size:11px;color:#9aa9c2;margin-top:4px">Renew same plan after expiry</div>
+      </div>
+      <div class="manage-card" onclick="refreshManageSubscription()">
+        <div style="font-weight:700">🔍 Refresh Status</div>
+        <div style="font-size:11px;color:#9aa9c2;margin-top:4px">Check expiry from backend (Africa/Lagos)</div>
+      </div>
+    </div>
+    <div id="msPendingBox" style="display:none;background:#1a2338;border:1px solid #f5ca79;border-radius:12px;padding:14px;margin-top:12px">
+      <div style="font-weight:700;color:#f5ca79">📋 Pending Subscription</div>
+      <div id="msPendingDetails" style="font-size:12px;color:#cbd5e1;margin-top:8px"></div>
+    </div>
+    <div id="msBenefits" style="margin-top:16px;padding:12px;background:#0b1729;border-radius:10px;font-size:12px;color:#cbd5e1"></div>
+  </div>
+</section>
+
+<!-- Upgrade / Schedule Modal -->
+<div id="upgradeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10000;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;color:#111;border-radius:16px;max-width:520px;width:100%;padding:22px;max-height:90vh;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px">
+      <h3 id="upgradeModalTitle" style="margin:0;font-size:18px;font-weight:800">Upgrade Plan</h3>
+      <button onclick="closeUpgradeModal()" style="background:#f5f5f5;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div style="margin:16px 0">
+      <label style="font-size:13px;font-weight:600">Select New Plan</label>
+      <select id="upgradePlanSelect" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:6px">
+        <option value="BANGER">BANGER ₦100 — 1 slip, max 20, 1.00–100.00</option>
+        <option value="QUICK WIN">QUICK WIN ₦200 — 2 slips, 1 SAFE 2.00–3.00 +1 additional</option>
+        <option value="DAILY HUSTLE">DAILY HUSTLE ₦300 — 3 slips, 1 SAFE +2, 1 AI/day</option>
+        <option value="TRY AM">TRY AM ₦500 — 3/day, 9 total, 3 days, 2 AI/day</option>
+        <option value="SHARP GUY">SHARP GUY ₦2000 — 5/day, 35 total, 7 days, 5 AI/day</option>
+        <option value="BABA NLA">BABA NLA ₦5000 — 10/day, 300 total, 30 days, Unlimited AI*</option>
+      </select>
+    </div>
+    <button onclick="calculateUpgrade()" style="width:100%;background:#101a2d;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer">Calculate Price Breakdown</button>
+    <div id="upgradeBreakdown" class="upgrade-breakdown" style="display:none"></div>
+    <div id="upgradeConfirmBox" style="display:none;margin-top:12px">
+      <div style="background:#e8f5e9;padding:12px;border-radius:10px;font-size:12px;color:#2e7d32">
+        <b>Confirmation Summary</b>
+        <div id="upgradeConfirmDetails" style="margin-top:6px"></div>
+      </div>
+      <button id="upgradePayBtn" onclick="confirmUpgradePayment()" style="width:100%;margin-top:12px;background:#1db954;color:#000;border:none;padding:14px;border-radius:12px;font-weight:800;cursor:pointer">Confirm & Pay</button>
+      <p style="font-size:10px;color:#666;text-align:center;margin-top:8px">Backend calculates credit. Never frontend. Amount verified via Paystack. No double charge.</p>
+    </div>
+    <div id="upgradeMsg" style="font-size:12px;color:#d32f2f;margin-top:10px;text-align:center"></div>
+  </div>
+</div>
+
+<section class="section" id="ai"><div class="section-head"><div><div class="kicker">Your analysis assistant</div><h2>Ask OddsGPT AI</h2><p class="section-intro">Use one AI assistant for match research, custom slip ideas, alternative markets, explanations and edits to an existing slip. Access depends on your active subscription.</p></div></div><div class="surface"><div class="ai-layout"><div><label class="field-label" for="question">Your request</label><textarea id="question" placeholder="Example: Review my slip and suggest an evidence-supported replacement for the weakest selection. Explain the reason and risks."></textarea><div class="chat-tools"><button class="chip" onclick="insertPrompt('Analyse this fixture and explain the available evidence and risks: ')" type="button">Match analysis</button><button class="chip" onclick="insertPrompt('Suggest an alternative market for this match and explain why: ')" type="button">Alternative market</button><button class="chip" onclick="insertPrompt('Review and edit this slip. Identify weak selections and explain replacements: ')" type="button">Edit my slip</button><button class="chip" onclick="insertPrompt('Build an evidence-based custom slip using eligible upcoming fixtures. Explain each selection, the combined odds and the main risks: ')" type="button">Build a custom slip</button></div><button class="btn btn-primary" id="askBtn" onclick="askAI()">Send to AI</button><div id="aiResult" class="result hidden" aria-live="polite"></div></div><aside class="ai-side"><h3>AI Chat access</h3><p>Available from DAILY HUSTLE and above. Your daily request allowance is determined by your active plan.</p><div class="mini-feature"><span class="tick">✓</span><span>Request a match analysis</span></div><div class="mini-feature"><span class="tick">✓</span><span>Build a custom slip</span></div><div class="mini-feature"><span class="tick">✓</span><span>Edit or replace a selection</span></div><div class="mini-feature"><span class="tick">✓</span><span>Compare alternative markets</span></div><p class="tiny" style="margin:12px 0 0">Edits and regeneration count as AI requests where applicable. Server limits apply.</p></aside></div></div></section>
+<section class="section" id="account"><div class="section-head"><div><div class="kicker">Account overview</div><h2>Your subscription</h2><p class="section-intro">Sign in to view your active plan and remaining access.</p></div></div><div class="surface"><div id="accountState" class="muted">Log in or create an account to view your subscription details.</div><div id="dashboard" class="dashboard hidden"><div class="metric"><small>ACTIVE PLAN</small><strong id="metricPlan">FREE</strong></div><div class="metric"><small>SLIPS REMAINING TODAY</small><strong id="metricDaily">—</strong></div><div class="metric"><small>TOTAL SLIPS LEFT</small><strong id="metricTotal">—</strong></div><div class="metric"><small>AI REQUESTS LEFT TODAY</small><strong id="metricAI">—</strong></div></div><p class="tiny" id="expiryText" style="margin:12px 0 0"></p></div></section>
 <footer class="footer"><div class="footer-inner"><div><strong>OddsGPT NG</strong><br>Sports research and AI-assisted analysis.</div><div>18+ only. OddsGPT does not accept bets, hold betting funds or guarantee outcomes. Bet responsibly and only where lawful. <a href="#" onclick="showModal('terms');return false">Terms & responsible use</a></div></div></footer>
 </main>
 <div class="modal" id="loginModal"><div class="modal-box"><div class="modal-head"><h2>Welcome back</h2><button class="close" onclick="hideModals()" aria-label="Close">×</button></div><label class="field-label" for="loginEmail">Email address</label><input class="input" id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com"><label class="field-label" for="loginPassword">Password</label><div class="pass-wrap"><input class="input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="eye-btn" onclick="togglePassword('loginPassword',this)" aria-label="Show password">👁️</button></div><div style="text-align:right;margin:8px 0 0"><a class="forgot-link" href="#" onclick="showModal('forgot');return false">Forgot password?</a></div><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="login()">Log in</button><p class="tiny" style="margin:14px 0 0">New to OddsGPT? <a href="#" onclick="showModal('signup');return false">Create an account</a></p><div id="loginMsg" class="form-msg"></div></div></div>
@@ -63,13 +176,13 @@ async function getAuthTokenSafe(){ try{ if(typeof sb!=='undefined' && sb.auth){ 
 window.getAuthToken = window.getAuthToken || getAuthTokenSafe;
 let selectedDay="today",selectedSport="ALL",session=null,currentProfile=null,usage=null,activeSubscription=null;
 const plans=[
-{id:"FREE",name:"FREE",price:0,desc:"Try the daily OddsGPT experience.",odds:"1.50–2.00 combined odds target",tag:"START HERE",features:["1 shared FREE slip every day","Maximum 3 selections per slip","Same slip for all registered users","Login required to view the daily slip","Refreshes at 12:00 AM Nigeria time","No AI Chat"],button:"Get free access"},
-{id:"BANGER",name:"BANGER",price:100,desc:"One high-odds opportunity each day.",odds:"2.00–50.00 combined odds target",features:["1 BANGER slip per day","Maximum 10 selections per slip","1 slip total for the day","Valid for 1 day","No AI Chat"],button:"Get BANGER"},
-{id:"QUICK",name:"QUICK WIN",price:200,desc:"Two daily opportunities to explore.",odds:"1.50–5.00 combined odds target",features:["Up to 2 betting slips daily","Maximum 10 selections per slip","2 slips total for the day","Valid for 1 day","No AI Chat"],button:"Choose QUICK WIN"},
-{id:"DAILY",name:"DAILY HUSTLE",price:300,desc:"A lower-odds target plus AI assistance.",odds:"1 slip targeting 2.00–3.00 + 2 more slips",tag:"POPULAR",popular:true,features:["3 betting slips daily","1 lower-odds slip targeting 2.00–3.00","2 additional evidence-based slips","Maximum 15 selections per slip","1 AI Chat request per day","Valid for 1 day","Request analysis, alternatives and slip edits"],button:"Choose DAILY HUSTLE"},
-{id:"TRY_AM",name:"TRY AM",price:500,desc:"More choices across three days.",odds:"2.00–10.00 combined odds target",features:["3 betting slips daily","Maximum 20 selections per slip","9 slips total over 3 days","2 AI Chat requests daily","Valid for 3 days","Request analysis, alternatives and slip edits"],button:"Choose TRY AM"},
-{id:"SHARP",name:"SHARP GUY",price:2000,desc:"Deeper analysis and more daily slips.",odds:"2.00–20.00 combined odds target",features:["5 betting slips daily","Maximum 30 selections per slip","35 slips total over 7 days","5 AI Chat requests daily","Valid for 7 days","Custom slips, alternatives and detailed analysis"],button:"Choose SHARP GUY"},
-{id:"BABA",name:"BABA NLA",price:5000,desc:"The complete premium OddsGPT experience.",odds:"2.00–50.00 combined odds target",tag:"TOP TIER",elite:true,features:["10 betting slips daily","Maximum 50 selections per slip","300 slips total over 30 days","Unlimited AI Chat*","Valid for 30 days","Custom slips, edits, replacements and detailed analysis","*Subject to reasonable technical and abuse-prevention limits"],button:"Unlock BABA NLA"}
+{id:"FREE",name:"FREE",price:0,desc:"Try the daily OddsGPT experience.",odds:"Daily shared SAFE slip · 1.50–2.00 target",tag:"START HERE",features:["1 shared FREE SAFE slip every day · 1.50–2.00 target","Maximum 3 selections per slip","Same slip for all registered users","Login required to view the daily slip","Refreshes at 12:00 AM Nigeria time","No AI Chat"],button:"Get free access"},
+{id:"BANGER",name:"BANGER",price:100,desc:"One high-odds opportunity each day, capped at 100.00 combined odds.",odds:"1.00–100.00 combined odds target",features:["1 BANGER slip per day","Maximum 20 selections per slip","1 slip total for the day","Valid for 1 day","No AI Chat"],button:"Get BANGER"},
+{id:"QUICK",name:"QUICK WIN",price:200,desc:"Two daily opportunities, including one lower-odds SAFE slip.",odds:"SAFE: 2.00–3.00 (max 7 selections) · Additional: 1.00–100.00",features:["2 betting slips daily","1 daily SAFE slip targeting 2.00–3.00","1 additional evidence-based slip · 1.00–100.00 combined odds","Maximum 10 selections per slip","2 slips total for the day","Valid for 1 day","No AI Chat"],button:"Choose QUICK WIN"},
+{id:"DAILY",name:"DAILY HUSTLE",price:300,desc:"One daily SAFE slip plus two additional slips and AI assistance.",odds:"SAFE: 2.00–3.00 (max 7 selections) · Additional slips: 1.00–100.00",tag:"POPULAR",popular:true,features:["3 betting slips daily","1 SAFE slip targeting 2.00–3.00 · maximum 7 selections","2 additional evidence-based slips · 1.00–100.00 combined odds each","Maximum 15 selections per slip","1 AI Chat request per day","Valid for 1 day","Request analysis, alternatives and slip edits"],button:"Choose DAILY HUSTLE"},
+{id:"TRY_AM",name:"TRY AM",price:500,desc:"Three daily slips, including one lower-odds SAFE slip.",odds:"SAFE: 2.00–3.00 (max 7 selections) · Additional: 1.00–100.00",features:["3 betting slips daily","1 daily SAFE slip targeting 2.00–3.00","2 additional evidence-based slips · 1.00–100.00 combined odds each","Maximum 20 selections per slip","9 slips total over 3 days","2 AI Chat requests daily","Valid for 3 days","Request analysis, alternatives and slip edits"],button:"Choose TRY AM"},
+{id:"SHARP",name:"SHARP GUY",price:2000,desc:"Five daily slips, including one lower-odds SAFE slip.",odds:"SAFE: 2.00–3.00 (max 7 selections) · Additional: 1.00–100.00",features:["5 betting slips daily","1 daily SAFE slip targeting 2.00–3.00","4 additional evidence-based slips · 1.00–100.00 combined odds each","Maximum 30 selections per slip","35 slips total over 7 days","5 AI Chat requests daily","Valid for 7 days","Custom slips, alternatives and detailed analysis"],button:"Choose SHARP GUY"},
+{id:"BABA",name:"BABA NLA",price:5000,desc:"Ten daily slips, including one lower-odds SAFE slip.",odds:"SAFE: 2.00–3.00 (max 7 selections) · Additional: 1.00–100.00",tag:"TOP TIER",elite:true,features:["10 betting slips daily","1 daily SAFE slip targeting 2.00–3.00","9 additional evidence-based slips · 1.00–100.00 combined odds each","Maximum 50 selections per slip","300 slips total over 30 days","Unlimited AI Chat*","Valid for 30 days","Custom slips, edits, replacements and detailed analysis","*Subject to reasonable technical and abuse-prevention limits"],button:"Unlock BABA NLA"}
 ];
 const money=n=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(n);
 function renderPlans(){ if(document.querySelectorAll('#plansGrid .plan').length>=7) return; document.getElementById("plansGrid").innerHTML=plans.map(p=>`<article class="plan ${p.popular?"popular":""} ${p.elite?"elite":""}">${p.tag?`<span class="plan-tag">${p.tag}</span>`:""}<h3 class="plan-name">${p.name}</h3><div class="plan-desc">${p.desc}</div><div class="price">${money(p.price)} <small>${p.price?"/ plan":"/ forever"}</small></div><div class="plan-odds">${p.odds}</div><ul>${p.features.map(f=>`<li>${escapeHtml(f)}</li>`).join("")}</ul><button class="btn ${p.price?"btn-primary":""}" onclick="buyPlan('${p.id}')">${p.button}</button></article>`).join("")}
@@ -99,69 +212,202 @@ function togglePassword(id,btn){var el=document.getElementById(id);if(!el)return
 async function forgotPassword(){var email=(document.getElementById('forgotEmail')||{}).value||'';email=email.trim();if(!email)return setMessage('forgotMsg','Enter your email address.');setMessage('forgotMsg','Sending reset link...');try{var res=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/'});if(res.error)throw res.error;setMessage('forgotMsg','✅ Reset link sent! Check your email inbox and spam. Then use the link to set a new password.');}catch(e){setMessage('forgotMsg',e.message);}}
 async function login(){try{const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById("loginEmail").value.trim(),password:document.getElementById("loginPassword").value});if(error)throw error;session=data.session;await refreshUser();hideModals();}catch(e){setMessage("loginMsg",e.message)}}
 async function logout(){await sb.auth.signOut();session=null;currentProfile=null;usage=null;renderAccount();updateNav()}
-async function refreshUser(){const {data}=await sb.auth.getSession();session=data.session;currentProfile=null;usage=null;activeSubscription=null;if(session){try{const me=await api("me");currentProfile=me.profile||me.user||null;usage=me.usage||[];activeSubscription=me.subscription||null;}catch(e){console.warn("Account details unavailable:",e.message)}}updateNav();renderAccount();updateFreeUI();}
+async function loadPaidDailySafeSlip(){
+  const planId=currentProfile?.plan||"FREE";
+  const eligible=["QUICK","DAILY","TRY_AM","SHARP","BABA"].includes(planId);
+  if(!session||!eligible)return;
+  const dateKey=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Lagos",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const requestKey=[session.user.id,planId,dateKey].join(":");
+  if(window.__paidSafeSlipRequestKey===requestKey||window.__paidSafeSlipLoading)return;
+  window.__paidSafeSlipRequestKey=requestKey;
+  window.__paidSafeSlipLoading=true;
+  let out=document.getElementById("paidSafeSlipResult");
+  if(!out){out=document.createElement("div");out.id="paidSafeSlipResult";out.className="result";out.setAttribute("aria-live","polite");const mainOut=document.getElementById("slipResult");if(mainOut&&mainOut.parentNode)mainOut.parentNode.insertBefore(out,mainOut);}
+  out.classList.remove("hidden");
+  out.innerHTML="<h3>Today's included SAFE slip · 2.00–3.00</h3><p class='muted'>Preparing your daily SAFE slip automatically. Maximum 7 selections.</p>";
+  try{
+    const response=await api("generate",{day:"today",sport:"ALL",wish:"Prepare the subscriber's included daily SAFE slip. Combined odds target 2.00–3.00, maximum 7 selections. Use only verified fixtures and current available odds. Do not exceed the target or invent data.",slipType:"low_odds",auto:true,maxSelections:7,oddsMin:2,oddsMax:3});
+    out.innerHTML=renderSlip({...response,slipLabel:"Your automatic daily SAFE slip",oddsTarget:response.oddsTarget||"2.00–3.00 combined odds · maximum 7 selections"});
+    await refreshPaidUsageOnly();
+  }catch(e){
+    out.innerHTML="<h3>Today's included SAFE slip · 2.00–3.00</h3><p>We could not load your automatic SAFE slip. Please refresh or contact support. Your allowance should not be charged unless the server confirms that a slip was created.</p><p class='tiny'>"+escapeHtml(e.message||"Service temporarily unavailable")+"</p>";
+  }finally{window.__paidSafeSlipLoading=false;}
+}
+async function refreshPaidUsageOnly(){try{const me=await api("me");currentProfile=me.profile||me.user||currentProfile;usage=me.usage||usage;activeSubscription=me.subscription||activeSubscription;renderAccount();}catch(e){console.warn("Could not refresh slip allowance",e.message)}}
+async function refreshUser(){const {data}=await sb.auth.getSession();session=data.session;currentProfile=null;usage=null;activeSubscription=null;if(session){try{const me=await api("me");currentProfile=me.profile||me.user||null;usage=me.usage||[];activeSubscription=me.subscription||null;}catch(e){console.warn("Account details unavailable:",e.message)}}updateNav();renderAccount();updateFreeUI();await loadPaidDailySafeSlip();}
 function updateNav(){const el=document.getElementById("navAuth");if(session){el.innerHTML=`<span class="user-pill">${escapeHtml(session.user.email)}</span><button class="btn" onclick="logout()">Log out</button>`;document.getElementById("planBadge").textContent=`CURRENT ACCESS: ${(currentProfile?.plan||"FREE").replaceAll("_"," ")}`;}else{el.innerHTML=`<button class="btn btn-quiet" onclick="showModal('login')">Log in</button><button class="btn btn-primary" onclick="showModal('signup')">Create account</button>`;document.getElementById("planBadge").textContent="CURRENT ACCESS: FREE"}}
-function renderAccount(){const state=document.getElementById("accountState"),dash=document.getElementById("dashboard");const dailyWrap=document.getElementById("dailySlipTypeWrap");if(dailyWrap)dailyWrap.classList.toggle("hidden",(currentProfile?.plan||"FREE")!=="DAILY");if(!session){state.textContent="Log in or create an account to view your subscription details.";dash.classList.add("hidden");document.getElementById("expiryText").textContent="";return}state.textContent=`Signed in as ${session.user.email}`;dash.classList.remove("hidden");const plan=(currentProfile?.plan||"FREE").replaceAll("_"," ");const used=(kind)=>Number((Array.isArray(usage)?usage:[]).find(x=>x.kind===kind)?.used||0);const planInfo=plans.find(x=>x.id===(currentProfile?.plan||"FREE"))||plans[0];const dailyLeft=Math.max(0,(planInfo.id==="FREE"?1:({BANGER:1,QUICK:2,DAILY:3,TRY_AM:3,SHARP:5,BABA:10}[planInfo.id]||0))-used("slip"));const totalLeft=activeSubscription?Math.max(0,Number(activeSubscription.total_slips)-Number(activeSubscription.slips_used||0)):(plan==="FREE"?"Daily shared":dailyLeft);const aiLimit=({FREE:0,BANGER:0,QUICK:0,DAILY:1,TRY_AM:2,SHARP:5,BABA:999}[planInfo.id]||0);const aiLeft=aiLimit===999?"Unlimited":Math.max(0,aiLimit-used("ask"));document.getElementById("metricPlan").textContent=plan;document.getElementById("metricDaily").textContent=dailyLeft;document.getElementById("metricTotal").textContent=totalLeft;document.getElementById("metricAI").textContent=aiLeft;const expiry=currentProfile?.plan_expires_at||currentProfile?.expires_at||currentProfile?.subscription_expires_at;document.getElementById("expiryText").textContent=expiry?`Subscription expiry: ${new Date(expiry).toLocaleString("en-NG",{timeZone:"Africa/Lagos"})}. Access also ends if your total slip allowance is exhausted.`:"Your active subscription and usage are controlled by the server."}
+function configurePaidSlipType(){
+  const planId=currentProfile?.plan||"FREE";
+  const wrap=document.getElementById("paidSlipTypeWrap");
+  const select=document.getElementById("paidSlipType");
+  const note=document.getElementById("paidSlipTypeNote");
+  if(!wrap||!select)return;
+  const additionalCounts={QUICK:1,DAILY:2,TRY_AM:2,SHARP:4,BABA:9};
+  const count=additionalCounts[planId]||0;
+  const eligible=count>0;
+  wrap.classList.toggle("hidden",!eligible);
+  if(!eligible)return;
+  const previous=select.value;
+  const options=[];
+  for(let i=1;i<=count;i++) options.push(`<option value="additional_${i}">Additional slip ${i} · target 1.00–100.00</option>`);
+  select.innerHTML=options.join("");
+  if([...select.options].some(o=>o.value===previous))select.value=previous;
+  else select.value="additional_1";
+  if(note)note.textContent=`Your ${planId.replaceAll("_"," ")} SAFE slip (2.00–3.00 odds, maximum 7 selections) is prepared automatically when you enter your account. It uses one daily slip. You can request up to ${count} additional slips, each targeting 1.00–100.00 combined odds.`;
+}
+
+function renderAccount(){const state=document.getElementById("accountState"),dash=document.getElementById("dashboard");configurePaidSlipType();if(!session){state.textContent="Log in or create an account to view your subscription details.";dash.classList.add("hidden");document.getElementById("expiryText").textContent="";return}state.textContent=`Signed in as ${session.user.email}`;dash.classList.remove("hidden");const plan=(currentProfile?.plan||"FREE").replaceAll("_"," ");const used=(kind)=>Number((Array.isArray(usage)?usage:[]).find(x=>x.kind===kind)?.used||0);const planInfo=plans.find(x=>x.id===(currentProfile?.plan||"FREE"))||plans[0];const dailyLeft=Math.max(0,(planInfo.id==="FREE"?1:({BANGER:1,QUICK:2,DAILY:3,TRY_AM:3,SHARP:5,BABA:10}[planInfo.id]||0))-used("slip"));const totalLeft=activeSubscription?Math.max(0,Number(activeSubscription.total_slips)-Number(activeSubscription.slips_used||0)):(plan==="FREE"?"Daily shared":dailyLeft);const aiLimit=({FREE:0,BANGER:0,QUICK:0,DAILY:1,TRY_AM:2,SHARP:5,BABA:999}[planInfo.id]||0);const aiLeft=aiLimit===999?"Unlimited":Math.max(0,aiLimit-used("ask"));document.getElementById("metricPlan").textContent=plan;document.getElementById("metricDaily").textContent=dailyLeft;document.getElementById("metricTotal").textContent=totalLeft;document.getElementById("metricAI").textContent=aiLeft;const expiry=currentProfile?.plan_expires_at||currentProfile?.expires_at||currentProfile?.subscription_expires_at;document.getElementById("expiryText").textContent=expiry?`Subscription expiry: ${new Date(expiry).toLocaleString("en-NG",{timeZone:"Africa/Lagos"})}. Access also ends if your total slip allowance is exhausted.`:"Your active subscription and usage are controlled by the server."}
 function clearOutput(){const out=document.getElementById("slipResult");out.classList.add("hidden");out.innerHTML=""}
 function renderSlip(r){const games=Array.isArray(r.games)?r.games:[];const matches=games.map(g=>`<div class="game"><strong>${escapeHtml(g.home||g.homeTeam||"Home")} vs ${escapeHtml(g.away||g.awayTeam||"Away")}</strong><div class="tiny">${escapeHtml(g.league||"")} · ${g.kickoff?escapeHtml(new Date(g.kickoff).toLocaleString("en-NG")):"Kick-off unavailable"} · ${escapeHtml(g.sport||"")}</div></div>`).join("");const evidence=Array.isArray(r.evidence)?r.evidence.flatMap(e=>(e.odds||[]).map(o=>`<div class="game"><strong>${escapeHtml(e.home||"")} vs ${escapeHtml(e.away||"")}</strong><div class="tiny">${escapeHtml(o.market||"")} · ${escapeHtml(o.selection||"")} · ${escapeHtml(o.odds??"")} · ${escapeHtml(o.bookmaker||"")}</div></div>`)).join(""):"";return `<h3>${escapeHtml(r.shared?"Today's shared FREE slip":(r.slipLabel||"OddsGPT analysis"))} · ${escapeHtml(r.plan||currentProfile?.plan||"FREE")}</h3>${r.oddsTarget?`<p class="tiny">Target: ${escapeHtml(r.oddsTarget)}</p>`:""}${matches||"<p class='muted'>No fixture list was returned with this analysis.</p>"}${evidence?`<h3 style="margin-top:16px">Available odds evidence</h3>${evidence}`:""}<h3 style="margin-top:16px">Primary analysis · ${escapeHtml(r.aiModel||"AI")}</h3><div class="result"><pre>${escapeHtml(r.analysis||r.message||"No analysis text was returned.")}</pre></div>${r.crossCheck?`<h3 style="margin-top:16px">Independent AI cross-check</h3><div class="result"><pre>${escapeHtml(r.crossCheck)}</pre></div>`:""}<p class="tiny" style="margin:12px 0 0">${escapeHtml(r.note||"Targets are not guarantees. Check current market availability before making any decision.")}</p>`}
-async function generateSlip(){if(!session)return showModal("login");const btn=document.getElementById("generateBtn"),out=document.getElementById("slipResult");btn.disabled=true;btn.textContent="Researching…";out.classList.remove("hidden");out.innerHTML="<p class='muted'>Retrieving available fixtures and preparing evidence-led analysis…</p>";try{const response=await api("generate",{day:selectedDay,sport:selectedSport,wish:document.getElementById("wish").value,slipType:(currentProfile?.plan||"FREE")==="DAILY"?document.getElementById("dailySlipType")?.value:""});out.innerHTML=renderSlip(response);await refreshUser()}catch(e){out.innerHTML=`<p>${escapeHtml(e.message)}</p>`}finally{btn.disabled=false;btn.textContent="Generate my analysis"}}
+async function generateSlip(){if(!session)return showModal("login");const planId=currentProfile?.plan||"FREE";if(["QUICK","DAILY","TRY_AM","SHARP","BABA"].includes(planId)){const chosen=document.getElementById("paidSlipType")?.value||"additional_1";if(!chosen.startsWith("additional_")){alert("Your SAFE slip is prepared automatically. Choose an additional slip here.");return;}}const btn=document.getElementById("generateBtn"),out=document.getElementById("slipResult");btn.disabled=true;btn.textContent="Researching…";out.classList.remove("hidden");out.innerHTML="<p class='muted'>Retrieving available fixtures and preparing evidence-led analysis…</p>";try{const slipType=["QUICK","DAILY","TRY_AM","SHARP","BABA"].includes(planId)?(document.getElementById("paidSlipType")?.value||"additional_1"):"";const response=await api("generate",{day:selectedDay,sport:selectedSport,wish:document.getElementById("wish").value,slipType,additionalOddsMin:1,additionalOddsMax:100,oddsMin:1,oddsMax:100});out.innerHTML=renderSlip({...response,oddsTarget:response.oddsTarget||(slipType.startsWith("additional_")?"1.00–100.00 combined odds":"")});await refreshPaidUsageOnly()}catch(e){out.innerHTML=`<p>${escapeHtml(e.message)}</p>`}finally{btn.disabled=false;btn.textContent="Generate additional slip"}}
 function insertPrompt(text){const el=document.getElementById("question");el.value=text+el.value;el.focus()}
-async function askAI(){if(!session)return showModal("login");const question=document.getElementById("question").value.trim();if(!question)return setAIMessage("Please enter a question or edit request.");const btn=document.getElementById("askBtn"),out=document.getElementById("aiResult");btn.disabled=true;btn.textContent="Thinking…";out.classList.remove("hidden");out.innerHTML="<p class='muted'>Checking your AI allowance and preparing an answer…</p>";try{const response=await api("ask-ai",{question});out.innerHTML=`<div class="result"><pre>${escapeHtml(response.answer||response.analysis||"No answer returned.")}</pre></div><p class="tiny">${escapeHtml(response.model||"OddsGPT AI")}</p>`;await refreshUser()}catch(e){out.innerHTML=`<p>${escapeHtml(e.message)}</p>`}finally{btn.disabled=false;btn.textContent="Send to AI"}}
+async async function askAI(){
+  if(!session) return showModal("login");
+  const questionEl = document.getElementById("question");
+  const question = questionEl ? questionEl.value.trim() : "";
+  if(!question) return setAIMessage("Please enter a question or edit request.");
+  const btn=document.getElementById("askBtn"),out=document.getElementById("aiResult");
+  if(btn){ btn.disabled=true; btn.textContent="Thinking…"; }
+  out.classList.remove("hidden");
+  out.innerHTML="<p class='muted'>Checking your AI allowance and preparing an answer…</p>";
+  // Duplicate request protection - hash
+  const qHash = question.slice(0,200).toLowerCase();
+  if(window.__lastQHash===qHash && Date.now()-window.__lastQTime<8000){
+    setAIMessage("Please wait — your previous request is still processing.");
+    if(btn){ btn.disabled=false; btn.textContent="Send to AI"; }
+    return;
+  }
+  window.__lastQHash=qHash; window.__lastQTime=Date.now();
+  try{
+    const response=await api("ask-ai",{question, type: window.__aiType||"auto"});
+    if(!response.ok) throw new Error(response.error||response.message||"AI request failed");
+    let ans = response.answer||response.analysis||"No answer returned.";
+    let model = response.model||"OddsGPT AI";
+    let usage = response.usage||{};
+    out.innerHTML=`<div class="result"><div style="white-space:pre-wrap;line-height:1.6">${escapeHtml(ans)}</div></div><div style="margin-top:12px;padding:10px;background:#0b1729;border:1px solid #1e344d;border-radius:8px;font-size:11px;color:#9aa9c2"><div>Plan: ${escapeHtml(usage.plan||'') } | AI used today: ${usage.used||0}/${usage.limit==='unlimited'?'∞':(usage.limit||'-')} | Remaining: ${usage.remaining==='unlimited'?'∞':(usage.remaining||0)}</div>${response.slip?`<div style="margin-top:8px"><b>Generated slip — ${response.slip.combined||''} odds, ${response.slip.games?.length||0} selections</b></div>`:''}</div>`;
+    await refreshUser();
+    updateAIUsageUI(usage);
+  }catch(e){
+    let msg = e.message||"Request failed";
+    if(msg.includes("AI Chat is available from DAILY HUSTLE")){ out.innerHTML=`<div style="background:#1a2338;border:1px solid #f5ca79;border-radius:10px;padding:14px"><b style="color:#f5ca79">🔒 AI Chat Locked</b><p style="margin:8px 0 0;font-size:13px;color:#cbd5e1">AI Chat is available from DAILY HUSTLE and above. Upgrade your subscription to access match research, custom slips and AI assistance.</p><button class="btn btn-primary" style="margin-top:10px" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">View Plans</button></div>`; }
+    else if(msg.includes("Daily AI limit")||msg.includes("AI limit")){ out.innerHTML=`<p style="color:#ff9a9a">⚠️ ${escapeHtml(msg)}</p><p class="tiny">Resets at midnight Africa/Lagos. BABA NLA has unlimited access with abuse protection.</p>`; }
+    else { out.innerHTML=`<p style="color:#ff9a9a">${escapeHtml(msg)}</p>`; }
+  }finally{
+    if(btn){ btn.disabled=false; btn.textContent="Send to AI"; }
+  }
+}
+function updateAIUsageUI(usage){
+  try{
+    const el=document.getElementById('aiUsageInfo');
+    if(!el) return;
+    if(!usage) { el.textContent=''; return; }
+    if(usage.plan==='FREE' || usage.plan==='BANGER' || usage.plan==='QUICK WIN' || usage.limit===0){
+      el.innerHTML='<span style="color:#f5ca79">🔒 AI Chat is available from DAILY HUSTLE and above. Upgrade your subscription to access match research, custom slips and AI assistance.</span>';
+    }else{
+      const rem = usage.remaining==='unlimited' ? '∞' : usage.remaining;
+      const lim = usage.limit==='unlimited' ? '∞' : usage.limit;
+      el.textContent=`AI requests today: ${usage.used||0}/${lim} — Remaining: ${rem} — Resets midnight WAT`;
+    }
+  }catch(e){}
+}
+function setAIMessage(text){const out=document.getElementById("aiResult");out.classList.remove("hidden");out.textContent=text}
+function insertPrompt(t){ const q=document.getElementById('question'); if(q){ q.value=t; q.focus(); } window.__aiType=t.toLowerCase().includes('alternative')?'alternative': t.toLowerCase().includes('edit')?'edit': t.toLowerCase().includes('custom')||t.toLowerCase().includes('build')?'custom':'analysis'; }
+
 function setAIMessage(text){const out=document.getElementById("aiResult");out.classList.remove("hidden");out.textContent=text}
 async function buyPlan(plan){if(!session)return showModal("login");if(plan==="FREE"){document.getElementById("research").scrollIntoView({behavior:"smooth"});return}try{const init=await api("paystack-init",{plan});if(!init||!init.reference)throw new Error("Paystack init failed. Try again.");var __payHandled=false; function handlePaystackSuccess(payment){ if(__payHandled) return; __payHandled=true; setTimeout(function(){__payHandled=false;},5000);try{var ref=(payment&&payment.reference)||init.reference;api("paystack-verify",{reference:ref}).then(function(verified){alert("Payment verified. "+(verified.plan||plan)+" access is now active. Your Payment ID: "+(verified.paymentId||verified.reference)+" — keep am for support."); try{ var _p=JSON.parse(localStorage.getItem("oddsgpt_paid")||"{}"); _p.paymentId=verified.paymentId||verified.reference; _p.plan=verified.plan||plan; _p.expiresAt=new Date(verified.expiresAt).getTime(); _p.slipsLeft=verified.slips_left; localStorage.setItem("oddsgpt_paid",JSON.stringify(_p)); }catch(e){} setTimeout(refreshPaidFromServer,500);refreshUser();document.getElementById("account").scrollIntoView({behavior:"smooth"});}).catch(function(e){alert("Payment received; verification is pending. Please contact support with reference "+ref+". "+e.message);});}catch(e){alert("Payment received; verification is pending. Reference: "+init.reference);}}if(window.PaystackPop&&init.publicKey){try{var handler=PaystackPop.setup({key:init.publicKey,email:session.user.email,amount:init.amount*100,ref:init.reference,callback:handlePaystackSuccess,onSuccess:handlePaystackSuccess,onClose:function(){}});handler.openIframe();return;}catch(e){console.warn("Paystack popup failed, using redirect:",e.message);}}if(init.authorization_url){window.location.href=init.authorization_url;return;}throw new Error("Paystack checkout is unavailable. Please try again later.");}catch(e){if((e.message||'').includes('Failed to fetch')||(e.message||'').includes('fetch')){alert('Payment service is unavailable at the moment. Please try again in a minute. Your account and FREE access still work.');}else{alert(e.message);}}}
 async function checkStatus(){const status=document.getElementById("status");try{const response=await fetch(`${API_BASE}?endpoint=status`);const data=await response.json();if(!response.ok)throw new Error(data.error||"API unavailable");window.__backendOk=true;status.classList.add("ok");status.innerHTML=`<span class="status-light"></span><span>OddsGPT service reachable · Football ${data.footballKey?"ready":"not configured"} · Basketball ${data.basketballKey?"ready":"not configured"} · AI ${(data.geminiKey||data.groqKey)?"configured":"not configured"} · Payments ${data.paystackKey?"configured":"not configured"}</span>`}catch(e){window.__backendOk=false;status.classList.remove("ok");status.innerHTML=`<span class="status-light"></span><span>Connecting to OddsGPT services...</span>`}}
 async function boot(){renderPlans();updateFreeUI();if(typeof loadFreeGames==='function')loadFreeGames();try{fetch((window.ODDSGPT_API_BASE||'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=warmup',{cache:'no-store'}).catch(function(){});}catch(e){}await checkStatus();await refreshUser();sb.auth.onAuthStateChange((_event,newSession)=>{session=newSession;setTimeout(refreshUser,0)})}
 
 function getTodayWATKey(){try{var d=new Date();var p=new Intl.DateTimeFormat('en-NG',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Africa/Lagos'}).formatToParts(d);var y=p.find(x=>x.type==='year').value,m=p.find(x=>x.type==='month').value,day=p.find(x=>x.type==='day').value;return y+'-'+m+'-'+day;}catch(e){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}}
-function updateFreeUI(){var sec=document.getElementById('freeSlipSection');if(!sec)return;sec.style.display='block';var content=document.getElementById('freeSlipContent');if(content && !document.getElementById('freeGamesList')){content.innerHTML='<p><b>Today FREE slip</b> — same for every user today, free or paid. Changes only at .</p><div id="freeGamesList"></div>';}if(typeof loadFreeGames==='function') loadFreeGames();var freeCard=document.querySelector('.plan[data-plan="FREE"], .plan.free-card');var freeBtn=document.querySelector('[data-free-btn]');if(freeBtn){freeBtn.textContent='FREE Active — See slip below';freeBtn.disabled=true;freeBtn.style.opacity='.55';}var plans=document.querySelectorAll('.plan');plans.forEach(function(pl){var nm=(pl.querySelector('h3')||pl).textContent||'';if(nm.trim().startsWith('FREE')){pl.style.display='none';}});}
+function updateFreeUI(){var sec=document.getElementById('freeSlipSection');if(!sec)return;sec.style.display='block';var content=document.getElementById('freeSlipContent');if(content && !document.getElementById('freeGamesList')){content.innerHTML='<p><b>Today’s shared FREE slip</b> — the same published selection is available to eligible users and is refreshed daily.</p><div id="freeGamesList"></div>';}if(typeof loadFreeGames==='function') loadFreeGames();var freeCard=document.querySelector('.plan[data-plan="FREE"], .plan.free-card');var freeBtn=document.querySelector('[data-free-btn]');if(freeBtn){freeBtn.textContent='FREE Active — See slip below';freeBtn.disabled=true;freeBtn.style.opacity='.55';}var plans=document.querySelectorAll('.plan');plans.forEach(function(pl){var nm=(pl.querySelector('h3')||pl).textContent||'';if(nm.trim().startsWith('FREE')){pl.style.display='none';}});}
 
 
 async function loadFreeGames(){
-  var box = document.querySelector('.free-slip-box') || document.getElementById('freeSlipBox');
-  try{
-    var sess = null;
-    if(typeof sb!=='undefined' && sb.auth){ var s = await sb.auth.getSession(); sess = s && s.data && s.data.session; }
-    if(!sess){
-      // Not logged in: show login prompt (as required), but do NOT hide buttons
-      if(box){ box.style.display='block'; box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#c5d1e2">Login to view today\'s FREE game. One game per day, selected at 10:00 AM WAT, odds 1.50-2.00.</p><button onclick="document.getElementById(\'loginBtn\')?.click() || document.querySelector(\'[data-login]\')?.click() || (window.location.hash=\'#login\')" style="background:#6bdaa2;color:#000;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer">Log in to view FREE game</button>'; }
+  const list = document.getElementById('freeGamesList');
+  const section = document.getElementById('freeSlipSection');
+  if (!section || !list) return;
+
+  const showMessage = (message, color = '#c5d1e2') => {
+    list.innerHTML = `<p style="font-size:13px;color:${color}">${escapeHtml(message)}</p>`;
+  };
+
+  section.style.display = 'block';
+  showMessage('Loading today’s shared FREE selection…', '#a8f0c6');
+
+  try {
+    let sess = null;
+    if (typeof sb !== 'undefined' && sb.auth) {
+      const result = await sb.auth.getSession();
+      sess = result && result.data && result.data.session;
+    }
+
+    if (!sess) {
+      list.innerHTML = '<p style="font-size:13px;color:#c5d1e2">Log in to view today’s shared FREE selection.</p><button type="button" onclick="showModal(\'login\')" style="background:#a8f0c6;color:#082017;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer">Log in to view FREE selection</button>';
       return;
     }
-    // Logged in: fetch FREE with token
-    var baseUrl = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
-    var r = await fetch(baseUrl+'?endpoint=free-slip',{headers:{Authorization:'Bearer '+sess.access_token}, cache:'no-store'});
-    var d = await r.json();
-    if(d && d.games && d.games.length){
-      var g = d.games[0];
-      var title = (g.home||g.homeTeam||'') + ' vs ' + (g.away||g.awayTeam||'');
-      if(!title || title.trim()=='vs') title = g.fixture||g.match||"Today's FREE Game";
-      var market = g.market||g.selection||g.pick||g.prediction||'';
-      var odd = g.combined || g.odd || g.odds || d.combined || '';
-      var kick = g.kickoff||g.time||g.date||'';
-      if(box){
-        box.style.display='block';
-        box.innerHTML = '<h3>Your FREE Game For Today - ' + (d.date||'') + '</h3>'
-          + '<div style="font-size:15px;font-weight:700;margin:6px 0">'+ title +'</div>'
-          + '<div style="font-size:13px;color:#c5d1e2">'+ market +' - Odd: <b style="color:#6bdaa2">'+ odd +'</b> &nbsp; Bookmaker: '+(d.bookmaker||g.bookmaker||'Marathon Bet')+'</div>'
-          + '<div style="font-size:12px;color:#8fa3b8;margin-top:4px">Kickoff: '+ kick +' &nbsp; Odds 1.50-2.00 verified &nbsp; Selected at: '+(d.selected_at? new Date(d.selected_at).toLocaleString('en-NG',{timeZone:'Africa/Lagos'}):'10:00 AM WAT')+'</div>';
-      }
-      return;
-    } else {
-      // No game for today (after SQL delete, before admin generate)
-      if(box){
-        var isAdmin = sess.user && sess.user.email && sess.user.email.toLowerCase()==='drpillz4ever@gmail.com';
-        if(isAdmin){
-          box.style.display='block';
-          box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#ffd27a">No FREE game saved for today yet (you cleared table for V181). As admin, open Admin page and click <b>Generate FREE Game</b> for today, then refresh.</p><a href="/admin.html" style="display:inline-block;background:#6bdaa2;color:#000;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;margin-top:8px">Open Admin - Generate FREE Game</a>';
-        } else {
-          box.style.display='block';
-          box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#c5d1e2">No FREE game saved yet for today. Check back after 10:00 AM WAT.</p>';
-        }
-      }
+
+    const baseUrl = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
+    const response = await fetch(baseUrl + '?endpoint=free-slip', {
+      headers: { Authorization: 'Bearer ' + sess.access_token },
+      cache: 'no-store'
+    });
+
+    let data = {};
+    try { data = await response.json(); } catch (_) {}
+
+    if (!response.ok || !data || data.ok === false) {
+      const message = data && data.code === 'FREE_SLIP_DATABASE_ERROR'
+        ? 'The FREE selection service is temporarily unavailable. Please try again later.'
+        : (data && data.error) || 'No FREE selection has been published for today yet.';
+      showMessage(message, '#ffd27a');
       return;
     }
-  }catch(e){
-    console.log('loadFreeGames error', e);
-    if(box){ box.style.display='block'; box.innerHTML = '<h3>Your FREE Game For Today</h3><p style="font-size:13px;color:#ff9a9a">Could not load FREE game. Refresh page.</p>'; }
+
+    let games = data.games;
+    if (typeof games === 'string') {
+      try { games = JSON.parse(games); } catch (_) { games = []; }
+    }
+    if (!Array.isArray(games) && games && Array.isArray(games.games)) games = games.games;
+    if (!Array.isArray(games) && games && Array.isArray(games.selections)) games = games.selections;
+    if (!Array.isArray(games)) games = games ? [games] : [];
+
+    if (!games.length) {
+      showMessage('No FREE selection has been published for today yet.', '#ffd27a');
+      return;
+    }
+
+    const rows = games.map((game, index) => {
+      const home = game.home || game.homeTeam || game.home_name || '';
+      const away = game.away || game.awayTeam || game.away_name || '';
+      const title = (home || away) ? `${home} vs ${away}` : (game.fixture || game.match || `FREE selection ${index + 1}`);
+      const market = game.market || game.selection || game.pick || game.prediction || 'Selection details not supplied';
+      const odd = game.odd ?? game.odds ?? game.price ?? '';
+      const league = game.league || '';
+      const kickoff = game.kickoff || game.time || game.date || '';
+      const bookmaker = game.bookmaker || data.bookmaker || '';
+      const reason = game.reason || game.analysis || '';
+      return `<article style="border:1px solid #293c58;border-radius:12px;padding:12px;margin:8px 0;background:#0b1729">
+        <strong>${escapeHtml(title)}</strong>
+        ${league ? `<div style="font-size:11px;color:#9aa9bd;margin-top:4px">${escapeHtml(league)}</div>` : ''}
+        <div style="font-size:13px;color:#c5d1e2;margin-top:6px">${escapeHtml(market)}</div>
+        ${odd !== '' ? `<div style="font-size:13px;margin-top:5px">Odds: <b style="color:#a8f0c6">${escapeHtml(String(odd))}</b></div>` : ''}
+        ${kickoff ? `<div style="font-size:11px;color:#9aa9bd;margin-top:5px">Kick-off: ${escapeHtml(String(kickoff))}</div>` : ''}
+        ${bookmaker ? `<div style="font-size:11px;color:#9aa9bd">Bookmaker: ${escapeHtml(String(bookmaker))}</div>` : ''}
+        ${reason ? `<div style="font-size:11px;color:#9aa9bd;margin-top:5px">${escapeHtml(String(reason))}</div>` : ''}
+      </article>`;
+    }).join('');
+
+    const date = data.date ? `<div style="font-size:11px;color:#9aa9bd;margin-top:8px">Published for ${escapeHtml(String(data.date))}</div>` : '';
+    const combined = data.combined ? `<div style="font-size:12px;color:#a8f0c6;margin-top:6px">Combined odds: ${escapeHtml(String(data.combined))}</div>` : '';
+    list.innerHTML = rows + combined + date;
+
+    const dateEl = document.getElementById('freeSlipDate');
+    if (dateEl && data.date) dateEl.textContent = data.date;
+    const todayEl = document.getElementById('freeTodayLabel');
+    if (todayEl && data.date) todayEl.textContent = data.date;
+  } catch (error) {
+    console.error('FREE selection load failed:', error);
+    showMessage('Could not connect to the FREE selection service. Please refresh and try again.', '#ff9a9a');
   }
 }
 
@@ -181,29 +427,18 @@ document.addEventListener('DOMContentLoaded', function(){ if(typeof loadFreeGame
 </script>
 
 
-<!-- V174: PAID SLIP + ASK AI - FREE stays on top, PAID below -->
+
 <div id="paidSlipBox" class="paid-box" style="display:none">
   <b>💎 YOUR PAID SLIP — <span id="paidPlanName">Plan</span></b><br>
   <small>⏰ Expires in <span id="paidCountdown">--:--:--</span> • Slips left: <span id="paidSlipsLeft">-</span> • Payment ID: <span id="paidPayId">-</span></small>
   <div id="paidGamesList" style="margin-top:8px"></div>
-  <small style="color:#9aa9bd">Your paid slip. FREE slip still dey on top for everybody.</small>
-</div>
-<div id="askAiBox" class="askai-box">
-  <b>🤖 Ask AI — Type What You Want</b><br>
-  <small style="color:#9aa9bd">Paid only. Example: Book me 10 odds from today and tomorrow games. Max 7 days. No 3 weeks — odds never come out yet.</small><br><br>
-  <textarea id="askAiInput" rows="2" placeholder="Book me 10 odds from today and tomorrow games"></textarea><br>
-  <div style="margin:6px 0"><span class="chip" onclick="document.getElementById('askAiInput').value='Book me 10 odds from today and tomorrow games'">10 odds • Today + Tomorrow</span> <span class="chip" onclick="document.getElementById('askAiInput').value='Book me 5 odds, Over 1.5 only, today'">5 odds • Over 1.5</span> <span class="chip" onclick="document.getElementById('askAiInput').value='Book me 1000 odds from today to next 5 days'">1000 odds • Lottery</span></div>
-  <button id="askAiBtn" onclick="runAskAI()" style="background:#1db954;color:#000;border:0;border-radius:10px;padding:10px 16px;font-weight:700;width:100%">Ask AI → Get Slip</button>
-  <div id="askAiResult" style="margin-top:10px"></div>
-  <small id="askAiNote" style="color:#9aa9bd">Ask AI picks from stored pool only — no new API call per request. If you never pay, e go ask you to subscribe.</small>
+  <small style="color:#9aa9bd">Your paid selections are shown here while your subscription is active.</small>
 </div>
 
 
 <script>
 function startPaidCountdown(expiresAt){ if(window.__paidTimer) clearInterval(window.__paidTimer); function tick(){ var el=document.getElementById('paidCountdown'); if(!el) return; var diff=expiresAt-Date.now(); if(diff<=0){ el.textContent='Expired'; clearInterval(window.__paidTimer); var pb=document.getElementById('paidSlipBox'); if(pb) pb.style.display='none'; return; } var h=Math.floor(diff/3600000), mi=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000); var d=Math.floor(h/24); el.textContent=(d>0?d+'d ':'')+String(h%24).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':'+String(s).padStart(2,'0'); } tick(); window.__paidTimer=setInterval(tick,1000); }
 function showPaidSlipIfAny(){ try{ var raw=localStorage.getItem('oddsgpt_paid'); if(!raw) return; var p=JSON.parse(raw); if(!p||!p.expiresAt||Date.now()>p.expiresAt) return; var box=document.getElementById('paidSlipBox'); if(!box) return; box.style.display='block'; document.getElementById('paidPlanName').textContent=p.plan||'Plan'; document.getElementById('paidSlipsLeft').textContent=(p.slipsLeft!=null?p.slipsLeft:'-'); var pid=document.getElementById('paidPayId'); if(pid) pid.textContent=p.paymentId||p.payId||'-'; if(p.games&&p.games.length){ var html=''; p.games.forEach(function(g,i){ html+='<div style="border:1px solid #2e7d4f;border-radius:10px;padding:8px;margin:6px 0;background:#0b1729"><b>'+(i+1)+'. '+g.home+' vs '+g.away+'</b><br><small>'+g.league+' • '+g.kickoff+'</small><br><small style="color:#cfe8d8">'+g.market+' — '+g.pick+' @ '+g.odd+'</small></div>'; }); html+='<p style="font-size:12px;color:#9aa9bd">Combined: '+p.combined+'</p>'; document.getElementById('paidGamesList').innerHTML=html; } startPaidCountdown(p.expiresAt); }catch(e){} }
-async function runAskAI(){ var inp=document.getElementById('askAiInput'); var res=document.getElementById('askAiResult'); var btn=document.getElementById('askAiBtn'); var text=(inp.value||'').trim(); if(!text){ res.innerHTML='<small style="color:#ffb84d">Type wetin you want first.</small>'; return; } if(/3\s*weeks|2\s*weeks|month/.test(text.toLowerCase())){ res.innerHTML='<small>We fit book from today to the next 7 days only. Odds for games after 7 days never come out yet. Try 7 days max.</small>'; return; } var paid=null; try{ paid=JSON.parse(localStorage.getItem('oddsgpt_paid')||'null'); }catch(e){} if(!paid||Date.now()>paid.expiresAt){ res.innerHTML='<small>Ask AI na for paid users. Subscribe to use am. FREE slip dey on top for everybody.</small>'; return; } btn.disabled=true; btn.textContent='Asking AI...'; try{ var base=(window.ODDSGPT_API_BASE||"https://oddsgpt-backend.vercel.app/api/index"); var r=await fetch(base+"?endpoint=ask-ai",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}); var d=await r.json(); if(!d.ok){ res.innerHTML='<small>'+ (d.message||'Ask AI unavailable.') +'</small>'; } else { var html='<div style="border:1px solid #1e344d;border-radius:12px;padding:10px;background:#0a1526"><b>Your Ask AI Slip — '+d.combined+' Odds • '+d.games.length+' Games</b><br><small style="color:#9aa9bd">'+(d.label||'')+'</small><br>'; if(d.note) html+='<small style="color:#ffb84d">'+d.note+'</small><br>'; d.games.forEach(function(g,i){ html+='<div style="margin:8px 0"><b>'+(i+1)+'. '+g.home+' vs '+g.away+'</b><br><small>'+g.league+' • '+g.kickoff+' • '+g.date+'</small><br><small style="color:#cfe8d8">'+g.market+' — '+g.pick+' @ '+g.odd+'</small></div>'; }); html+='<small>Combined: '+d.combined+'</small></div>'; res.innerHTML=html; // save as paid slip, countdown continues from payment time, not from ask time
-      try{ var p2=JSON.parse(localStorage.getItem('oddsgpt_paid')||'{}'); p2.games=d.games; p2.combined=d.combined; if(p2.slipsLeft!=null) p2.slipsLeft=Math.max(0,p2.slipsLeft-1); localStorage.setItem('oddsgpt_paid',JSON.stringify(p2)); showPaidSlipIfAny(); }catch(e){} } }catch(e){ res.innerHTML='<small>Network error. Try again.</small>'; } btn.disabled=false; btn.textContent='Ask AI → Get Slip'; }
 // V174 bugfix: on load, ignore empty cached FREE slip, show paid if any, and do not block new fetch
 document.addEventListener('DOMContentLoaded', function(){ try{ var c=localStorage.getItem('oddsgpt_free_slip'); if(c){ var j=JSON.parse(c); if(!j.games||!j.games.length) localStorage.removeItem('oddsgpt_free_slip'); } }catch(e){} showPaidSlipIfAny(); });
 </script>
@@ -299,37 +534,12 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(refreshPaid
 </script>
 
 
-<!-- V181.2-BUTTONS-FIXED MATURE + REAL CODE -->
+
 <div style="background:#0b1729;border:1px solid #1e344d;border-radius:14px;padding:14px;margin:14px 0;text-align:center;">
   <div style="font-size:13px;color:#cbd5e1;">🔒 Secure Payment via Paystack &nbsp;•&nbsp; ✅ Real Fixtures from Official Data &nbsp;•&nbsp; 📊 Smart Analysis, No Guaranteed Wins</div>
   <div style="font-size:12px;color:#9aa9bd;margin-top:6px;">OddsGPT NG — Analysis platform. We provide research and analysis, not guaranteed outcomes. Play responsibly. 18+ only.</div>
   <div style="font-size:12px;color:#9aa9bd;">© 2026 OddsGPT NG • https://www.oddsgpt.com.ng • Support: drpillz4ever@gmail.com • Terms • Privacy • Responsible Play</div>
 </div>
-<div id="sportyCopyBar" style="background:#0b1729;border:1px solid #1db954;border-radius:14px;padding:12px;margin:14px 0;text-align:center;">
-  <b>🎫 Your SportyBet Booking Code — Real Code, Copy & Paste</b><br>
-  <span id="sportyCodeText" style="font-size:20px;font-weight:800;letter-spacing:1px;">Loading real code…</span><br>
-  <button onclick="copySportyCode()" style="background:#1db954;color:#000;border:0;border-radius:10px;padding:10px 18px;font-weight:700;margin-top:8px;width:100%;">📋 Copy Code — Paste for SportyBet</button><br>
-  <small style="color:#9aa9bd;">Code generates automatically for every slip — copy and paste to build slip yourself for SportyBet / 1xBet. We never invent codes.</small>
-</div>
-<script>
-async function loadRealSportyCode(){
-  try{
-    var base = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
-    var r = await fetch(base+'?endpoint=get-booking-code&slipId=today');
-    var d = await r.json();
-    var el = document.getElementById('sportyCodeText');
-    if(!el) return;
-    if(d.ok && d.hasCode){ el.textContent = d.code; } else { el.textContent = 'No code pasted yet — use games list below'; }
-  }catch(e){ var el2=document.getElementById('sportyCodeText'); if(el2) el2.textContent='No code pasted yet — use games list below'; }
-}
-window.copySportyCode = function(){
-  var c = document.getElementById('sportyCodeText')?.textContent || '';
-  if(!c || c.includes('No code') || c.includes('Loading')){ alert('No real SportyBet code pasted yet for this slip. Use games list below to build slip yourself for SportyBet / 1xBet.'); return; }
-  if(navigator.clipboard){ navigator.clipboard.writeText(c.trim()).then(function(){ alert('Copied: '+c.trim()+' — Open SportyBet → Booking Code → Paste → Load.'); }); }
-  else { var ta=document.createElement('textarea'); ta.value=c.trim(); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('Copied: '+c.trim()); }
-};
-document.addEventListener('DOMContentLoaded', loadRealSportyCode);
-</script>
 
 
 <script>
@@ -351,7 +561,6 @@ window.autoGenerateCodeForSlip = async function(games, slipType){
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ if(typeof loadRealSportyCode==='function') loadRealSportyCode(); }, 800); });
 </script>
 
-<div id="sportyCodeNote" style="font-size:12px;color:#9aa9bd;text-align:center;margin:6px 0;"></div>
 
 <script>
 // V181.2: Ensure buttons work (no fetch override breaking them)
@@ -387,7 +596,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 
-<!-- V182 SIMPLE PAYMENT DETAILS MODAL - Amount, Transaction ID, Plan only. Merchant pays fee -->
+
 
 
 <script>
@@ -459,82 +668,7 @@ async function verifyPaystackPayment(reference){
 
 
 
-<script>
-// V181.4 FIX: Real buttons use onclick="buyPlan('BANGER')" - NOT data-plan. So override buyPlan itself.
-(function(){
-  // Wait until original buyPlan exists, then wrap it
-  var tries = 0;
-  var timer = setInterval(function(){
-    if(typeof window.buyPlan === 'function' && !window.__buyPlanWrapped){
-      window.__buyPlanWrapped = true;
-      clearInterval(timer);
-      var originalBuyPlan = window.buyPlan;
-      window.__buyPlanOriginal = originalBuyPlan;
 
-      // Plan prices - must match plans on site
-      var PRICES = {FREE:0, BANGER:100, QUICK:200, 'QUICK WIN':200, DAILY:300, 'DAILY HUSTLE':300, TRY_AM:500, 'TRY AM':500, SHARP:2000, 'SHARP GUY':2000, BABA:5000, 'BABA NLA':5000};
-
-      window.buyPlan = async function(plan){
-        // FREE stays as before
-        if(!plan || plan.toUpperCase()==='FREE'){ return originalBuyPlan(plan); }
-        var key = plan.toUpperCase().trim();
-        var amount = PRICES[key] || PRICES[plan] || 0;
-        // Try to find amount from rendered plan card if map missed
-        if(!amount){
-          var cards = document.querySelectorAll('.plan');
-          for(var i=0;i<cards.length;i++){
-            var name = cards[i].querySelector('.plan-name');
-            if(name && name.textContent.trim().toUpperCase()===key){
-              var priceEl = cards[i].querySelector('.price');
-              if(priceEl){ amount = parseInt(priceEl.textContent.replace(/[^0-9]/g,''),10) || 0; }
-            }
-          }
-        }
-        // Show Payment Details modal FIRST - like example
-        showPayDetailsV1814(plan, amount);
-      };
-
-      // Override payWithPaystack to call ORIGINAL buyPlan (which does paystack-init + popup)
-      window.payWithPaystack = async function(){
-        if(!window._pdData) return;
-        var plan = window._pdData.plan;
-        document.getElementById('pdMsg').textContent = 'Opening Paystack...';
-        closePayDetails();
-        // Call original - it will do paystack-init + PaystackPop + verify
-        return originalBuyPlan(plan);
-      };
-      console.log('V181.4 buyPlan wrapped OK');
-    }
-    tries++;
-    if(tries>100) clearInterval(timer);
-  }, 100);
-})();
-
-// V181.4 Payment Details helpers - overwrite V181.3 versions with correct _pdData handling
-;
-}
-function calcTotalV1814(amount){ return paystackCalcV1817(amount).total; }
-); }
-function genTxnIdV1814(){ var d=new Date(); var p=function(x){return String(x).padStart(2,'0');}; return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds()); }
-function showPayDetailsV1814(plan, amount){
-  var txnId = genTxnIdV1814();
-  var total = calcTotalV1814(amount); // V181.6: Customer pays fee. Total = Amount / 0.9702
-  window.window._pdData = {plan:plan, amount:amount, gateway:gateway, total:total, txnId:txnId};
-  var el = function(id){ return document.getElementById(id); };
-  if(el('pdAmount')) el('pdAmount').textContent = fmtNGNV1814(amount);
-  if(el('pdAmount')){ el('pdAmount').textContent = fmtNGNV1814(gateway); el('pdAmount').style.fontSize='13px'; }
-    if(el('pdTxnId')) el('pdTxnId').textContent = txnId;
-  if(el('pdPlan')) el('pdPlan').textContent = plan;
-    if(el('pdMethodBox')) el('pdMethodBox').style.display='none';
-  if(el('pdContinueBtn')) el('pdContinueBtn').style.display='block';
-  if(el('pdMsg')) el('pdMsg').textContent='';
-  // Update note to explain pro logic
-  var m = el('payDetailsModal');
-  if(m) m.style.display='flex';
-  window._pdData = window._pdData;
-}
-window.showPayDetails = showPayDetailsV1814;
-</script>
 
 
 <script>
@@ -554,7 +688,7 @@ document.addEventListener('click', function(e){
 
 
 
-<!-- V182.1 - EXACT PAYMENT DETAILS AS REQUESTED - Amount, Transaction ID, Plan -->
+
 <div id="payDetailsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:center;justify-content:center;padding:16px">
   <div style="background:#fff;color:#111;border-radius:16px;max-width:420px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-family:DM Sans,sans-serif">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px">
@@ -563,13 +697,13 @@ document.addEventListener('click', function(e){
     </div>
     <div style="margin:18px 0">
       <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #ddd">
-        <span style="color:#555;font-size:15px">Amount</span><b id="pdAmount" style="color:#111;font-size:15px">NGN 100.00</b>
+        <span style="color:#555;font-size:15px">Amount</span><b id="pdAmount" style="color:#111;font-size:15px">—</b>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #ddd">
-        <span style="color:#555;font-size:15px">Transaction ID</span><b id="pdTxnId" style="font-size:14px;color:#111;letter-spacing:.3px">20261128232804</b>
+        <span style="color:#555;font-size:15px">Transaction ID</span><b id="pdTxnId" style="font-size:14px;color:#111;letter-spacing:.3px">—</b>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;">
-        <span style="color:#555;font-size:15px">Plan</span><b id="pdPlan" style="color:#111;font-size:15px">BANGER</b>
+        <span style="color:#555;font-size:15px">Plan</span><b id="pdPlan" style="color:#111;font-size:15px">—</b>
       </div>
     </div>
     <button id="pdContinueBtn" onclick="continueToPaystack()" style="width:100%;background:#1db954;color:#000;border:none;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;letter-spacing:.2px">Continue</button>
@@ -578,6 +712,8 @@ document.addEventListener('click', function(e){
       <button onclick="payWithPaystack()" style="width:100%;margin-top:12px;background:#011c33;color:#fff;border:none;padding:14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px">Pay with Paystack — Card / Bank / USSD</button>
       <p style="font-size:11px;color:#666;text-align:center;margin-top:10px">You pay exact plan price. We pay Paystack fee. Payment verifies before access.</p>
     </div>
+    <button type="button" onclick="checkMyPayment()" style="width:100%;margin-top:10px;background:transparent;border:1px solid #d5dbe3;color:#145b3b;padding:11px;border-radius:10px;font-weight:700;cursor:pointer">Already paid? Check my payment</button>
+    <p style="font-size:11px;color:#666;text-align:center;margin:9px 0 0">You pay the displayed plan price. Payment is verified before access is activated.</p>
     <div id="pdMsg" style="font-size:12px;color:#d32f2f;margin-top:10px;text-align:center"></div>
   </div>
 </div>
@@ -852,14 +988,14 @@ window.payWithPaystack = async function(){
         const plans=document.getElementById('plans'); if(plans) plans.style.display='none';
         const ai=document.getElementById('ai'); if(ai){ ai.style.display='block'; ai.style.border='2px solid #1db954'; ai.style.borderRadius='16px'; }
         // Show paid flow banner
-        const rules = {BANGER:'1 slip, max 10 games, 2.00–50.00 odds', QUICK:'2 slips, max 10 games, 1.50–5.00 odds', DAILY:'3 slips, max 15 games, 2.00–3.00 target', TRY_AM:'3 slips daily, 9 total over 3 days, max 20 games, 2.00–10.00 odds', SHARP:'5 slips daily, 35 total over 7 days, max 30 games, 2.00–20.00 odds', BABA:'10 slips daily, 300 total over 30 days, max 50 games, 2.00–50.00 odds'};
+        const rules = {BANGER:'1 slip, max 20 selections, combined odds target 1.00–100.00', QUICK:'2 daily slips: automatic SAFE 2.00–3.00 (max 7 selections) + 1 additional at 1.00–100.00', DAILY:'3 daily slips: automatic SAFE 2.00–3.00 (max 7 selections) + 2 additional at 1.00–100.00', TRY_AM:'3 daily slips: automatic SAFE 2.00–3.00 (max 7 selections) + 2 additional at 1.00–100.00; 9 total over 3 days', SHARP:'5 daily slips: automatic SAFE 2.00–3.00 (max 7 selections) + 4 additional at 1.00–100.00; 35 total over 7 days', BABA:'10 daily slips: automatic SAFE 2.00–3.00 (max 7 selections) + 9 additional at 1.00–100.00; 300 total over 30 days'};
         const bannerId='paidFlowBanner';
         let banner=document.getElementById(bannerId);
         if(!banner){
           banner=document.createElement('div'); banner.id=bannerId; banner.className='paidFlowBanner'; banner.style.cssText='background:#0b1729;border:2px solid #1db954;border-radius:14px;padding:16px;margin:14px 0;color:#fff';
           const aiEl=document.getElementById('ai'); if(aiEl && aiEl.parentNode) aiEl.parentNode.insertBefore(banner, aiEl);
         }
-        if(banner) banner.innerHTML='<div style="font-weight:800">✅ '+d.subscription.plan+' Active — '+(rules[d.subscription.plan]||'')+'</div><div style="font-size:12px;color:#a8f0c6;margin-top:6px">FREE slip dey on top. Your paid plan dey below. Ask below wetin you want.</div><div style="font-size:12px;color:#cbd5e1;margin-top:6px">Remaining slips: '+(d.subscription.slips_left||0)+' | Daily left: '+(d.subscription.daily_slips_left||0)+' | Payment ID: '+(d.subscription.payment_id||'')+'</div>';
+        if(banner) banner.innerHTML='<div style="font-weight:800">✅ '+d.subscription.plan+' Active — '+(rules[d.subscription.plan]||'')+'</div><div style="font-size:12px;color:#a8f0c6;margin-top:6px">Your FREE selection remains available above. Your paid subscription details are shown below.</div><div style="font-size:12px;color:#cbd5e1;margin-top:6px">Remaining slips: '+(d.subscription.slips_left||0)+' | Daily left: '+(d.subscription.daily_slips_left||0)+' | Payment ID: '+(d.subscription.payment_id||'')+'</div>';
       } else {
         window.__serverExpiresAt=null;
         const box=document.getElementById('subCountdownBox'); if(box) box.style.display='none';
@@ -908,25 +1044,357 @@ window.payWithPaystack = async function(){
 })();
 </script>
 
-<!-- Ensure Payment Details Modal exists with required fields -->
-<div id="payDetailsModal" style="display:none">
-  <div class="modal-card">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3>Payment Details</h3>
-      <button onclick="closePayDetails()" style="background:none;border:0;color:#9aa9c2;font-size:20px;cursor:pointer">×</button>
-    </div>
-    <div class="detail-row"><span>Amount</span><span id="pdAmount">—</span></div>
-    <div class="detail-row"><span>Transaction ID</span><span id="pdTxnId">—</span></div>
-    <div class="detail-row"><span>Plan</span><span id="pdPlan">—</span></div>
-    <div id="pdMethodBox" style="display:none;margin-top:12px">
-      <button onclick="payWithPaystack()" style="width:100%;background:#1db954;color:#000;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer">Pay with Paystack</button>
-    </div>
-    <button id="pdContinueBtn" onclick="continueToPaystack()" style="width:100%;margin-top:12px;background:#fff;color:#000;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer">Continue</button>
-    <button onclick="checkMyPayment()" style="width:100%;margin-top:10px;background:transparent;border:1px solid #273752;color:#a8f0c6;padding:10px;border-radius:10px;font-weight:700;cursor:pointer">I don already pay — Check my payment</button>
-    <div id="pdMsg" style="font-size:13px;color:#cbd5e1;margin-top:10px;text-align:center;min-height:18px"></div>
-    <div style="font-size:11px;color:#9aa9c2;margin-top:8px;text-align:center">Merchant pays Paystack fee. You pay exact plan price. Payment ID na YYYYMMDDHHMMSS format for support.</div>
-  </div>
-</div>
-<div id="subCountdownBox" class="sub-countdown">⏳ Your paid access ends in: <span id="subCountdown">--:--:--</span> — <span id="accountExpiry"></span></div>
+<!-- Duplicate payment modal and countdown removed; the primary elements above are retained. -->
+
+
+<script>
+// V193 Post-Payment Automatic Dashboard Transition + Expiry + Upgrade System
+let __currentSub = null;
+let __pendingSubs = [];
+
+function showPaymentSuccess(){
+  const banner=document.getElementById('paymentSuccessBanner');
+  if(banner){ banner.classList.add('show'); banner.style.display='block'; banner.scrollIntoView({behavior:'smooth', block:'center'}); }
+  // Play sound if available
+  try{ const a=new Audio(); }catch(e){}
+}
+
+function hidePaymentSuccess(){
+  const banner=document.getElementById('paymentSuccessBanner');
+  if(banner){ banner.classList.remove('show'); setTimeout(()=>{ banner.style.display='none'; }, 400); }
+}
+
+function showExpiredScreen(prevPlan, expiryDate){
+  const screen=document.getElementById('expiredScreen');
+  const prevEl=document.getElementById('expPrevPlan');
+  const expEl=document.getElementById('expExpiryDate');
+  if(prevEl) prevEl.textContent=prevPlan||'Unknown';
+  if(expEl) expEl.textContent=expiryDate? new Date(expiryDate).toLocaleString('en-NG',{timeZone:'Africa/Lagos',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '-';
+  if(screen){ screen.classList.add('show'); screen.style.display='block'; }
+  // Hide subscriber dashboard, show pricing
+  const plans=document.getElementById('plans');
+  if(plans) plans.style.display='block';
+  const manage=document.getElementById('manageSubscription');
+  if(manage) manage.style.display='none';
+  // Keep FREE slip visible
+  const freeSec=document.getElementById('freeSlipSection');
+  if(freeSec) freeSec.style.display='block';
+}
+
+function hideExpiredScreen(){
+  const screen=document.getElementById('expiredScreen');
+  if(screen){ screen.classList.remove('show'); screen.style.display='none'; }
+}
+
+async function refreshManageSubscription(){
+  try{
+    let token=''; try{ if(typeof sb!=='undefined'&&sb.auth){ const s=await sb.auth.getSession(); token=s?.data?.session?.access_token||''; } }catch(e){}
+    if(!token) return;
+    const r=await fetch(API_BASE+'?endpoint=manage-subscription',{headers:{Authorization:'Bearer '+token}});
+    const d=await r.json();
+    if(!d.ok) return;
+    __currentSub=d.current||null;
+    __pendingSubs=d.pending||[];
+    const currentPlanEl=document.getElementById('msCurrentPlan');
+    const expiryEl=document.getElementById('msExpiry');
+    const allowanceEl=document.getElementById('msAllowance');
+    const countdownEl=document.getElementById('msCountdown');
+    const benefitsEl=document.getElementById('msBenefits');
+    const manageSec=document.getElementById('manageSubscription');
+
+    if(d.current){
+      hideExpiredScreen();
+      if(manageSec) manageSec.style.display='block';
+      if(currentPlanEl) currentPlanEl.textContent=d.current.plan+' — ACTIVE';
+      if(expiryEl) expiryEl.textContent='Expires: '+new Date(d.current.expires_at).toLocaleString('en-NG',{timeZone:'Africa/Lagos'})+' | Status: '+d.current.status;
+      if(allowanceEl) allowanceEl.textContent=`Daily: ${d.current.daily_slips_left} | Total: ${d.current.slips_left} | Plan: ${d.current.plan}`;
+      if(countdownEl && d.current.expires_at){
+        const exp=new Date(d.current.expires_at).getTime();
+        const diff=exp-Date.now();
+        if(diff<=0){
+          countdownEl.textContent='EXPIRED';
+          showExpiredScreen(d.current.plan, d.current.expires_at);
+        } else {
+          const h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
+          const day=Math.floor(h/24);
+          countdownEl.textContent=(day>0?day+'d ':'')+String(h%24).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' WAT';
+        }
+      }
+      // Benefits per plan
+      if(benefitsEl){
+        const rules={
+          'BANGER':'ONE BANGER BET — 1 slip daily, max 20 selections, 1.00–100.00 combined, No AI',
+          'QUICK WIN':'2 slips daily: 1 automatic SAFE 2.00–3.00 (max 7 selections) + 1 additional 1.00–100.00, max 10 selections, No AI',
+          'DAILY HUSTLE':'3 slips daily: 1 automatic SAFE 2.00–3.00 (max 7) + 2 additional 1.00–100.00, max 15, 1 AI/day',
+          'TRY AM':'3 slips daily: 1 SAFE +2 additional, 9 total over 3 days, max 20, 2 AI/day',
+          'SHARP GUY':'5 slips daily: 1 SAFE +4 additional, 35 total over 7 days, max 30, 5 AI/day',
+          'BABA NLA':'10 slips daily: 1 SAFE +9 additional, 300 total over 30 days, max 50, Unlimited AI* (*abuse protection)'
+        };
+        benefitsEl.innerHTML='<b>Your Benefits:</b><br>'+(rules[d.current.plan]||d.current.plan);
+      }
+    } else {
+      // No active sub - check if expired
+      if(d.lastExpired){
+        showExpiredScreen(d.lastExpired.plan, d.lastExpired.expires_at);
+      } else {
+        hideExpiredScreen();
+      }
+      if(manageSec) manageSec.style.display='none';
+      if(currentPlanEl) currentPlanEl.textContent='No active subscription';
+      if(expiryEl) expiryEl.textContent='Status: FREE — Shared daily slip 1.50–2.00 only';
+      if(allowanceEl) allowanceEl.textContent='Upgrade to access premium slips and AI';
+      if(benefitsEl) benefitsEl.textContent='FREE: One shared daily slip 1.50–2.00, login required, midnight WAT reset';
+    }
+
+    // Pending
+    const pendingBox=document.getElementById('msPendingBox');
+    const pendingDetails=document.getElementById('msPendingDetails');
+    if(d.pending && d.pending.length){
+      if(pendingBox) pendingBox.style.display='block';
+      if(pendingDetails){
+        let html='';
+        for(const p of d.pending){
+          html+=`<div style="margin-bottom:10px;padding:8px;background:#0b1729;border-radius:8px"><b>${p.selected_plan}</b> — ${p.type} — Scheduled: ${new Date(p.scheduled_activation).toLocaleString('en-NG',{timeZone:'Africa/Lagos'})} — Expiry: ${new Date(p.new_expiry).toLocaleString('en-NG',{timeZone:'Africa/Lagos'})} — Status: ${p.status} — Ref: ${p.reference}</div>`;
+        }
+        pendingDetails.innerHTML=html;
+      }
+    } else {
+      if(pendingBox) pendingBox.style.display='none';
+    }
+  }catch(e){ console.warn('manage refresh failed', e.message); }
+}
+
+let __upgradeCalc=null;
+let __upgradeType='immediate';
+
+function openUpgradeModal(type){
+  __upgradeType=type||'immediate';
+  const modal=document.getElementById('upgradeModal');
+  const title=document.getElementById('upgradeModalTitle');
+  if(title){
+    if(type==='immediate') title.textContent='⬆️ Upgrade Now — Immediate';
+    else if(type==='scheduled') title.textContent='📅 Schedule New Plan — After Expiry';
+    else if(type==='renewal') title.textContent='🔄 Renew Current Plan';
+    else title.textContent='Manage Subscription';
+  }
+  if(modal){ modal.style.display='flex'; }
+  // Reset
+  document.getElementById('upgradeBreakdown').style.display='none';
+  document.getElementById('upgradeConfirmBox').style.display='none';
+  document.getElementById('upgradeMsg').textContent='';
+}
+
+function closeUpgradeModal(){
+  const modal=document.getElementById('upgradeModal');
+  if(modal) modal.style.display='none';
+  __upgradeCalc=null;
+}
+
+async function calculateUpgrade(){
+  const planSelect=document.getElementById('upgradePlanSelect');
+  const breakdownEl=document.getElementById('upgradeBreakdown');
+  const msgEl=document.getElementById('upgradeMsg');
+  if(!planSelect) return;
+  const newPlan=planSelect.value;
+  if(!newPlan){ msgEl.textContent='Select a plan'; return; }
+  breakdownEl.style.display='none';
+  breakdownEl.innerHTML='Calculating...';
+  msgEl.textContent='';
+  try{
+    let token=''; try{ if(typeof sb!=='undefined'&&sb.auth){ const s=await sb.auth.getSession(); token=s?.data?.session?.access_token||''; } }catch(e){}
+    const r=await fetch(API_BASE+'?endpoint=upgrade-calc',{
+      method:'POST',
+      headers:{'Content-Type':'application/json', Authorization:'Bearer '+token},
+      body: JSON.stringify({newPlan, type: __upgradeType})
+    });
+    const d=await r.json();
+    if(!d.ok) throw new Error(d.error||'Calculation failed');
+    __upgradeCalc=d.calculation;
+    let html=`<b>Current Plan:</b> ${d.calculation.currentPlan||'None (Expired/FREE)'}<br>`;
+    html+=`<b>Selected Plan:</b> ${d.calculation.selectedPlan}<br>`;
+    html+=`<b>Type:</b> ${d.calculation.type} ${d.calculation.isUpgrade?'(Upgrade)':''} ${d.calculation.isDowngrade?'(Downgrade - scheduled after expiry recommended)':''} ${d.calculation.isRenewal?'(Renewal)':''}<br>`;
+    html+=`<b>Credit Applied:</b> NGN ${d.calculation.creditApplied}<br>`;
+    html+=`<b>Amount Payable:</b> <span style="color:#1db954;font-weight:800">NGN ${d.calculation.amountPayable}</span><br>`;
+    html+=`<b>Activation Date:</b> ${new Date(d.calculation.activationDate).toLocaleString('en-NG',{timeZone:'Africa/Lagos'})}<br>`;
+    html+=`<b>New Expiry Date:</b> ${new Date(d.calculation.newExpiryDate).toLocaleString('en-NG',{timeZone:'Africa/Lagos'})}<br>`;
+    html+=`<hr style="margin:10px 0;border:none;border-top:1px dashed #ccc">`;
+    html+=`<b>Breakdown:</b><br><span style="font-size:11px">${d.calculation.upgradePriceBreakdown}</span><br>`;
+    html+=`<span style="font-size:10px;color:#666">Formula: ${d.calculation.proRataFormula}</span>`;
+    breakdownEl.innerHTML=html;
+    breakdownEl.style.display='block';
+
+    // Confirmation summary
+    const confirmDetails=document.getElementById('upgradeConfirmDetails');
+    const confirmBox=document.getElementById('upgradeConfirmBox');
+    if(confirmDetails){
+      confirmDetails.innerHTML=`
+        Current: ${d.calculation.currentPlan||'FREE/Expired'}<br>
+        Selected: ${d.calculation.selectedPlan}<br>
+        Type: ${d.calculation.type}<br>
+        Amount Payable: NGN ${d.calculation.amountPayable}<br>
+        Credit: NGN ${d.calculation.creditApplied}<br>
+        Activation: ${new Date(d.calculation.activationDate).toLocaleString('en-NG',{timeZone:'Africa/Lagos'})}<br>
+        New Expiry: ${new Date(d.calculation.newExpiryDate).toLocaleString('en-NG',{timeZone:'Africa/Lagos'})}
+      `;
+    }
+    if(confirmBox) confirmBox.style.display='block';
+  }catch(e){
+    msgEl.textContent=e.message;
+    breakdownEl.style.display='none';
+  }
+}
+
+async function confirmUpgradePayment(){
+  const msgEl=document.getElementById('upgradeMsg');
+  if(!__upgradeCalc){ msgEl.textContent='Calculate first'; return; }
+  const newPlan=__upgradeCalc.selectedPlan;
+  const type=__upgradeCalc.type;
+  // Close upgrade modal, open payment details modal
+  closeUpgradeModal();
+  // Use existing buyPlan flow but with upgrade type
+  // Store upgrade info for paystack init
+  window.__pendingUpgrade={newPlan, type, calc: __upgradeCalc};
+  // Trigger buyPlan with new plan
+  if(typeof buyPlan==='function'){
+    // Override to include upgrade meta
+    const originalBuyPlan=window.buyPlan;
+    // We will call paystack-init with upgrade flag via custom function
+    try{
+      let token=''; try{ if(typeof sb!=='undefined'&&sb.auth){ const s=await sb.auth.getSession(); token=s?.data?.session?.access_token||''; } }catch(e){}
+      // First get payment details modal
+      if(typeof showPayDetails==='function'){
+        showPayDetails(newPlan, __upgradeCalc.amountPayable);
+      } else {
+        // Direct paystack init
+        const r=await fetch(API_BASE+'?endpoint=paystack-init',{
+          method:'POST',
+          headers:{'Content-Type':'application/json', Authorization:'Bearer '+token},
+          body: JSON.stringify({plan: newPlan, upgradeType: type, credit: __upgradeCalc.creditApplied})
+        });
+        const d=await r.json();
+        if(!d.ok) throw new Error(d.error||'Paystack init failed');
+        // Show paystack
+        if(window.PaystackPop && d.publicKey){
+          const handler=PaystackPop.setup({
+            key: d.publicKey,
+            email: d.email,
+            amount: d.amount*100,
+            ref: d.reference,
+            callback: function(p){ handlePaymentSuccess(p, type, newPlan, __upgradeCalc); },
+            onClose: function(){}
+          });
+          handler.openIframe();
+        }
+      }
+    }catch(e){ msgEl.textContent=e.message; }
+  }
+}
+
+function handlePaymentSuccess(payment, upgradeType, newPlan, calc){
+  // Called after Paystack success - show green banner, wait 1.2s, refresh
+  showPaymentSuccess();
+  // Close modals
+  const payModal=document.getElementById('payDetailsModal');
+  if(payModal) payModal.style.display='none';
+  closeUpgradeModal();
+  // Wait 1.2s exactly then refresh from backend
+  setTimeout(async ()=>{
+    try{
+      let token=''; try{ if(typeof sb!=='undefined'&&sb.auth){ const s=await sb.auth.getSession(); token=s?.data?.session?.access_token||''; } }catch(e){}
+      const ref=(payment&&payment.reference)||'';
+      if(ref){
+        // Verify
+        const vr=await fetch(API_BASE+'?endpoint=paystack-verify',{
+          method:'POST',
+          headers:{'Content-Type':'application/json', Authorization:'Bearer '+token},
+          body: JSON.stringify({reference: ref})
+        });
+        const vd=await vr.json();
+        if(!vd.ok && !vd.alreadyVerified){
+          document.getElementById('paymentSuccessBanner').innerHTML='<h3 style="color:#ff9a9a">⚠️ Verification Pending</h3><p>Payment received, verification in progress. Use "I already paid — Check my payment" if not active in 2 minutes.</p>';
+          return;
+        }
+        // If upgrade scheduled type, store pending
+        if(upgradeType==='scheduled' || upgradeType==='downgrade' || upgradeType==='renewal'){
+          try{
+            await fetch(API_BASE+'?endpoint=schedule-plan',{
+              method:'POST',
+              headers:{'Content-Type':'application/json', Authorization:'Bearer '+token},
+              body: JSON.stringify({newPlan, type: upgradeType, reference: ref})
+            });
+          }catch(e){}
+        }
+      }
+      // Refresh subscription state from backend - source of truth
+      await syncServerCountdown();
+      await refreshUser();
+      await refreshManageSubscription();
+      // Hide pricing page for active subscribers
+      const plans=document.getElementById('plans');
+      if(plans){
+        // Check if active sub exists
+        let token2=''; try{ if(typeof sb!=='undefined'&&sb.auth){ const s=await sb.auth.getSession(); token2=s?.data?.session?.access_token||''; } }catch(e){}
+        const mr=await fetch(API_BASE+'?endpoint=me',{headers:{Authorization:'Bearer '+token2}});
+        const md=await mr.json();
+        if(md.subscription && md.subscription.plan!=='FREE'){
+          plans.style.display='none';
+        }
+      }
+      // Show subscriber dashboard
+      const ai=document.getElementById('ai');
+      if(ai){ ai.style.display='block'; ai.style.border='2px solid #1db954'; }
+      const manage=document.getElementById('manageSubscription');
+      if(manage) manage.style.display='block';
+      hidePaymentSuccess();
+      // Show expiry countdown actual from backend
+      // SAFE slip will be auto retrieved in me endpoint
+      // Scroll to dashboard
+      document.getElementById('manageSubscription')?.scrollIntoView({behavior:'smooth'});
+    }catch(e){
+      console.warn('post-payment refresh failed', e.message);
+    }
+  }, 1200);
+}
+
+// Override original paystack success to use new flow
+window.__originalVerifyPaystack=window.verifyPaystackPayment;
+window.verifyPaystackPayment=async function(ref, isAuto){
+  try{
+    showPaymentSuccess();
+    setTimeout(async ()=>{
+      try{
+        let token=''; try{ if(typeof sb!=='undefined'&&sb.auth){ const s=await sb.auth.getSession(); token=s?.data?.session?.access_token||''; } }catch(e){}
+        const r=await fetch(API_BASE+'?endpoint=paystack-verify',{
+          method:'POST',
+          headers:{'Content-Type':'application/json', Authorization:'Bearer '+token},
+          body: JSON.stringify({reference: ref})
+        });
+        const d=await r.json();
+        if(!d.ok && !d.alreadyVerified){
+          if(!isAuto) alert('Verification failed: '+(d.error||'Try "I already paid"'));
+          hidePaymentSuccess();
+          return;
+        }
+        hidePaymentSuccess();
+        await syncServerCountdown();
+        await refreshUser();
+        await refreshManageSubscription();
+        const plans=document.getElementById('plans');
+        if(plans && d.plan && d.plan!=='FREE') plans.style.display='none';
+        document.getElementById('manageSubscription')?.scrollIntoView({behavior:'smooth'});
+      }catch(e){ hidePaymentSuccess(); }
+    }, 1200);
+  }catch(e){}
+}
+
+// Expiry check every 30s
+setInterval(async ()=>{
+  await refreshManageSubscription();
+}, 30000);
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  setTimeout(refreshManageSubscription, 1500);
+});
+</script>
 
 </body></html>
