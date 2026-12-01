@@ -591,7 +591,7 @@ window.getAuthToken = window.getAuthToken || getAuthTokenSafe;
 let selectedDay="today",selectedSport="ALL",session=null,currentProfile=null,usage=null,activeSubscription=null;
 const plans=[
 {id:"FREE",name:"FREE",price:0,desc:"Try the daily shared selection before upgrading.",odds:"Target combined odds: 1.50–2.00",tag:"GET STARTED",features:["1 shared selection each day","Maximum 1 selection in the slip","Same daily slip for all members","Refreshes daily at 11:10 AM Nigeria time","AI Chat not included"],button:"Get free access"},
-{id:"BANGER",name:"BANGER",price:100,desc:"A single high-odds slip for a one-day run.",odds:"Target combined odds: 1.00–100.00",features:["1 slip for the day","Up to 20 selections","Valid for 1 day","No automatic SAFE slip","AI Chat not included"],button:"Choose BANGER"},
+{id:"BANGER",name:"BANGER",price:100,desc:"A single high-odds slip for a one-day run.",odds:"Target combined odds: 1.00–100.00",features:["1 slip for the day","Up to 10 selections","Valid for 1 day","No automatic SAFE slip","AI Chat not included"],button:"Choose BANGER"},
 {id:"QUICK",name:"QUICK WIN",price:200,desc:"A daily SAFE slip plus one additional slip.",odds:"SAFE: 2.00–3.00 · Additional: 1.00–100.00",features:["2 slips per day: 1 SAFE + 1 additional","SAFE slip: maximum 7 selections","Additional slip: up to 10 selections","Valid for 1 day","AI Chat not included"],button:"Choose QUICK WIN"},
 {id:"DAILY",name:"DAILY HUSTLE",price:300,desc:"More daily options, with access to AI assistance.",odds:"SAFE: 2.00–3.00 · Additional: 1.00–100.00",tag:"MOST POPULAR",popular:true,features:["3 slips per day: 1 SAFE + 2 additional","SAFE slip: maximum 7 selections","Additional slips: up to 15 selections each","1 AI Chat request per day","Valid for 1 day"],button:"Choose DAILY HUSTLE"},
 {id:"TRY_AM",name:"TRY AM",price:500,desc:"Three days of daily slips and more AI requests.",odds:"SAFE: 2.00–3.00 · Additional: 1.00–100.00",features:["3 slips per day: 1 SAFE + 2 additional","9 slips total over 3 days","Up to 20 selections per slip","2 AI Chat requests per day","Valid for 3 days"],button:"Choose TRY AM"},
@@ -1505,7 +1505,7 @@ async function refreshManageSubscription(){
       // Benefits per plan
       if(benefitsEl){
         const rules={
-          'BANGER':'ONE BANGER BET — 1 slip daily, max 20 selections, 1.00–100.00 combined, No AI',
+          'BANGER':'ONE BANGER BET — 1 slip daily, max 10 selections, 1.00–100.00 combined, No AI',
           'QUICK WIN':'2 slips daily: 1 automatic SAFE 2.00–3.00 (max 7 selections) + 1 additional 1.00–100.00, max 10 selections, No AI',
           'DAILY HUSTLE':'3 slips daily: 1 automatic SAFE 2.00–3.00 (max 7) + 2 additional 1.00–100.00, max 15, 1 AI/day',
           'TRY AM':'3 slips daily: 1 SAFE +2 additional, 9 total over 3 days, max 20, 2 AI/day',
