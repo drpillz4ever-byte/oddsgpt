@@ -33,7 +33,32 @@ function toast(m,bad=false){const t=$('toast');t.textContent=m;t.classList.toggl
 async function getToken(){const s=await sb.auth.getSession();return s.data.session?.access_token||''}
 async function call(ep,body,query=''){const tok=await getToken();if(!tok)throw Error('Please sign in again.');const r=await fetch(API+'?endpoint='+encodeURIComponent(ep)+query,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:body?JSON.stringify(body):undefined});let d={};try{d=await r.json()}catch(e){}if(!r.ok||d.ok===false)throw Error(d.error||('Request failed '+r.status));return d}
 async function validateAdmin(){const d=await call('admin-system');return d}
-async function doAdminLogin(){const b=$('loginBtn');b.disabled=true;$('loginRes').textContent='Verifying credentials and administrator access…';try{const r=await sb.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPass').value});if(r.error)throw r.error;await validateAdmin();enterApp(r.data.user.email);await loadStats()}catch(e){await sb.auth.signOut();$('loginRes').innerHTML='<span class="badtext">'+esc(e.message)+'</span>'}finally{b.disabled=false}}
+async function doAdminLogin(){
+  const b=$('loginBtn');b.disabled=true;
+  $('loginRes').textContent='Verifying your account and administrator permission…';
+  try{
+    const email=$('adminEmail').value.trim().toLowerCase();
+    const password=$('adminPass').value;
+    if(!email||!password)throw new Error('Enter your administrator email and password.');
+    // Use the same backend Auth REST path as the main site. This avoids admin
+    // login depending on the browser SDK/CDN's separate in-memory session.
+    const response=await fetch(API+'?endpoint=auth-login',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,password})
+    });
+    const data=await response.json().catch(()=>({ok:false,error:'The authentication server returned an unreadable response.'}));
+    if(!response.ok||!data.ok||!data.access_token)throw new Error(data.error||'Could not sign in.');
+    const sessionResult=await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token||''});
+    if(sessionResult.error)throw sessionResult.error;
+    await validateAdmin();
+    enterApp(data.user?.email||email);
+    $('loginRes').textContent='';
+    await loadStats();
+  }catch(e){
+    try{await sb.auth.signOut({scope:'local'});}catch(_){}
+    $('loginRes').innerHTML='<span class="badtext">'+esc(e.message||'Administrator sign-in failed.')+'</span>';
+  }finally{b.disabled=false}
+}
 function enterApp(email){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');$('adminEmailShow').textContent=email}
 async function doAdminLogout(){await sb.auth.signOut();location.reload()}
 async function checkLogin(){const s=await sb.auth.getSession();if(!s.data.session)return;try{await validateAdmin();enterApp(s.data.session.user.email);await loadStats()}catch(e){await sb.auth.signOut();$('loginRes').textContent=e.message}}
