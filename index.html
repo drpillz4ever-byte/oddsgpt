@@ -786,23 +786,37 @@ async function loadFreeGames(){
     }
 
     const baseUrl = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
-    const response = await fetch(baseUrl + '?endpoint=free-slip', {
-      headers: { Authorization: 'Bearer ' + sess.access_token },
-      cache: 'no-store'
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    let response;
+    try {
+      response = await fetch(baseUrl + '?endpoint=free-slip', {
+        headers: { Authorization: 'Bearer ' + sess.access_token },
+        cache: 'no-store',
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
 
     let data = {};
     try { data = await response.json(); } catch (_) {}
 
     if (!response.ok || !data || data.ok === false) {
       const message = data && data.code === 'FREE_SLIP_DATABASE_ERROR'
-        ? 'We could not read today’s FREE selection from the database. The selection will appear here once the daily record is available.'
+        ? 'We could not read today’s FREE selection from the database. Please try again shortly.'
         : (data && data.error) || 'No FREE selection has been published for today yet.';
       showMessage(message, '#ffd27a');
       return;
     }
 
-    let games = data.games;
+    // The backend returns the published selections inside data.slip.games.
+    // Accept the older top-level data.games shape as well for compatibility.
+    if (data.hasSlip === false) {
+      showMessage(data.message || 'No FREE selection has been published for today yet.', '#ffd27a');
+      return;
+    }
+    let games = (data.slip && data.slip.games) || data.games;
     if (typeof games === 'string') {
       try { games = JSON.parse(games); } catch (_) { games = []; }
     }
