@@ -754,12 +754,33 @@ async function loadFreeGames(){
 
   try {
     let sess = null;
+    // First use the Supabase-managed session when available.
     if (typeof sb !== 'undefined' && sb.auth) {
-      const result = await sb.auth.getSession();
-      sess = result && result.data && result.data.session;
+      try {
+        const result = await sb.auth.getSession();
+        sess = result && result.data && result.data.session;
+      } catch (sessionError) {
+        console.warn('[FREE SLIP] Supabase session lookup failed; checking saved login session.', sessionError);
+      }
     }
 
-    if (!sess) {
+    // The site's backend login flow also saves its bearer token in these
+    // keys. The navigation can recognise that login while Supabase's own
+    // getSession() remains empty, which previously caused a false login prompt.
+    if (!sess || !sess.access_token) {
+      try {
+        const savedSession = JSON.parse(localStorage.getItem('oddsgpt_session') || 'null');
+        const savedToken = (savedSession && savedSession.access_token)
+          || localStorage.getItem('sb-access-token')
+          || '';
+        if (savedToken) sess = Object.assign({}, savedSession || {}, { access_token: savedToken });
+      } catch (storageError) {
+        const savedToken = localStorage.getItem('sb-access-token') || '';
+        if (savedToken) sess = { access_token: savedToken };
+      }
+    }
+
+    if (!sess || !sess.access_token) {
       list.innerHTML = '<p style="font-size:13px;color:#c5d1e2">Log in to view today’s shared FREE selection.</p><button type="button" onclick="showModal(\'login\')" style="background:#a8f0c6;color:#082017;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer">Log in to view FREE selection</button>';
       return;
     }
