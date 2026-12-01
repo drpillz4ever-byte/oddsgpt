@@ -1252,6 +1252,37 @@ window.payWithPaystack = async function(){
     const msg=document.getElementById('pdMsg'); if(msg) msg.textContent='Ready to pay with Paystack — click below.';
   };
 
+  // Payment auth must use the same bearer token issued by the backend login flow.
+  // Prefer its saved token; refresh it once if the API says the session expired.
+  async function getPaymentToken(forceRefresh){
+    try{
+      if(forceRefresh && typeof sb!=='undefined' && sb?.auth){
+        const refreshed=await sb.auth.refreshSession();
+        const fresh=refreshed?.data?.session?.access_token;
+        if(fresh){
+          try{
+            const saved=JSON.parse(localStorage.getItem('oddsgpt_session')||'{}');
+            saved.access_token=fresh;
+            if(refreshed.data.session.refresh_token)saved.refresh_token=refreshed.data.session.refresh_token;
+            localStorage.setItem('oddsgpt_session',JSON.stringify(saved));
+            localStorage.setItem('sb-access-token',fresh);
+            if(saved.refresh_token)localStorage.setItem('sb-refresh-token',saved.refresh_token);
+          }catch(e){}
+          return fresh;
+        }
+      }
+      const saved=JSON.parse(localStorage.getItem('oddsgpt_session')||'null');
+      const stored=(saved&&saved.access_token)||localStorage.getItem('sb-access-token')||'';
+      if(stored)return stored;
+      if(typeof sb!=='undefined'&&sb?.auth){
+        const current=await sb.auth.getSession();
+        return current?.data?.session?.access_token||'';
+      }
+    }catch(e){}
+    return '';
+  }
+  window.getPaymentToken=getPaymentToken;
+
   // Recovery button
   window.checkMyPayment = async function(){
     const msg=document.getElementById('pdMsg'); if(msg) msg.textContent='Checking your payment...';
@@ -1288,14 +1319,25 @@ window.payWithPaystack = async function(){
     if(!data){ const msg=document.getElementById('pdMsg'); if(msg) msg.textContent='Please select a plan again.'; return; }
     const msg=document.getElementById('pdMsg'); if(msg) msg.textContent='Creating Paystack transaction...';
     try{
-      const active=await getActiveOddsSession();
-      const token=active?.access_token||'';
-      const email=active?.user?.email||localStorage.getItem('oddsgpt_user_email')||'';
-      if(!token){ if(msg) msg.textContent='Your login session could not be restored. Please log in again, then retry payment.'; return; }
-      const r = await fetch(API_BASE+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json', Authorization:'Bearer '+token}, body: JSON.stringify({plan:data.plan, txnId:data.txnId, transactionId:data.transactionId})});
-      const txt = await r.text();
-      let d; try{ d=JSON.parse(txt); }catch(e){ d={ok:false, error:txt.slice(0,300)}; }
-      if(!r.ok || !d.ok){ if(msg) msg.textContent = d.error||'Paystack init failed'; return; }
+      let token=await getPaymentToken(false);
+      const savedUser=(()=>{try{return JSON.parse(localStorage.getItem('oddsgpt_session')||'null')?.user||null}catch(e){return null}})();
+      const email=savedUser?.email||localStorage.getItem('oddsgpt_user_email')||'';
+      if(!token){ if(msg) msg.textContent='Your login session is missing. Please log in again, then retry payment.'; return; }
+      const initBody=JSON.stringify({plan:data.plan, txnId:data.txnId, transactionId:data.transactionId});
+      let r=await fetch(API_BASE+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:initBody});
+      let txt=await r.text();
+      let d; try{d=JSON.parse(txt)}catch(e){d={ok:false,error:txt.slice(0,300)}}
+      if(r.status===401){
+        token=await getPaymentToken(true);
+        if(token){
+          r=await fetch(API_BASE+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:initBody});
+          txt=await r.text();try{d=JSON.parse(txt)}catch(e){d={ok:false,error:txt.slice(0,300)}}
+        }
+      }
+      if(!r.ok||!d.ok){
+        if(msg)msg.textContent=r.status===401?'Your login session has expired. Please log out, log in again, and retry payment.':(d.error||'Paystack init failed');
+        return;
+      }
       // Save reference for recovery
       try{ sessionStorage.setItem('oddsgpt_last_reference:'+String(email||'').toLowerCase(), d.reference); sessionStorage.setItem('oddsgpt_last_txn:'+String(email||'').toLowerCase(), data.txnId||''); }catch(e){}
       if(msg) msg.textContent='Opening Paystack...';
@@ -1329,10 +1371,12 @@ window.payWithPaystack = async function(){
 
   window.verifyPaystackPayment = async function(reference, isRecovery){
     try{
-      let token=''; try{ if(typeof sb!=='undefined' && sb.auth){ const s=await sb.auth.getSession(); token=s?.data?.session?.access_token||''; } }catch(e){}
-      const base = API_BASE;
-      const r = await fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: JSON.stringify({reference:reference})});
-      const d = await r.json();
+      let token=await getPaymentToken(false);
+      const base=API_BASE;
+      const verifyBody=JSON.stringify({reference:reference});
+      let r=await fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:verifyBody});
+      if(r.status===401){token=await getPaymentToken(true);if(token)r=await fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:verifyBody});}
+      const d=await r.json();
       if(!d.ok){
         const msg=document.getElementById('pdMsg'); if(msg) msg.textContent='Verification failed: '+(d.error||'');
         if(!isRecovery) alert('Payment not verified: '+(d.error||''));
