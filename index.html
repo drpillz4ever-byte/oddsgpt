@@ -1255,31 +1255,45 @@ window.payWithPaystack = async function(){
   // Payment auth must use the same bearer token issued by the backend login flow.
   // Prefer its saved token; refresh it once if the API says the session expired.
   async function getPaymentToken(forceRefresh){
-    try{
-      if(forceRefresh && typeof sb!=='undefined' && sb?.auth){
-        const refreshed=await sb.auth.refreshSession();
-        const fresh=refreshed?.data?.session?.access_token;
-        if(fresh){
+    let saved=null;
+    try{saved=JSON.parse(localStorage.getItem('oddsgpt_session')||'null');}catch(e){}
+    const refresh=(saved&&saved.refresh_token)||localStorage.getItem('sb-refresh-token')||'';
+    const base=window.ODDSGPT_API_BASE||window.API_BASE||'https://oddsgpt-backend.vercel.app/api/index';
+    // Refresh proactively: the backend login flow stores tokens separately from
+    // the Supabase JS client's in-memory session, so sb.auth.refreshSession()
+    // alone is not reliable for this login path.
+    if(refresh){
+      try{
+        const response=await fetch(base+'?endpoint=auth-refresh',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({refresh_token:refresh})
+        });
+        const data=await response.json();
+        if(response.ok&&data.ok&&data.access_token){
+          const next={...(saved||{}),access_token:data.access_token,refresh_token:data.refresh_token||refresh,user:data.user||(saved&&saved.user)};
           try{
-            const saved=JSON.parse(localStorage.getItem('oddsgpt_session')||'{}');
-            saved.access_token=fresh;
-            if(refreshed.data.session.refresh_token)saved.refresh_token=refreshed.data.session.refresh_token;
-            localStorage.setItem('oddsgpt_session',JSON.stringify(saved));
-            localStorage.setItem('sb-access-token',fresh);
-            if(saved.refresh_token)localStorage.setItem('sb-refresh-token',saved.refresh_token);
+            localStorage.setItem('oddsgpt_session',JSON.stringify(next));
+            localStorage.setItem('sb-access-token',next.access_token);
+            localStorage.setItem('sb-refresh-token',next.refresh_token);
+            if(next.user?.email)localStorage.setItem('oddsgpt_user_email',next.user.email);
           }catch(e){}
-          return fresh;
+          try{if(typeof sb!=='undefined'&&sb?.auth&&next.refresh_token)await sb.auth.setSession({access_token:next.access_token,refresh_token:next.refresh_token});}catch(e){}
+          session=next;
+          return next.access_token;
         }
-      }
-      const saved=JSON.parse(localStorage.getItem('oddsgpt_session')||'null');
-      const stored=(saved&&saved.access_token)||localStorage.getItem('sb-access-token')||'';
-      if(stored)return stored;
+      }catch(e){console.warn('Backend session refresh failed:',e.message);}
+    }
+    // SDK session fallback for accounts authenticated directly through Supabase.
+    try{
       if(typeof sb!=='undefined'&&sb?.auth){
         const current=await sb.auth.getSession();
-        return current?.data?.session?.access_token||'';
+        const token=current?.data?.session?.access_token;
+        if(token)return token;
       }
     }catch(e){}
-    return '';
+    // Only use the stored access token as a last resort; the backend will reject
+    // it clearly if both access and refresh credentials have expired.
+    return (saved&&saved.access_token)||localStorage.getItem('sb-access-token')||'';
   }
   window.getPaymentToken=getPaymentToken;
 
