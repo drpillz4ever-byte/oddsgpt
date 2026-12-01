@@ -791,7 +791,7 @@ async function loadFreeGames(){
 
     const baseUrl = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
     let response = await fetch(baseUrl + '?endpoint=free-slip', {
-      headers: { Authorization: 'Bearer ' + sess.access_token },
+      headers: { Authorization: 'Bearer ' + sess.access_token, 'X-Refresh-Token': (function(){try{return (JSON.parse(localStorage.getItem('oddsgpt_session')||'null')||{}).refresh_token||localStorage.getItem('sb-refresh-token')||'';}catch(e){return localStorage.getItem('sb-refresh-token')||'';}})() },
       cache: 'no-store'
     });
     // If the saved access token has expired, refresh through the same shared
@@ -800,7 +800,7 @@ async function loadFreeGames(){
       const freshToken=await window.getPaymentToken(true);
       if(freshToken){
         sess={...(sess||{}),access_token:freshToken};
-        response=await fetch(baseUrl+'?endpoint=free-slip',{headers:{Authorization:'Bearer '+freshToken},cache:'no-store'});
+        response=await fetch(baseUrl+'?endpoint=free-slip',{headers:{Authorization:'Bearer '+freshToken,'X-Refresh-Token':(function(){try{return (JSON.parse(localStorage.getItem('oddsgpt_session')||'null')||{}).refresh_token||localStorage.getItem('sb-refresh-token')||'';}catch(e){return localStorage.getItem('sb-refresh-token')||'';}})()},cache:'no-store'});
       }
     }
     let data = {};
@@ -1349,7 +1349,9 @@ window.payWithPaystack = async function(){
       const savedUser=(()=>{try{return JSON.parse(localStorage.getItem('oddsgpt_session')||'null')?.user||null}catch(e){return null}})();
       const email=savedUser?.email||localStorage.getItem('oddsgpt_user_email')||'';
       if(!token){ if(msg) msg.textContent='Your login session is missing. Please log in again, then retry payment.'; return; }
-      const initBody=JSON.stringify({plan:data.plan, txnId:data.txnId, transactionId:data.transactionId});
+      let savedAuth=null;try{savedAuth=JSON.parse(localStorage.getItem('oddsgpt_session')||'null');}catch(e){}
+      const refreshCredential=(savedAuth&&savedAuth.refresh_token)||localStorage.getItem('sb-refresh-token')||'';
+      const initBody=JSON.stringify({plan:data.plan,txnId:data.txnId,transactionId:data.transactionId,refresh_token:refreshCredential});
       let r=await fetch(API_BASE+'?endpoint=paystack-init',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:initBody});
       let txt=await r.text();
       let d; try{d=JSON.parse(txt)}catch(e){d={ok:false,error:txt.slice(0,300)}}
@@ -1399,7 +1401,9 @@ window.payWithPaystack = async function(){
     try{
       let token=await getPaymentToken(false);
       const base=API_BASE;
-      const verifyBody=JSON.stringify({reference:reference});
+      let savedAuth=null;try{savedAuth=JSON.parse(localStorage.getItem('oddsgpt_session')||'null');}catch(e){}
+      const refreshCredential=(savedAuth&&savedAuth.refresh_token)||localStorage.getItem('sb-refresh-token')||'';
+      const verifyBody=JSON.stringify({reference:reference,refresh_token:refreshCredential});
       let r=await fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:verifyBody});
       if(r.status===401){token=await getPaymentToken(true);if(token)r=await fetch(base+'?endpoint=paystack-verify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:verifyBody});}
       const d=await r.json();
