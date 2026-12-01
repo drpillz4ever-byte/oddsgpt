@@ -281,15 +281,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
   window.v199Forgot = async function(){
     var emailEl = document.getElementById('loginEmail');
     var email = emailEl ? emailEl.value.trim() : '';
-    if(!email){ showLoginMsg('Enter your email first, then click Forgot password.', 'error'); return; }
-    showLoginMsg('⏳ Sending password reset to '+email+'...', 'loading');
-    var apiBase = (typeof API_BASE!=='undefined' && API_BASE) ? API_BASE : 'https://oddsgpt-backend.vercel.app/api/index';
+    if(!email){ showLoginMsg('Enter your email in the login email field first.', 'error'); return; }
+    showLoginMsg('Sending secure password reset link…', 'loading');
     try{
-      var r = await fetch(apiBase + '?endpoint=auth-reset', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email:email})});
-      var d = await r.json();
-      if(d.ok) showLoginMsg('✅ Reset link sent to '+email+'. Check inbox + Spam. Click link, set new password, then login.', 'success');
-      else showLoginMsg('❌ Reset failed: '+(d.error||'unknown'), 'error');
-    }catch(e){ showLoginMsg('❌ Reset failed: '+e.message, 'error'); }
+      if(!window.supabaseClient || !window.supabaseClient.auth) throw new Error('Authentication service is unavailable. Please try again later.');
+      var result = await window.supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/?reset=true'});
+      if(result.error) throw result.error;
+      showLoginMsg('If this email is registered, a password reset link will arrive shortly. Check Inbox and Spam.', 'success');
+    }catch(e){ showLoginMsg('Password reset could not be started: '+(e.message||'Please try again.'), 'error'); }
   };
 
   // Hook Forgot password link if exists
@@ -734,7 +733,12 @@ async function buyPlan(plan){if(!session)return showModal("login");if(plan==="FR
 async function checkStatus(){const status=document.getElementById("status");try{const response=await fetch(`${API_BASE}?endpoint=status`);const data=await response.json();if(!response.ok)throw new Error(data.error||"API unavailable");window.__backendOk=true;status.classList.add("ok");status.innerHTML=`<span class="status-light"></span><span>Service connection active · Football provider ${data.footballKey?"configured":"not configured"} · Basketball provider ${data.basketballKey?"configured":"not configured"} · AI provider ${(data.geminiKey||data.groqKey)?"configured":"not configured"} · Paystack ${data.paystackKey?"configured":"not configured"}</span>`}catch(e){window.__backendOk=false;status.classList.remove("ok");status.innerHTML=`<span class="status-light"></span><span>Connecting to OddsGPT services...</span>`}}
 async function boot(){
   try{const saved=JSON.parse(localStorage.getItem("oddsgpt_session")||"null");if(saved?.access_token&&saved?.refresh_token&&sb?.auth){await sb.auth.setSession({access_token:saved.access_token,refresh_token:saved.refresh_token});}}catch(e){console.warn("Saved session restore skipped:",e.message);}
-  renderPlans();updateFreeUI();try{fetch((window.ODDSGPT_API_BASE||'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=warmup',{cache:'no-store'}).catch(function(){});}catch(e){}await checkStatus();await refreshUser();if(typeof loadFreeGames==='function')await loadFreeGames();if(sb?.auth)sb.auth.onAuthStateChange((_event,newSession)=>{session=newSession;setTimeout(async function(){await refreshUser();if(typeof loadFreeGames==='function')await loadFreeGames();},0)})}
+  renderPlans();updateFreeUI();try{fetch((window.ODDSGPT_API_BASE||'https://oddsgpt-backend.vercel.app/api/index')+'?endpoint=warmup',{cache:'no-store'}).catch(function(){});}catch(e){}await checkStatus();await refreshUser();if(typeof loadFreeGames==='function')await loadFreeGames();if(sb?.auth)sb.auth.onAuthStateChange((event,newSession)=>{session=newSession;if(event==='PASSWORD_RECOVERY'){showPasswordRecoveryForm()}setTimeout(async function(){await refreshUser();if(typeof loadFreeGames==='function')await loadFreeGames();},0)})}
+function showPasswordRecoveryForm(){
+  var modal=document.getElementById('passwordRecoveryModal');
+  if(!modal){modal=document.createElement('div');modal.id='passwordRecoveryModal';modal.className='modal open';modal.innerHTML='<div class="modal-box"><div class="modal-head"><h2>Set a new password</h2></div><p class="muted">Choose a new password for your OddsGPT account.</p><label class="field-label" for="recoveryPassword">New password</label><input class="input" id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"><label class="field-label" for="recoveryPasswordConfirm">Confirm new password</label><input class="input" id="recoveryPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Enter it again"><button class="btn btn-primary" id="saveRecoveryPassword" style="width:100%;margin-top:12px">Update password</button><div class="form-msg" id="recoveryPasswordMsg"></div></div>';document.body.appendChild(modal);modal.querySelector('#saveRecoveryPassword').addEventListener('click',async function(){var p=modal.querySelector('#recoveryPassword').value,p2=modal.querySelector('#recoveryPasswordConfirm').value,msg=modal.querySelector('#recoveryPasswordMsg');if(p.length<8){msg.textContent='Password must be at least 8 characters.';return}if(p!==p2){msg.textContent='Passwords do not match.';return}var btn=modal.querySelector('#saveRecoveryPassword');btn.disabled=true;msg.textContent='Updating password…';try{var result=await sb.auth.updateUser({password:p});if(result.error)throw result.error;msg.textContent='Password updated. You can now log in with your new password.';await sb.auth.signOut();setTimeout(function(){modal.remove();history.replaceState({},document.title,window.location.pathname);showModal('login')},1200)}catch(e){msg.textContent='Could not update password: '+e.message;btn.disabled=false}})}
+  modal.style.display='flex';modal.classList.add('open');
+}
 
 function getTodayWATKey(){try{var d=new Date();var p=new Intl.DateTimeFormat('en-NG',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Africa/Lagos'}).formatToParts(d);var y=p.find(x=>x.type==='year').value,m=p.find(x=>x.type==='month').value,day=p.find(x=>x.type==='day').value;return y+'-'+m+'-'+day;}catch(e){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}}
 function updateFreeUI(){var sec=document.getElementById('freeSlipSection');if(!sec)return;sec.style.display='block';var content=document.getElementById('freeSlipContent');if(content && !document.getElementById('freeGamesList')){content.innerHTML='<p><b>Today’s shared FREE slip</b> — the same published selection is available to eligible users and is refreshed daily.</p><div id="freeGamesList"></div>';}if(typeof loadFreeGames==='function') loadFreeGames();var freeCard=document.querySelector('.plan[data-plan="FREE"], .plan.free-card');var freeBtn=document.querySelector('[data-free-btn]');if(freeBtn){freeBtn.textContent='FREE Active — See slip below';freeBtn.disabled=true;freeBtn.style.opacity='.55';}}
