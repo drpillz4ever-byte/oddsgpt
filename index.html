@@ -790,11 +790,19 @@ async function loadFreeGames(){
     }
 
     const baseUrl = window.ODDSGPT_API_BASE || 'https://oddsgpt-backend.vercel.app/api/index';
-    const response = await fetch(baseUrl + '?endpoint=free-slip', {
+    let response = await fetch(baseUrl + '?endpoint=free-slip', {
       headers: { Authorization: 'Bearer ' + sess.access_token },
       cache: 'no-store'
     });
-
+    // If the saved access token has expired, refresh through the same shared
+    // resolver used by payment, then retry the FREE slip request once.
+    if(response.status===401 && typeof window.getPaymentToken==='function'){
+      const freshToken=await window.getPaymentToken(true);
+      if(freshToken){
+        sess={...(sess||{}),access_token:freshToken};
+        response=await fetch(baseUrl+'?endpoint=free-slip',{headers:{Authorization:'Bearer '+freshToken},cache:'no-store'});
+      }
+    }
     let data = {};
     try { data = await response.json(); } catch (_) {}
 
@@ -1257,42 +1265,46 @@ window.payWithPaystack = async function(){
   async function getPaymentToken(forceRefresh){
     let saved=null;
     try{saved=JSON.parse(localStorage.getItem('oddsgpt_session')||'null');}catch(e){}
-    const refresh=(saved&&saved.refresh_token)||localStorage.getItem('sb-refresh-token')||'';
+    let refresh=(saved&&saved.refresh_token)||localStorage.getItem('sb-refresh-token')||'';
     const base=window.ODDSGPT_API_BASE||window.API_BASE||'https://oddsgpt-backend.vercel.app/api/index';
-    // Refresh proactively: the backend login flow stores tokens separately from
-    // the Supabase JS client's in-memory session, so sb.auth.refreshSession()
-    // alone is not reliable for this login path.
+    // Backend-login sessions use the explicitly stored refresh token.
     if(refresh){
       try{
-        const response=await fetch(base+'?endpoint=auth-refresh',{
-          method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({refresh_token:refresh})
-        });
+        const response=await fetch(base+'?endpoint=auth-refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:refresh})});
         const data=await response.json();
         if(response.ok&&data.ok&&data.access_token){
           const next={...(saved||{}),access_token:data.access_token,refresh_token:data.refresh_token||refresh,user:data.user||(saved&&saved.user)};
-          try{
-            localStorage.setItem('oddsgpt_session',JSON.stringify(next));
-            localStorage.setItem('sb-access-token',next.access_token);
-            localStorage.setItem('sb-refresh-token',next.refresh_token);
-            if(next.user?.email)localStorage.setItem('oddsgpt_user_email',next.user.email);
-          }catch(e){}
+          try{localStorage.setItem('oddsgpt_session',JSON.stringify(next));localStorage.setItem('sb-access-token',next.access_token);localStorage.setItem('sb-refresh-token',next.refresh_token);if(next.user?.email)localStorage.setItem('oddsgpt_user_email',next.user.email);}catch(e){}
           try{if(typeof sb!=='undefined'&&sb?.auth&&next.refresh_token)await sb.auth.setSession({access_token:next.access_token,refresh_token:next.refresh_token});}catch(e){}
-          session=next;
-          return next.access_token;
+          session=next;return next.access_token;
         }
-      }catch(e){console.warn('Backend session refresh failed:',e.message);}
+      }catch(e){console.warn('Backend refresh failed:',e.message);}
     }
-    // SDK session fallback for accounts authenticated directly through Supabase.
+    // Native Supabase login stores its refresh token inside the SDK, not in
+    // oddsgpt_session. Refresh that session explicitly (the previous fix missed this path).
     try{
       if(typeof sb!=='undefined'&&sb?.auth){
-        const current=await sb.auth.getSession();
-        const token=current?.data?.session?.access_token;
-        if(token)return token;
+        let refreshed=null;
+        if(forceRefresh || !refresh){
+          const result=await sb.auth.refreshSession();
+          refreshed=result?.data?.session||null;
+        }
+        if(!refreshed){
+          const current=await sb.auth.getSession();
+          refreshed=current?.data?.session||null;
+        }
+        if(refreshed?.access_token){
+          try{
+            const next={...(saved||{}),access_token:refreshed.access_token,refresh_token:refreshed.refresh_token||refresh,user:refreshed.user||(saved&&saved.user)};
+            localStorage.setItem('oddsgpt_session',JSON.stringify(next));
+            localStorage.setItem('sb-access-token',next.access_token);
+            if(next.refresh_token)localStorage.setItem('sb-refresh-token',next.refresh_token);
+            if(next.user?.email)localStorage.setItem('oddsgpt_user_email',next.user.email);
+          }catch(e){}
+          session=refreshed;return refreshed.access_token;
+        }
       }
-    }catch(e){}
-    // Only use the stored access token as a last resort; the backend will reject
-    // it clearly if both access and refresh credentials have expired.
+    }catch(e){console.warn('Supabase SDK session refresh failed:',e.message);}
     return (saved&&saved.access_token)||localStorage.getItem('sb-access-token')||'';
   }
   window.getPaymentToken=getPaymentToken;
