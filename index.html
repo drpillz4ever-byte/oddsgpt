@@ -1304,18 +1304,26 @@ window.payWithPaystack = async function(){
       // its own provider-controlled overlay above the page; do not redirect away.
       if(window.PaystackPop && d.publicKey){
         try{
-          const handler = PaystackPop.setup({key:d.publicKey, email:email||d.email||'', amount:d.amount*100, ref:d.reference, callback:function(resp){ window.verifyPaystackPayment(resp.reference); }, onClose:function(){ const m=document.getElementById('payDetailsModal'); if(m) m.style.display='none'; }});
+          const handler = window.PaystackPop.setup({
+            key:d.publicKey,
+            email:email||d.email||'',
+            amount:Number(d.amount)*100,
+            ref:d.reference,
+            callback:function(resp){ window.verifyPaystackPayment(resp.reference); },
+            onClose:function(){ if(msg) msg.textContent='Paystack window closed. If you completed payment, use “Already paid? Check my payment”.'; }
+          });
           handler.openIframe();
           return;
-        }catch(e){ console.warn('Paystack popup failed', e); }
+        }catch(e){ console.warn('Paystack Inline failed; trying hosted checkout:', e); }
       }
-      // Never fall back to a full-page hosted checkout: that was the
-      // full-screen experience the user asked to avoid. Keep the user on-site.
-      if(d.authorization_url){
-        if(msg) msg.textContent='Inline checkout is unavailable in this browser. Please reload and try again; you have not been redirected.';
+      // Reliable fallback: Paystack's server-generated authorization URL.
+      // This URL is returned only after Paystack has initialized the transaction.
+      if(d.authorization_url && /^https:\/\/checkout\.paystack\.com\//i.test(d.authorization_url)){
+        if(msg) msg.textContent='Opening secure Paystack checkout...';
+        window.location.assign(d.authorization_url);
         return;
       }
-      if(msg) msg.textContent='Paystack Inline is unavailable. Please reload and try again.';
+      if(msg) msg.textContent='Checkout could not start. Please contact support with transaction ID '+(data.txnId||'shown above')+'. Check that PAYSTACK_SECRET_KEY and PAYSTACK_PUBLIC_KEY are configured in the backend.';
     }catch(e){ const msg=document.getElementById('pdMsg'); if(msg) msg.textContent='Error: '+e.message; }
   };
 
